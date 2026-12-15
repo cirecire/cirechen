@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>1.1 等腰三角形 · Isosceles triangles</title>
+<style>
+/* 鲜艳活力版：可汗的秩序与大圆角 + GTA6 日落暖色/霓虹青紫的多点点缀。给初高中生，抓眼但不做成夜店。 */
+:root{
+ --page:#F5F7FE;--card:#FFFFFF;--soft:#EDF2FF;
+ --ink:#1A1F36;--ink2:#59637E;--ink3:#8A94AD;
+ --accent:#2F6BFF;--accent-deep:#3730A3;--accent-soft:#E7EEFF;
+ --g1:#4F46E5;--g2:#2563EB;--g3:#0EA5E9;              /* 标题蓝紫渐变 */
+ --orange:#FF6A3D;--pink:#F5328B;--purple:#7C3AED;--teal:#0BB5A6;--gold:#F5A800; /* 多巴胺点缀 */
+ --line:#E3E9F6;--line2:#CCD5EA;
+ --ok:#0E9F6E;--err:#E5342B;--warn:#C97A00;
+ --shadow:0 6px 24px rgba(49,46,129,.08);
+}
+[data-theme=dark]{
+ --page:#12102A;--card:#1C1A38;--soft:#26224A;
+ --ink:#F5F3FF;--ink2:#BCB6DB;--ink3:#8D87B5;
+ --accent:#8A99FF;--accent-deep:#CFC3FF;--accent-soft:#2A2560;
+ --g1:#A78BFA;--g2:#7C8BFF;--g3:#38D9F0;
+ --orange:#FF9A6C;--pink:#FF6BA6;--purple:#B79BFF;--teal:#4DE5D4;--gold:#FFD166;
+ --line:#322E58;--line2:#45406E;
+ --ok:#5FE0AE;--err:#FF8A79;--warn:#FFD166;
+ --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--page);color:var(--ink);line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:36px 32px 80px;display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--card);border-radius:20px;padding:24px 30px;box-shadow:var(--shadow);flex-wrap:wrap}
+.h-t{font-size:26px;font-weight:700;letter-spacing:.2px;line-height:1.3;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-t .en{-webkit-text-fill-color:var(--ink3)}
+.h-s{font-size:14px;color:var(--ink2);margin-top:6px}
+.controls{display:flex;gap:12px;flex-wrap:wrap}
+.segment{display:flex;gap:3px;background:var(--soft);border-radius:999px;padding:4px}
+.segment button{font-family:inherit;font-size:13.5px;border:none;background:transparent;color:var(--ink2);padding:7px 15px;cursor:pointer;border-radius:999px;transition:background .15s,color .15s}
+.segment button.on{background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;font-weight:700}
+nav{background:var(--card);border-radius:20px;padding:14px 12px;box-shadow:var(--shadow);position:sticky;top:20px}
+.nav-h{font-size:11.5px;color:var(--ink3);letter-spacing:1.2px;text-transform:uppercase;margin:6px 14px 10px}
+.nav-i{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;font-size:14.5px;color:var(--ink2);cursor:pointer;margin-bottom:2px;transition:background .15s,color .15s}
+.nav-i:hover{background:var(--soft);color:var(--ink)}
+.nav-i .n{font-size:13px;color:var(--ink3);min-width:16px;font-variant-numeric:tabular-nums;font-weight:700}
+.nav-i.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.nav-i.on .n{color:var(--accent)}
+main{background:var(--card);border-radius:20px;padding:38px 42px 46px;box-shadow:var(--shadow);min-height:70vh}
+.sec-id{font-size:13px;color:#C81E6D;font-weight:700;letter-spacing:.6px;margin-bottom:12px}
+h2{font-size:30px;font-weight:700;line-height:1.35;margin:0 0 18px;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2 .en{-webkit-text-fill-color:var(--ink2)}
+h3{font-size:18px;font-weight:700;margin:30px 0 12px;color:var(--ink)}
+p{font-size:17px;line-height:1.8;margin:14px 0}
+.lead{font-size:17px;color:var(--ink2);margin-bottom:20px;line-height:1.8}
+.step{display:inline-block;font-size:13.5px;color:#fff;font-weight:700;letter-spacing:.3px;background:linear-gradient(100deg,var(--g1),var(--g2));padding:7px 16px;border-radius:999px;margin-bottom:16px}
+.box{margin:20px 0}
+.note{margin:18px 0;padding:16px 20px;background:var(--soft);border-radius:16px;font-size:16px;line-height:1.8;color:var(--ink2)}
+.src{font-size:13px;color:var(--ink3);padding-top:12px;margin-top:16px;border-top:1px solid var(--line)}
+.en{display:none}
+body.lang-en .en{display:inline}
+body.lang-en .zh{display:none}
+body.lang-mix .en{display:block;color:var(--ink2);font-size:.9em;line-height:1.65}
+body.lang-mix .zh{display:block}
+body.lang-mix h2 .zh,body.lang-mix h3 .zh{margin-top:2px}
+body.lang-mix .h-t .en,body.lang-mix .h-s .en,body.lang-mix button .en,body.lang-mix button .zh,
+body.lang-mix .chip .en,body.lang-mix .chip .zh,body.lang-mix .step .en,body.lang-mix .step .zh{display:inline}
+body.lang-mix .h-t .en,body.lang-mix .h-s .en{margin-left:.5em;font-size:.72em}
+body.lang-mix button .en,body.lang-mix button .zh,body.lang-mix .chip .en,body.lang-mix .chip .zh{margin-left:.4em}
+body.lang-mix .step .en{color:#fff;margin:0 .35em}
+body.lang-mix .step .en:after{content:" · "}
+.vid{margin:14px 0;background:var(--soft);border-radius:16px;padding:16px 18px}
+.vid-h{padding:0 0 10px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vid-h .title{font-weight:700;color:var(--ink);font-size:16px}
+.vid-h .meta{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.tag{font-size:12px;padding:4px 11px;border-radius:999px;background:var(--card);color:var(--ink2);font-weight:600}
+.tag.base{color:#fff;background:#6D28D9}
+.tag.core{color:#fff;background:#0B7A70}
+.ytwrap{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden}
+.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+button.act{font-family:inherit;font-size:14px;cursor:pointer;border:none;border-radius:999px;padding:11px 22px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;font-weight:700;transition:filter .15s,transform .1s}
+button.act:hover{filter:brightness(1.12)}
+button.act:active{transform:translateY(1px)}
+button.sec{font-family:inherit;font-size:13.5px;cursor:pointer;border:1.5px solid var(--line2);background:var(--card);color:var(--accent);border-radius:999px;padding:9px 17px;font-weight:600}
+button.sec:hover{border-color:var(--accent);background:var(--accent-soft)}
+.inv{margin:20px 0;padding:22px 24px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
+.inv .lbl{font-size:13px;color:var(--purple);font-weight:700;margin-bottom:10px}
+.rule{counter-reset:r}
+.rule .ri{position:relative;padding:12px 0 12px 44px;font-size:17px;line-height:1.8;border-bottom:1px solid var(--line)}
+.rule .ri:before{counter-increment:r;content:counter(r);position:absolute;left:0;top:12px;width:28px;height:28px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;margin:18px 0;border-radius:16px;overflow:hidden;background:var(--soft)}
+.tbl th,.tbl td{border:none;border-bottom:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top;line-height:1.7}
+.tbl th{font-weight:700;font-size:13.5px;color:var(--ink2);background:var(--soft)}
+.chip{display:inline-block;font-size:12.5px;padding:3px 12px;border-radius:999px;background:var(--soft);color:var(--ink2);margin-left:6px;font-weight:600}
+.chip.ok{color:var(--ok)}.chip.mid{color:var(--warn)}.chip.no{color:var(--err)}
+.qrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+input[type=text],textarea{font-family:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=text]{width:100px}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{width:100%;min-height:90px;resize:vertical;line-height:1.7}
+.qcard{margin:18px 0;padding:20px 22px;background:var(--soft);border-radius:16px}
+.qt{font-size:16.5px;margin-bottom:12px;line-height:1.75}
+.fb{margin-top:12px;font-size:14.5px;padding:10px 14px;border-radius:12px;display:none;line-height:1.7}
+.fb.show{display:block}.fb.ok{background:var(--soft);color:var(--ok)}.fb.err{background:var(--soft);color:var(--err)}.fb.hint{background:var(--soft);color:var(--warn)}
+.solo{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.solo .lv{font-size:13.5px;color:var(--pink);font-weight:700;min-width:22px}
+.task{margin:22px 0;padding:24px 26px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
+.gp{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:15.5px;padding:7px 0;line-height:1.75}
+.gp b{color:var(--purple);font-weight:700}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+@media(max-width:820px){.wrap{grid-template-columns:1fr;gap:14px;padding:18px 16px 50px}nav{position:static}main{padding:24px 20px 32px}h2{font-size:25px}.h-t{font-size:22px}header{padding:18px 20px}}
+</style>
+</head>
+<body class="lang-en">
+<div class="wrap">
+<header>
+ <div>
+  <div class="h-t"><span class="en">Ch.1 · Proofs about triangles</span><span class="zh">第 1 章 · 三角形的证明</span></div>
+  <div class="h-s"><span class="en">1.1 Isosceles triangles · BNUE G8B p10–p11</span><span class="zh">1.1 等腰三角形 · 北师大版八下 p10–p11</span></div>
+ </div>
+ <div class="controls">
+  <div class="segment" id="langseg">
+   <button data-lang="en" class="on">EN</button><button data-lang="mix">双语</button><button data-lang="zh">中</button>
+  </div>
+  <div class="segment" id="themseg">
+   <button data-theme="auto">自动</button><button data-theme="light">亮</button><button data-theme="dark">暗</button>
+  </div>
+ </div>
+</header>
+
+<nav>
+ <div class="nav-h"><span class="en">HOW THIS SECTION FLOWS</span><span class="zh">这一节怎么走</span></div>
+ <div id="nav"></div>
+</nav>
+
+<main id="main"></main>
+</div>
+
+<script>
+/* ===== 已校验视频库：全部 oembed 确认为 Khan Academy 官方频道 ===== */
+const YT={
+ base_intro:"XiAoUDfrar0",        /* Introduction to transformations */
+ base_rigid:"3aDV3L8aZtY",        /* Example of rigid transformation and congruence */
+ base_rigid2:"vO1Ur38PGCY",       /* Another example of rigid transformations for congruence */
+ base_shape:"KZMRhWdzEPo",        /* Congruent shapes and transformations */
+ sss_proof:"OIRZd5mDu_o",         /* Proving SSS using transformations */
+ sas_proof:"CMTeCNILzwU",         /* Proving SAS using transformations */
+ asa_proof:"5EX7tYQEB_M",         /* Proving ASA and AAS using transformations */
+ iso_base:"7UISwx2Mr4c",          /* Congruent legs and base angles of isosceles triangles */
+ iso_ex:"7FTNWE7RTfQ",            /* Equilateral and isosceles example problems */
+ equi:"CYNUwiUzlPk",              /* Equilateral triangle sides and angles congruent */
+ sss:"CJrVOf_3dN0",               /* Congruent triangles and SSS */
+ find_cong:"d5UCZ9hO8X4",         /* Finding congruent triangles */
+ prove_cong:"Q8EtrFIHJuc"         /* Proving triangle congruence */
+};
+const VIDEO={
+ base:[
+  {id:"base_intro",t:"Introduction to transformations",zh:"变换是什么：平移、旋转、反射",c:"base",why:L("Move a shape without changing its size or form — that's a rigid motion. Start here.","搬动图形但不改变形状和大小——这叫刚性运动。先看懂它。")},
+  {id:"base_rigid",t:"Example of rigid transformation and congruence",zh:"刚体运动与全等的例子",c:"base",why:L("If one shape can be moved onto another, they are congruent. Build that picture first.","两个图形能通过刚性运动重合，就叫全等。先建立这个直观。")},
+  {id:"base_shape",t:"Congruent shapes and transformations",zh:"全等图形与变换",c:"base",why:L("Upgrade 'looks the same' into 'can be lined up by a move'.","把「看起来一样」升级成「能用运动对上」。")},
+  {id:"base_rigid2",t:"Another example of rigid transformations for congruence",zh:"刚体运动与全等：再一例",c:"ext",why:L("One more setting — make sure you've got 'can be lined up', not one particular shape.","换个情境再看一次，确认你抓的是『能对上』这件事，不是某一个图形。")}
+ ],
+ sss:[
+  {id:"sss_proof",t:"Proving the SSS criterion using transformations",zh:"用变换证明 SSS 判定",c:"base",why:L("Three sides fixed — why is the shape fixed? This clip makes it clear.","三条边定死了，形状为什么就唯一？这条讲清楚。")},
+  {id:"sas_proof",t:"Proving the SAS criterion using transformations",zh:"用变换证明 SAS 判定",c:"ext",why:L("Same method on SAS — you'll see the tests follow a pattern.","同一套方法用到 SAS，你会看到判定是有套路的。")},
+  {id:"asa_proof",t:"Proving the ASA and AAS criteria using transformations",zh:"用变换证明 ASA 与 AAS",c:"ext",why:L("Now ASA/AAS the same way — all four tests are on the table.","再用这套方法看 ASA/AAS，四种判定就齐了。")}
+ ],
+ iso:[
+  {id:"iso_base",t:"Congruent legs and base angles of isosceles triangles",zh:"等腰三角形：两腰与底角",c:"core",why:L("The theorem from section 1.1, walked through in English.","课本 1.1 的定理，英文再走一遍。")},
+  {id:"iso_ex",t:"Equilateral and isosceles example problems",zh:"等边与等腰例题",c:"core",why:L("Theorem done — now watch it used in problems.","看完定理，看它怎么用在题里。")},
+  {id:"equi",t:"Equilateral triangle sides and angles congruent",zh:"等边三角形的边与角",c:"core",why:L("Section 1.1, second half: every angle in an equilateral triangle is 60°.","课本 1.1 后半：等边三角形每个角 60°。")},
+  {id:"sss",t:"Congruent triangles and SSS",zh:"全等三角形与 SSS",c:"ext",why:L("The SSS proof from your book, in English.","课本那个 SSS 证明，听英文再走一遍。")},
+  {id:"find_cong",t:"Finding congruent triangles",zh:"找出全等三角形",c:"ext",why:L("Practice: which two triangles are congruent, and by which test?","练习判断：哪两个三角形全等、依据哪条。")},
+  {id:"prove_cong",t:"Proving triangle congruence",zh:"证明三角形全等",c:"ext",why:L("A full proof, written out.","完整书写证明的示范。")}
+ ]
+};
+const WHY={base:L("Before you open the book, settle one thing: what does 'congruent' really mean? These clips use sliding, turning and flipping to show it. Then come back to the book.","翻开课本之前，先弄清一件事：到底什么叫『两个三角形全等』。下面几段用平移、旋转和翻折把它讲清楚。看完再回课本。"),
+ sss:L("Your book says on p10: AB=AC, BD=CD, AD=AD, so △ABD≌△ACD. But have you asked — once all three sides are fixed, why is the shape fixed too? These clips explain that.","课本 p10 写着：因为 AB=AC、BD=CD、AD=AD，所以 △ABD≌△ACD。你可能没想过——三条边都定了，三角形的形状为什么就唯一？下面几段讲这件事。"),
+ iso:L("The English version of this section. Watch the first group; if you have energy, watch the second.","课本这一节的英文版。先看前一组，有余力再看后一组。")};
+
+const SECTIONS=[
+ {id:"why",n:"0",t:"全等到底是什么",et:"What is congruence"},
+ {id:"diag",n:"1",t:"眼见一定为实吗",et:"Seen or proved"},
+ {id:"invariant",n:"2",t:"一个字记住等腰三角形",et:"One thing to remember"},
+ {id:"rule",n:"3",t:"辅助线是怎么想出来的",et:"Where the line comes from"},
+ {id:"video",n:"4",t:"英文视频",et:"Watch in English"},
+ {id:"solo",n:"5",t:"试试你能写到哪一步",et:"How far can you go"},
+ {id:"task",n:"6",t:"讲给学弟听",et:"Teach a younger student"}
+];
+
+const KEY="bnu8_sample_iso";
+let S=(function(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let cur="why";
+function L(a,b){return '<span class="en">'+a+'</span><span class="zh">'+b+'</span>'}
+function PH(en,zh){return document.body.classList.contains('lang-en')?en:zh}
+
+function renderNav(){
+ document.getElementById("nav").innerHTML=SECTIONS.map(s=>
+  '<div class="nav-i '+(cur===s.id?'on':'')+'" data-go="'+s.id+'"><span><span class="n">'+s.n+'</span> '+L(s.et,s.t)+'</span>'+(S[s.id]?'<span class="chip ok">✓</span>':'')+'</div>'
+ ).join("");
+ document.querySelectorAll("#nav [data-go]").forEach(b=>b.onclick=()=>{cur=b.dataset.go;render()});
+}
+
+function videoBlock(list){
+ return list.map(v=>{
+  const wat=S["v_"+v.id];
+  const why=v.why?'<div class="src">'+v.why+'</div>':'';
+  return '<div class="vid"><div class="vid-h"><span class="title">'+L(v.t,v.zh)+'</span><span class="meta"><span class="tag '+v.c+'">'+({base:L("Start here","先看"),core:L("Textbook","课本"),ext:L("Extra","加餐")}[v.c])+'</span>'+(wat?'<span class="chip ok">✓ '+L("Seen","已看")+'</span>':'')+'<button class="sec" data-v="'+v.id+'">'+(wat?L("Replay","重播"):L("▶ Play","▶ 播放"))+'</button></span></div>'+
+   '<div id="box_'+v.id+'" style="display:'+(wat?'block':'none')+'">'+(wat?iframe(v.id):'')+why+'</div></div>';
+ }).join("");
+}
+function iframe(id){return '<div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/'+YT[id]+'?rel=0&playsinline=1" title="Khan Academy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'}
+function bindVideos(root){
+ root.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{
+  const id=b.dataset.v,box=root.querySelector("#box_"+id);
+  if(box.style.display==="none"){box.style.display="block";box.insertAdjacentHTML("afterbegin",iframe(id));S["v_"+id]=true;save();b.innerHTML=L("Replay","重播");}
+  else{box.style.display="none";box.querySelector(".ytwrap")?.remove();}
+ });
+}
+
+/* 视频组间的"说出来"钩子：只记录动作，不评判内容 */
+function sayHook(key,promptEn,promptZh,extra){
+ const done=S["say_"+key];
+ return '<div class="note blue" style="margin-top:10px"><b>'+L("Say it in your own words","用你自己的话说一遍")+'</b><br>'+
+  L(promptEn,promptZh)+
+  '<textarea data-sayta="'+key+'" placeholder="'+PH("Write a sentence in your own words…","写一句你自己的话…")+'" style="margin-top:8px;min-height:52px"></textarea>'+
+  '<div class="qrow" style="margin-top:6px"><button class="sec" data-saybtn="'+key+'">'+L("Said it","说完了")+'</button>'+
+  '<span class="sayhint" style="font-size:12px;color:var(--muted)"></span>'+
+  (done?'<span class="chip ok">✓ '+L("Saved","已记下")+'</span>':'')+
+  (extra||'')+'</div></div>';
+}
+function bindSay(root){
+ root.querySelectorAll("[data-saybtn]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.saybtn,ta=root.querySelector('[data-sayta="'+k+'"]'),hint=b.parentElement.querySelector(".sayhint");
+  if(!ta||ta.value.trim().length<4){if(hint)hint.innerHTML=L("Write a sentence first","先写一句再说完");return}
+  S["say_"+k]=true;save();
+  if(hint)hint.innerHTML="";
+  b.parentElement.insertAdjacentHTML("beforeend",'<span class="chip ok">✓ '+L("Saved","已记下")+'</span>');
+  b.disabled=true;
+ });
+ root.querySelectorAll("[data-jumpdiag]").forEach(b=>b.onclick=()=>{
+  cur="diag";render();
+  setTimeout(()=>{const c=document.querySelectorAll("#dlist .qcard")[4];if(c){c.scrollIntoView({block:"center"});c.style.outline="2px solid var(--blue)"}},60);
+ });
+}
+
+function render(){
+ renderNav();
+ const m=document.getElementById("main");
+ if(cur==="why"){renderWhy(m)}
+ else if(cur==="diag"){renderDiag(m)}
+ else if(cur==="invariant"){renderInvariant(m)}
+ else if(cur==="rule"){renderRule(m)}
+ else if(cur==="video"){renderVideo(m)}
+ else if(cur==="solo"){renderSolo(m)}
+ else if(cur==="task"){renderTask(m)}
+}
+
+/* 0 · 地基 */
+function renderWhy(m){
+ m.innerHTML='<div class="sec-id">STEP 0</div><h2>'+L("First things first","先说清楚")+'</h2>'+
+ '<p class="lead">'+L("This section uses congruence from last term. Make sure you know what it really means.","这一节要用到上学期学的『全等』。你真懂它是什么意思吗？")+'</p>'+
+ '<div class="step">'+L("What is congruence","全等到底指什么")+'</div>'+
+ '<div class="box blue"><p>'+WHY.base+'</p></div>'+
+ '<div class="note blue"><b>'+L("Remember this one","记住这一句")+'</b><br>'+L("Congruence means: one shape can be moved onto another by sliding, turning or flipping — without stretching it.","全等＝把一个图形平移、旋转或翻折之后，能和另一个完全重合；中间不许拉伸。")+'</div>'+
+ '<h3>'+L("Watch these","先看这几段")+'</h3>'+videoBlock(VIDEO.base)+
+ sayHook("base","What does congruence mean? Say it in your own words, without using the word itself.","全等到底是什么意思？不用这个词，说一遍。")+
+ '<div class="note">'+L("Done? Next up: some claims you can prove, and some that only look true. Can you tell them apart?","看完回来。下面有几句话，有的能证明，有的只是看着像。分得清吗？")+'</div>';
+ bindVideos(m);bindSay(m);
+}
+/* 1 · 三栏诊断 */
+const DIAG=[
+ {s:L("∠B = ∠C (AB=AC)","∠B = ∠C（AB=AC）"),k:"ok",why:L("True — but it takes a proof, not your eyes.","能推出，但要靠证明，不是靠眼睛。"),mis:L("Answering 'true' by looking, with no reason — that's trusting your eyes.","看着答『对』，说不出为什么——这就是凭眼睛")},
+ {s:L("Draw a line from A to the midpoint of BC — it's the axis of symmetry","沿 A 到 BC 中点画一条线，这条线是对称轴"),k:"ok",why:L("True. It only stands once you bring in congruence.","能推出。结合全等才能站住。"),mis:L("Treating 'I drew it' as 'I proved it'.","把「画出来了」当成「证出来了」")},
+ {s:L("AD ⊥ BC (D is the midpoint)","AD ⊥ BC（D 为中点）"),k:"ok",why:L("True — it shares the same SSS proof as the equal angles.","能严格推出，需要和等角共享同一个 SSS。"),mis:L("Memorising 'three lines in one' without knowing which congruence it shares.","三线合一死记，说不出共用哪条全等")},
+ {s:L("You can work out a number for the area of △ABC","△ABC 的面积能算出具体数值"),k:"no",why:L("Not enough info. No length is given — you get relationships, not a number.","缺条件。没有给任何长度，只能推出关系，算不出数。"),mis:L("Mixing up 'can derive a relationship' with 'can get a number'.","把「能推出关系」和「能算出数值」混为一谈")},
+ {s:L("The two base angles look equal in the drawing, so they're equal","图上看两底角一样大，所以相等"),k:"mid",why:L("Only looks that way. A drawing can be crooked; your eyes aren't a reason.","只是看起来。图可以画歪，视觉不是理由。"),mis:L("★ Watch this one: looking equal and being equal are different.","★ 这条要留心：看着相等就当结论")}
+];
+function renderDiag(m){
+ m.innerHTML='<div class="sec-id">STEP 1</div><h2>'+L("Seen it, or proved it?","看见的，还是证出来的？")+'</h2>'+
+ '<p class="lead">'+L("For each one, pick: must be true / only looks true / not enough info. No calculating — just judge.","逐条选：一定对／只是看着对／条件不够。不用算，就凭判断。")+'</p>'+
+ '<div class="step">'+L("5 quick calls","5 句话，马上选")+'</div><div id="dlist"></div><div id="dres"></div>';
+ const dl=m.querySelector("#dlist");
+ DIAG.forEach((d,i)=>{
+  const row=document.createElement("div");row.className="qcard";
+  row.innerHTML='<div class="qt">'+(i+1)+'. '+d.s+'</div><div class="qrow">'+
+   '<button class="sec" data-k="ok">'+L("Strictly follows","能严格推出")+'</button><button class="sec" data-k="mid">'+L("Only looks so","只是看起来")+'</button><button class="sec" data-k="no">'+L("Not enough info","缺条件")+'</button></div><div class="fb" id="df'+i+'"></div>';
+  dl.appendChild(row);
+  const fb=row.querySelector("#df"+i);
+  row.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+   const pick=b.dataset.k,ok=pick===d.k;
+   fb.className="fb show "+(ok?"ok":"err");
+   fb.innerHTML=(ok?'✓ ':'✗ ')+d.why+(ok?'':'<br>'+d.mis);
+   S["d"+i]=pick;save();
+  });
+ });
+ const done=DIAG.map((d,i)=>S["d"+i]===d.k?1:0).reduce((a,b)=>a+b,0);
+ m.querySelector("#dres").innerHTML='<div class="note '+(done<DIAG.length?'blue':'')+'"><b>'+done+' / '+DIAG.length+'</b> '+
+  (S.d5==="ok"?'<span class="chip no">'+L("For #5 you picked 'strictly follows'. Looking equal is not proving equal. The next section is about exactly this.","第 5 条你选了『能严格推出』。图上看相等，不等于能证明相等。下一节专讲这个。")+'</span>':L("For #5, keep this in mind: equal in the picture is not equal for real.","第 5 条留个心眼：图上相等，不等于真相等。"))+'</div>';
+}
+/* 2 · 不变量 */
+function renderInvariant(m){
+ m.innerHTML='<div class="sec-id">STEP 2</div><h2>'+L("One thing to remember","只要记住这一件事")+'</h2>'+
+ '<div class="inv"><div class="lbl">'+L("The symmetry","对称")+'</div><p style="font-size:16px;margin-top:6px">'+L("An isosceles triangle is symmetric. Fold along the axis through the top vertex — the two halves match exactly.","等腰三角形是对称的。沿顶角那条对称轴对折，两半完全重合。")+'</p></div>'+
+ '<p>'+L("Equal base angles, the three-lines-in-one, 60° in an equilateral triangle — they are all just this one fact said differently.","底角相等、三线合一、等边三角形 60°——说来说去都是这一件事。")+'</p>'+
+ '<div class="note blue"><b>'+L("Looks vs proof","看着对 ≠ 证出对")+'</b><br>'+L("Folding says “looks equal”. SSS says “must be equal, however ugly the drawing”. Folding gives the idea; proof makes it certain.","折纸说『好像相等』，SSS 说『一定相等，画再歪也一样』。折纸给你感觉，证明给你底气。")+'</div>'+
+ '<h3>'+L("Try to break it","试着把它画歪")+'</h3>'+
+ '<p>'+L("Draw it badly — lopsided, ugly, way off scale. Are the two base angles still equal? Your eyes are not sure. The proof says yes. Which do you trust?","把它画得歪歪扭扭、比例全错。两底角还相等吗？眼睛拿不准，证明说一定。你信谁？")+'</p>'+
+ '<div class="note">'+L("Congruence means one shape can be carried onto the other by a rigid motion. A rigid motion does not care how your drawing looks.","全等就是能把一个图形搬到另一个上面完全重合。搬动不管你画得好不好看。")+'</div>';
+}
+/* 3 · 生成规则 */
+function renderRule(m){
+ m.innerHTML='<div class="sec-id">STEP 3</div><h2>'+L("One trick, works every time","一招吃遍所有等腰三角形")+'</h2>'+
+ '<div class="step">'+L("Learn the move, not the answer","学的是招，不是答案")+'</div>'+
+ '<div class="rule">'+
+  '<div class="ri">'+L("See an isosceles triangle → think of its line of symmetry first.","见到等腰 → 先想到那条对称轴。")+'</div>'+
+  '<div class="ri">'+L("Add one line along the axis: take the midpoint of the base, or draw the top-angle bisector, or drop the height to the base — any one will do.","沿轴添一条辅助线：取底边中点，或作顶角平分线，或作底边高——任选一条。")+'</div>'+
+  '<div class="ri">'+L("Use that line to make two triangles, then prove them congruent with SSS (or another test).","用这条线凑出两个三角形，用 SSS（或其他判定）证它们全等。")+'</div>'+
+  '<div class="ri">'+L("Corresponding parts are equal → read off the property you need: equal angles, three-lines-in-one, the midpoint…","对应元素相等 → 读出你要的性质：等角、三线合一、中点……")+'</div>'+
+ '</div>'+
+ '<h3>'+L("What changes, what stays","变的和不变的")+'</h3>'+
+ '<p>'+L("The top angle can be wide or narrow; the legs can be long or short; the triangle can stand up, hang down, or tilt. All of those change. What never changes: the symmetry — and the fact that your auxiliary line creates two congruent triangles.","顶角可大可小，腰可长可短，图形可以正放、倒放、斜放。这些都在变。不变的是：对称结构还在，你那条辅助线仍能凑出两个全等三角形。")+'</p>'+
+ '<table class="tbl"><tr><th>'+L("Situation","情境")+'</th><th>'+L("Which auxiliary line","添哪条辅助线")+'</th><th>'+L("What you get","读出什么")+'</th></tr>'+
+ '<tr><td>'+L("Standing upright, take midpoint D of base","正放，取底边中点 D")+'</td><td>AD where BD=CD</td><td>SSS → ∠B=∠C</td></tr>'+
+ '<tr><td>'+L("Upside down, draw the top angle bisector","倒放，作顶角平分线 AD")+'</td><td>AD where ∠BAD=∠CAD</td><td>SAS → ∠B=∠C</td></tr>'+
+ '<tr><td>'+L("Tilted, drop the perpendicular AD","斜放，作底边上的高 AD")+'</td><td>AD ⟂ BC</td><td>HL → ∠B=∠C</td></tr></table>'+
+ '<div class="note blue"><b>'+L("See the pattern","看出门道了吗")+'</b><br>'+L("Three lines, three tests, one result — because the symmetry never changed. Remember that, not the three results.","三条辅助线，三种判定，一个结论——因为对称没变。记住这个，别记那三条结论。")+'</div>'+
+ '<h3>'+L("Your turn","轮到你了")+'</h3>'+
+ '<p>'+L("New figure: an isosceles triangle tilted sideways, no auxiliary line drawn. Write the four parts — which line I choose → which two triangles I want → which congruence test → which property I read out.","新图：一个斜放的等腰三角形，没画辅助线。写出四段：我选哪条线 → 想凑哪两个三角形 → 用哪条判定 → 读出哪条性质。")+'</p>'+
+ '<textarea id="gen" placeholder="'+PH("I choose… → I want to make… → I use… → I get…","我选… → 我想凑… → 我用… → 我推出…")+'"></textarea>'+
+ '<div class="qrow"><button class="act" id="gensub">'+L("Submit","提交")+'</button><span id="genfb" class="chip"></span></div>';
+ const ta=m.querySelector("#gen"),btn=m.querySelector("#gensub"),fb=m.querySelector("#genfb");
+ btn.onclick=()=>{
+  const v=ta.value;
+  const zhHas=["选","凑","判定","推出"].filter(k=>v.includes(k)).length;
+  const enHas=["choose","triangle","congru","prove","sss","sas"].filter(k=>v.toLowerCase().includes(k)).length;
+  const has=Math.max(zhHas,enHas);
+  if(v.length<12){fb.className="chip no";fb.innerHTML=L("Write all four parts","四段都写到了再提交")}
+  else if(has>=3){fb.className="chip ok";fb.innerHTML=L("✓ All four parts written","✓ 四段都写到了");S.rule=true;save();renderNav()}
+  else{fb.className="chip mid";fb.innerHTML=L("Only "+has+" parts so far — check the four steps above","写到了 "+has+" 段——对照上面四条补全")}
+ };
+}
+/* 4 · 视频 */
+function renderVideo(m){
+ m.innerHTML='<div class="sec-id">STEP 4</div><h2>'+L("Watch it in English","听英文再过一遍")+'</h2>'+
+ '<p class="lead">'+L("First group: why congruence works. Second group: your textbook section in English.","上面一组讲全等为什么成立；下面一组是课本这一节的英文版。")+'</p>'+
+ '<div class="step">'+L("Part 1 · why it works","第一组 · 它为什么成立")+'</div>'+videoBlock(VIDEO.sss)+
+ sayHook("sss","Your book uses SSS on p10 but never says why. Now — can you explain why it works?","课本 p10 直接甩出 SSS，没解释。现在你能讲清它凭什么成立吗？")+
+ '<div class="step">'+L("Part 2 · your book in English","第二组 · 课本这一节的英文版")+'</div>'+videoBlock(VIDEO.iso)+
+ sayHook("iso","One of the five judgments asks you to trust a picture. Go back and judge that one again.","前面五条判断里有一条是『看图就当结论』。回去把那条重判一次。",'<button class="sec" data-jumpdiag>'+L("Go re-judge","回去重判")+'</button>')+
+ '<p class="src">'+L("In the order of section 1.1, p10–p11.","按课本 1.1 的顺序排，p10–p11。")+'</p>';
+ bindVideos(m);bindSay(m);
+}
+/* 5 · SOLO 开放题 */
+const SOLO_Q=[
+ {lv:"U",q:L("Are the two base angles of an isosceles triangle equal?","等腰三角形两底角相等吗？"),ph:PH("Just the conclusion","只写结论即可")},
+ {lv:"M",q:L("List every property of an isosceles triangle you can think of.","列出等腰三角形你能想到的所有性质。"),ph:PH("List them one by one","一条一条列")},
+ {lv:"R",q:L("Write a full SSS proof: given AB=AC and D the midpoint of BC, prove ∠B=∠C. Explain what AD does in the proof.","用 SSS 写完整证明：已知 AB=AC，D 为 BC 中点，求证 ∠B=∠C。写清 AD 在证明里起什么作用。"),ph:PH("Write the proof, each step with a reason, and explain AD's role.","写出证明，每步带依据，并说明 AD 的作用")},
+ {lv:"EA",q:L("A younger student says: the paper fold already matched, and the drawing looks the same — why prove it? Answer them.","学弟说：折纸已经重合了，图上也看着一样，为什么还要证？请你回答他。"),ph:PH("Write how you would answer, in your own words.","写出你会怎么回答，用你自己的话")}
+];
+function renderSolo(m){
+ m.innerHTML='<div class="sec-id">STEP 5</div><h2>'+L("How far can you go","看看你能写到哪一步")+'</h2>'+
+ '<p class="lead">'+L("Write as much as you can. Getting it into words is the whole point.","能写多少写多少，写下来才算数。")+'</p>';
+ SOLO_Q.forEach((s,i)=>{
+  const wrap=document.createElement("div");wrap.className="qcard";
+  const lbl={U:L("Conclusion only","只写结论"),M:L("List properties","列出性质"),R:L("Write the proof","写出证明"),EA:L("Answer the challenge","回答反问")}[s.lv];
+  wrap.innerHTML='<div class="solo" style="border:none;padding:0 0 8px"><span class="lv '+s.lv.toLowerCase()+'">'+s.lv+'</span><b>'+lbl+'</b></div><div class="qt">'+s.q+'</div><textarea id="sq'+i+'" placeholder="'+s.ph+'"></textarea><div class="fb" id="sf'+i+'"></div>';
+  m.appendChild(wrap);
+ });
+ const btn=document.createElement("button");btn.className="act";btn.innerHTML=L("Check my answer","看结果");btn.style.marginTop="10px";m.appendChild(btn);
+ const note=document.createElement("div");note.className="note";note.style.marginTop="12px";m.appendChild(note);
+ btn.onclick=()=>{
+  let lv=0;
+  SOLO_Q.forEach((s,i)=>{const v=m.querySelector("#sq"+i).value;if(v.trim().length>=8){lv=i+1;const fb=m.querySelector("#sf"+i);fb.className="fb show ok";fb.innerHTML=L("✓ Written","✓ 写出来了")}});
+  const names=[L("Nothing down yet","还没落笔"),L("Conclusion only","只写了结论"),L("Properties listed","列出了性质"),L("Proof written","写出了证明"),L("Challenge answered","回答了反问")];
+  note.innerHTML='<b>'+L("You got to","你到了")+' '+names[lv]+'</b> · '+L("Next step","下一步")+'：'+
+   (lv<3?L("Add a why after each claim","试着把结论后面的「为什么」写出来。"):lv===3?L("Answer the last question: what is the difference between seeing and proving","试着回答最后一问：观察和证明的差别在哪。"):L("Now you can explain to someone else why a picture is not a proof","你能把「观察不等于证明」说给别人听了。"));
+  S.solo=lv;save();renderNav();
+ };
+}
+/* 6 · 表现性任务 */
+function renderTask(m){
+ m.innerHTML='<div class="sec-id">STEP 6</div><h2>'+L("Teach a younger student","讲给学弟听")+'</h2>'+
+ '<div class="task">'+
+ '<div class="gp"><b>'+PH("Who's asking","谁在问")+'</b><div>'+PH("A Year-7 student. He says: the two base angles look equal in the drawing, and the paper fold matched too — why bother proving it?","刚上七年级的学弟。他说：「图上看两底角就一样，折纸也重合了，干嘛还要证？」")+'</div></div>'+
+ '<div class="gp"><b>'+PH("Your job","你要干嘛")+'</b><div>'+PH("Convince him, don't overpower him.","说服他，不是压他。")+'</div></div>'+
+ '<div class="gp"><b>'+PH("Write three parts","写三段")+'</b><div>'+PH("① Use SSS to prove equal sides give equal angles, and explain what AD does; ② derive the three-lines-in-one from the same proof; ③ answer in your own words: does a paper fold count as a proof?","① 用 SSS 证等边对等角，讲清 AD 帮了什么忙；② 从同一个证明里推出三线合一；③ 用你的话回答他：折纸算不算证明？")+'</div></div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("One thing to keep","记住这一句")+'</b><br>'+L("Folding is not proving. A proof still holds when the drawing is ugly.","折纸重合 ≠ 证明。画再歪，证明照样成立。")+'</div>'+
+ '<h3>'+L("Write your three parts","写这三段")+'</h3>'+
+ '<textarea id="t1" style="min-height:70px" placeholder="'+PH("① SSS proof + AD's role","① SSS 证明 + AD 的作用")+'"></textarea>'+
+ '<textarea id="t2" style="min-height:70px;margin-top:8px" placeholder="'+PH("② Three-lines-in-one from the same proof","② 从同一个证明推出三线合一")+'"></textarea>'+
+ '<textarea id="t3" style="min-height:70px;margin-top:8px" placeholder="'+PH("③ Does a paper fold count as a proof? In your words.","③ 折纸重合算不算证明？用你的话回答")+'"></textarea>'+
+ '<div class="qrow" style="margin-top:10px"><button class="act" id="tsub">'+L("Done","写完了")+'</button><span id="tfb" class="chip"></span></div>'+
+ '<div class="foot">'+L("Keep p10–p11 open. Rewatch any video whenever you need.","课本 p10–p11 摊开放着。卡住了就回去看重播。")+'</div>';
+ m.querySelector("#tsub").onclick=()=>{
+  const a=[m.querySelector("#t1").value,m.querySelector("#t2").value,m.querySelector("#t3").value];
+  const n=a.filter(x=>x.trim().length>=20).length;
+  const fb=m.querySelector("#tfb");
+  if(n===3){fb.className="chip ok";fb.innerHTML=L("✓ Three parts done — ready to show the Year-7 student","✓ 三段齐了，这份可以拿去给学弟看");S.task=true;save();renderNav()}
+  else{fb.className="chip mid";fb.innerHTML=L("Written "+n+"/3 parts — each part must be complete","写了 "+n+"/3 段——每段要写完整才交")}
+ };
+}
+
+/* 语言 / 主题 */
+function setLang(l){document.body.className=document.body.className.replace(/\blang-\w+\b/g,"");document.body.classList.add("lang-"+l);try{localStorage.setItem("bnu8_lang2",l)}catch(e){}document.querySelectorAll("#langseg button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l))}
+document.querySelectorAll("#langseg button").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);render()});
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("bnu8_theme",t)}catch(e){}document.querySelectorAll("#themseg button").forEach(b=>b.classList.toggle("on",b.dataset.theme===t))}
+document.querySelectorAll("#themseg button").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+try{const l=localStorage.getItem("bnu8_lang2")||"en",t=localStorage.getItem("bnu8_theme")||"light";setLang(l);setTheme(t)}catch(e){}
+render();
+</script>
+</body>
+</html>
