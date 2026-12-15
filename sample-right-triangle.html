@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>1.2 直角三角形 · Right triangles</title>
+<style>
+/* 鲜艳活力版：可汗的秩序与大圆角 + GTA6 日落暖色/霓虹青紫的多点点缀。给初高中生，抓眼但不做成夜店。 */
+:root{
+ --page:#F5F7FE;--card:#FFFFFF;--soft:#EDF2FF;
+ --ink:#1A1F36;--ink2:#59637E;--ink3:#8A94AD;
+ --accent:#2F6BFF;--accent-deep:#3730A3;--accent-soft:#E7EEFF;
+ --g1:#4F46E5;--g2:#2563EB;--g3:#0EA5E9;              /* 标题蓝紫渐变 */
+ --orange:#FF6A3D;--pink:#F5328B;--purple:#7C3AED;--teal:#0BB5A6;--gold:#F5A800; /* 多巴胺点缀 */
+ --line:#E3E9F6;--line2:#CCD5EA;
+ --ok:#0E9F6E;--err:#E5342B;--warn:#C97A00;
+ --shadow:0 6px 24px rgba(49,46,129,.08);
+}
+[data-theme=dark]{
+ --page:#12102A;--card:#1C1A38;--soft:#26224A;
+ --ink:#F5F3FF;--ink2:#BCB6DB;--ink3:#8D87B5;
+ --accent:#8A99FF;--accent-deep:#CFC3FF;--accent-soft:#2A2560;
+ --g1:#A78BFA;--g2:#7C8BFF;--g3:#38D9F0;
+ --orange:#FF9A6C;--pink:#FF6BA6;--purple:#B79BFF;--teal:#4DE5D4;--gold:#FFD166;
+ --line:#322E58;--line2:#45406E;
+ --ok:#5FE0AE;--err:#FF8A79;--warn:#FFD166;
+ --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--page);color:var(--ink);line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:36px 32px 80px;display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--card);border-radius:20px;padding:24px 30px;box-shadow:var(--shadow);flex-wrap:wrap}
+.h-t{font-size:26px;font-weight:700;letter-spacing:.2px;line-height:1.3;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-t .en{-webkit-text-fill-color:var(--ink3)}
+.h-s{font-size:14px;color:var(--ink2);margin-top:6px}
+.controls{display:flex;gap:12px;flex-wrap:wrap}
+.segment{display:flex;gap:3px;background:var(--soft);border-radius:999px;padding:4px}
+.segment button{font-family:inherit;font-size:13.5px;border:none;background:transparent;color:var(--ink2);padding:7px 15px;cursor:pointer;border-radius:999px;transition:background .15s,color .15s}
+.segment button.on{background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;font-weight:700}
+nav{background:var(--card);border-radius:20px;padding:14px 12px;box-shadow:var(--shadow);position:sticky;top:20px}
+.nav-h{font-size:11.5px;color:var(--ink3);letter-spacing:1.2px;text-transform:uppercase;margin:6px 14px 10px}
+.nav-i{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;font-size:14.5px;color:var(--ink2);cursor:pointer;margin-bottom:2px;transition:background .15s,color .15s}
+.nav-i:hover{background:var(--soft);color:var(--ink)}
+.nav-i .n{font-size:13px;color:var(--ink3);min-width:16px;font-variant-numeric:tabular-nums;font-weight:700}
+.nav-i.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.nav-i.on .n{color:var(--accent)}
+main{background:var(--card);border-radius:20px;padding:38px 42px 46px;box-shadow:var(--shadow);min-height:70vh}
+.sec-id{font-size:13px;color:#C81E6D;font-weight:700;letter-spacing:.6px;margin-bottom:12px}
+h2{font-size:30px;font-weight:700;line-height:1.35;margin:0 0 18px;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2 .en{-webkit-text-fill-color:var(--ink2)}
+h3{font-size:18px;font-weight:700;margin:30px 0 12px;color:var(--ink)}
+p{font-size:17px;line-height:1.8;margin:14px 0}
+.lead{font-size:17px;color:var(--ink2);margin-bottom:20px;line-height:1.8}
+.step{display:inline-block;font-size:13.5px;color:#fff;font-weight:700;letter-spacing:.3px;background:linear-gradient(100deg,var(--g1),var(--g2));padding:7px 16px;border-radius:999px;margin-bottom:16px}
+.box{margin:20px 0}
+.note{margin:18px 0;padding:16px 20px;background:var(--soft);border-radius:16px;font-size:16px;line-height:1.8;color:var(--ink2)}
+.src{font-size:13px;color:var(--ink3);padding-top:12px;margin-top:16px;border-top:1px solid var(--line)}
+.en{display:none}
+body.lang-en .en{display:inline}
+body.lang-en .zh{display:none}
+body.lang-mix .en{display:block;color:var(--ink2);font-size:.9em;line-height:1.65}
+body.lang-mix .zh{display:block}
+body.lang-mix h2 .zh,body.lang-mix h3 .zh{margin-top:2px}
+body.lang-mix .h-t .en,body.lang-mix .h-s .en,body.lang-mix button .en,body.lang-mix button .zh,
+body.lang-mix .chip .en,body.lang-mix .chip .zh,body.lang-mix .step .en,body.lang-mix .step .zh{display:inline}
+body.lang-mix .h-t .en,body.lang-mix .h-s .en{margin-left:.5em;font-size:.72em}
+body.lang-mix button .en,body.lang-mix button .zh,body.lang-mix .chip .en,body.lang-mix .chip .zh{margin-left:.4em}
+body.lang-mix .step .en{color:#fff;margin:0 .35em}
+body.lang-mix .step .en:after{content:" · "}
+.vid{margin:14px 0;background:var(--soft);border-radius:16px;padding:16px 18px}
+.vid-h{padding:0 0 10px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vid-h .title{font-weight:700;color:var(--ink);font-size:16px}
+.vid-h .meta{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.tag{font-size:12px;padding:4px 11px;border-radius:999px;background:var(--card);color:var(--ink2);font-weight:600}
+.tag.base{color:#fff;background:#6D28D9}
+.tag.core{color:#fff;background:#0B7A70}
+.ytwrap{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden}
+.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+button.act{font-family:inherit;font-size:14px;cursor:pointer;border:none;border-radius:999px;padding:11px 22px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;font-weight:700;transition:filter .15s,transform .1s}
+button.act:hover{filter:brightness(1.12)}
+button.act:active{transform:translateY(1px)}
+button.sec{font-family:inherit;font-size:13.5px;cursor:pointer;border:1.5px solid var(--line2);background:var(--card);color:var(--accent);border-radius:999px;padding:9px 17px;font-weight:600}
+button.sec:hover{border-color:var(--accent);background:var(--accent-soft)}
+.inv{margin:20px 0;padding:22px 24px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
+.inv .lbl{font-size:13px;color:var(--purple);font-weight:700;margin-bottom:10px}
+.rule{counter-reset:r}
+.rule .ri{position:relative;padding:12px 0 12px 44px;font-size:17px;line-height:1.8;border-bottom:1px solid var(--line)}
+.rule .ri:before{counter-increment:r;content:counter(r);position:absolute;left:0;top:12px;width:28px;height:28px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;margin:18px 0;border-radius:16px;overflow:hidden;background:var(--soft)}
+.tbl th,.tbl td{border:none;border-bottom:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top;line-height:1.7}
+.tbl th{font-weight:700;font-size:13.5px;color:var(--ink2);background:var(--soft)}
+.chip{display:inline-block;font-size:12.5px;padding:3px 12px;border-radius:999px;background:var(--soft);color:var(--ink2);margin-left:6px;font-weight:600}
+.chip.ok{color:var(--ok)}.chip.mid{color:var(--warn)}.chip.no{color:var(--err)}
+.qrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+input[type=text],textarea{font-family:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=text]{width:100px}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{width:100%;min-height:90px;resize:vertical;line-height:1.7}
+.qcard{margin:18px 0;padding:20px 22px;background:var(--soft);border-radius:16px}
+.qt{font-size:16.5px;margin-bottom:12px;line-height:1.75}
+.fb{margin-top:12px;font-size:14.5px;padding:10px 14px;border-radius:12px;display:none;line-height:1.7}
+.fb.show{display:block}.fb.ok{background:var(--soft);color:var(--ok)}.fb.err{background:var(--soft);color:var(--err)}.fb.hint{background:var(--soft);color:var(--warn)}
+.solo{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.solo .lv{font-size:13.5px;color:var(--pink);font-weight:700;min-width:22px}
+.task{margin:22px 0;padding:24px 26px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
+.gp{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:15.5px;padding:7px 0;line-height:1.75}
+.gp b{color:var(--purple);font-weight:700}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+@media(max-width:820px){.wrap{grid-template-columns:1fr;gap:14px;padding:18px 16px 50px}nav{position:static}main{padding:24px 20px 32px}h2{font-size:25px}.h-t{font-size:22px}header{padding:18px 20px}}
+</style>
+</head>
+<body class="lang-en">
+<div class="wrap">
+<header>
+ <div>
+  <div class="h-t"><span class="en">Ch.1 · Proofs about triangles</span><span class="zh">第 1 章 · 三角形的证明</span></div>
+  <div class="h-s"><span class="en">1.2 Right triangles · BNUE G8B p20–p26</span><span class="zh">1.2 直角三角形 · 北师大版八下 p20–p26</span></div>
+ </div>
+ <div class="controls">
+  <div class="segment" id="langseg">
+   <button data-lang="en" class="on">EN</button><button data-lang="mix">双语</button><button data-lang="zh">中</button>
+  </div>
+  <div class="segment" id="themseg">
+   <button data-theme="auto">自动</button><button data-theme="light">亮</button><button data-theme="dark">暗</button>
+  </div>
+ </div>
+</header>
+
+<nav>
+ <div class="nav-h"><span class="en">HOW THIS SECTION FLOWS</span><span class="zh">这一节怎么走</span></div>
+ <div id="nav"></div>
+</nav>
+
+<main id="main"></main>
+</div>
+
+<script>
+/* ===== 已校验视频库：全部 oembed 确认为 Khan Academy 官方频道 ===== */
+const YT={
+ bt_complement:"BTnAlNSgNsY",      /* Complementary and supplementary angles */
+ tri_angle:"hmj3_zbz2eg",          /* Triangle angle example 1 */
+ pyth_intro:"AA6RfgP-AHU",         /* The Pythagorean theorem intro */
+ pyth_rt:"TjOlZr_2uW4",            /* Pythagorean theorem with right triangle */
+ pyth_sim:"LrS5_l-gk94",           /* Pythagorean theorem proof using similarity */
+ pyth_bhaskara:"1ul8g55dYA4",      /* Bhaskara's proof of the Pythagorean theorem */
+ hl_cong:"8poW-IcyU48",            /* Hypotenuse leg congruence */
+ prove_cong:"Q8EtrFIHJuc",         /* Proving triangle congruence */
+ find_cong:"d5UCZ9hO8X4",          /* Finding congruent triangles */
+ sss:"CJrVOf_3dN0",                /* Congruent triangles and SSS */
+ pyth_dist:"apkT6rVE8qo",          /* Example finding distance with Pythagorean theorem */
+ pyth_word:"jVvpQAIrJ-o",          /* Multi-step word problem with Pythagorean theorem */
+ rt_4545:"McINBOFCGH8"             /* 45-45-90 triangle side ratios */
+};
+const VIDEO={
+ base:[
+  {id:"bt_complement",t:"Complementary and supplementary angles",zh:"Complementary & supplementary angles",c:"base",why:L("Two angles adding to 90° are complementary. The two acute angles of a right triangle are exactly that.","两个角加起来 90° 叫互余。直角三角形那两锐角，正好互余。")},
+  {id:"tri_angle",t:"Triangle angle example 1",zh:"Find an angle from the triangle's angles",c:"base",why:L("Given two angles, use the 180° sum to find the third — this section uses that step again and again.","已知两个角，用内角和 180° 算出第三个角——本节反复用这一步。")}
+ ],
+ pyth:[
+  {id:"pyth_intro",t:"The Pythagorean theorem intro",zh:"Pythagorean theorem intro",c:"core",why:L("The Pythagorean theorem on p20: the squares of the two legs add to the square of the hypotenuse. See where it comes from.","课本 p20 的勾股定理：两直角边的平方和等于斜边的平方。先看它怎么来的。")},
+  {id:"pyth_rt",t:"Pythagorean theorem with right triangle",zh:"Pythagoras on a right triangle",c:"core",why:L("Spot the hypotenuse first, then apply a²+b²=c².","认准哪条是斜边，再套 a²+b²=c²。")},
+  {id:"pyth_sim",t:"Pythagorean theorem proof using similarity",zh:"Prove Pythagoras with similar triangles",c:"ext",why:L("The reading on p23 uses areas; this one uses similarity — another way to prove the same thing.","课本 p23 阅读欣赏给的是面积法；这条用相似，换个角度再证一次。")},
+  {id:"pyth_bhaskara",t:"Bhaskara's proof of the Pythagorean theorem",zh:"Bhaskara's area proof",c:"ext",why:L("Also an area proof — compare it with the picture on p23.","同样是面积法，和课本 p23 那张图对照着看。")}
+ ],
+ hl:[
+  {id:"hl_cong",t:"Hypotenuse leg congruence",zh:"Hypotenuse-leg (HL) test",c:"core",why:L("HL on p25: if the hypotenuse and one leg match, two right triangles are congruent.","课本 p25 的 HL：斜边和一条直角边对应相等，两个直角三角形全等。")},
+  {id:"prove_cong",t:"Proving triangle congruence",zh:"Prove triangle congruence",c:"core",why:L("After HL, how do you write the proof in full? Watch this worked example.","HL 之后怎么把证明写完整，看这条的书写示范。")},
+  {id:"find_cong",t:"Finding congruent triangles",zh:"Find congruent triangles",c:"ext",why:L("Practice: which two triangles are congruent, and by which test?","练眼力：哪两个三角形全等，依据哪条判定。")},
+  {id:"sss",t:"Congruent triangles and SSS",zh:"Congruent triangles & SSS",c:"ext",why:L("The proof of HL comes back to SSS in the end. Here's SSS once more.","HL 的证明最后还是落回 SSS。这条把 SSS 再过一遍。")}
+ ],
+ use:[
+  {id:"pyth_dist",t:"Example finding distance with Pythagorean theorem",zh:"Find a distance with Pythagoras",c:"ext",why:L("Like the ladder problem on p26: turn the situation into a right triangle, then calculate.","课本 p26 梯子题那一类：把情境变成直角三角形再算。")},
+  {id:"pyth_word",t:"Multi-step word problem with Pythagorean theorem",zh:"Multi-step Pythagoras word problem",c:"ext",why:L("When it takes more than one step, first draw clearly which side is the hypotenuse.","两步以上才用得上时，先画清楚哪条是斜边。")},
+  {id:"rt_4545",t:"45-45-90 triangle side ratios",zh:"45-45-90 side ratios",c:"ext",why:L("What happens when isosceles meets a right angle — a hook for the next section.","等腰碰上直角会怎样——留个钩子，下一节接着走。")}
+ ]
+};
+const WHY={base:L("Flip a true sentence — does the flipped one still hold? This section is all about that: 'back and forth'. Start with two clips about angles and complementary angles.","把一句对的话倒过来说，倒过来那句还对吗？直角三角形这一节，就围着这种「正过来、倒过来」打转。先看两段关于角和互余的。"),
+ pyth:L("On p21 your book does something clever to prove the converse of Pythagoras: it builds a right triangle first, then proves it congruent. To get that move, watch the Pythagorean theorem itself.","课本 p21 证勾股逆定理时做了一件聪明事：先另造一个直角三角形，再证它和原来的全等。要懂这招，先看勾股定理本身。"),
+ hl:L("The HL test on p25 actually comes back to Pythagoras and SSS. Watch these and you'll see HL isn't a rule out of nowhere.","课本 p25 的 HL 判定，证明其实绕回勾股和 SSS。看懂这组，你就明白 HL 不是凭空冒出来的新规矩。")};
+
+const SECTIONS=[
+ {id:"inverse",n:"0",t:"说反一句话，还成立吗",et:"Flip the sentence"},
+ {id:"diag",n:"1",t:"到底是不是直角三角形",et:"Is it really right?"},
+ {id:"invariant",n:"2",t:"一个字记住直角三角形",et:"One thing to remember"},
+ {id:"rule",n:"3",t:"构造是怎么想出来的",et:"Where the construction comes from"},
+ {id:"video",n:"4",t:"英文视频",et:"Watch in English"},
+ {id:"solo",n:"5",t:"试试你能写到哪一步",et:"How far can you go"},
+ {id:"task",n:"6",t:"讲给学弟听",et:"Teach a younger student"}
+];
+
+const KEY="bnu8_sample_right";
+let S=(function(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let cur="inverse";
+function L(a,b){return '<span class="en">'+a+'</span><span class="zh">'+b+'</span>'}
+function PH(en,zh){return document.body.classList.contains('lang-en')?en:zh}
+
+function renderNav(){
+ document.getElementById("nav").innerHTML=SECTIONS.map(s=>
+  '<div class="nav-i '+(cur===s.id?'on':'')+'" data-go="'+s.id+'"><span><span class="n">'+s.n+'</span> '+L(s.et,s.t)+'</span>'+(S[s.id]?'<span class="chip ok">✓</span>':'')+'</div>'
+ ).join("");
+ document.querySelectorAll("#nav [data-go]").forEach(b=>b.onclick=()=>{cur=b.dataset.go;render()});
+}
+
+function videoBlock(list){
+ return list.map(v=>{
+  const wat=S["v_"+v.id];
+  const why=v.why?'<div class="src">'+v.why+'</div>':'';
+  return '<div class="vid"><div class="vid-h"><span class="title">'+L(v.t,v.zh)+'</span><span class="meta"><span class="tag '+v.c+'">'+({base:L("Start here","先看"),core:L("Textbook","课本"),ext:L("Extra","加餐")}[v.c])+'</span>'+(wat?'<span class="chip ok">✓ '+L("Seen","已看")+'</span>':'')+'<button class="sec" data-v="'+v.id+'">'+(wat?L("Replay","重播"):L("▶ Play","▶ 播放"))+'</button></span></div>'+
+   '<div id="box_'+v.id+'" style="display:'+(wat?'block':'none')+'">'+(wat?iframe(v.id):'')+why+'</div></div>';
+ }).join("");
+}
+function iframe(id){return '<div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/'+YT[id]+'?rel=0&playsinline=1" title="Khan Academy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'}
+function bindVideos(root){
+ root.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{
+  const id=b.dataset.v,box=root.querySelector("#box_"+id);
+  if(box.style.display==="none"){box.style.display="block";box.insertAdjacentHTML("afterbegin",iframe(id));S["v_"+id]=true;save();b.innerHTML=L("Replay","重播");}
+  else{box.style.display="none";box.querySelector(".ytwrap")?.remove();}
+ });
+}
+
+/* 视频组间的"说出来"钩子：只记录动作，不评判内容 */
+function sayHook(key,promptEn,promptZh,extra){
+ const done=S["say_"+key];
+ return '<div class="note blue" style="margin-top:10px"><b>'+L("Say it in your own words","用你自己的话说一遍")+'</b><br>'+
+  L(promptEn,promptZh)+
+  '<textarea data-sayta="'+key+'" placeholder="'+PH("Write a sentence in your own words…","写一句你自己的话…")+'" style="margin-top:8px;min-height:52px"></textarea>'+
+  '<div class="qrow" style="margin-top:6px"><button class="sec" data-saybtn="'+key+'">'+L("Said it","说完了")+'</button>'+
+  '<span class="sayhint" style="font-size:12px;color:var(--muted)"></span>'+
+  (done?'<span class="chip ok">✓ '+L("Saved","已记下")+'</span>':'')+
+  (extra||'')+'</div></div>';
+}
+function bindSay(root){
+ root.querySelectorAll("[data-saybtn]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.saybtn,ta=root.querySelector('[data-sayta="'+k+'"]'),hint=b.parentElement.querySelector(".sayhint");
+  if(!ta||ta.value.trim().length<4){if(hint)hint.innerHTML=L("Write a sentence first","先写一句再说完");return}
+  S["say_"+k]=true;save();
+  if(hint)hint.innerHTML="";
+  b.parentElement.insertAdjacentHTML("beforeend",'<span class="chip ok">✓ '+L("Saved","已记下")+'</span>');
+  b.disabled=true;
+ });
+ root.querySelectorAll("[data-jumpdiag]").forEach(b=>b.onclick=()=>{
+  cur="diag";render();
+  setTimeout(()=>{const c=document.querySelectorAll("#dlist .qcard")[4];if(c){c.scrollIntoView({block:"center"});c.style.outline="2px solid var(--blue)"}},60);
+ });
+}
+
+function render(){
+ renderNav();
+ const m=document.getElementById("main");
+ if(cur==="inverse"){renderInverse(m)}
+ else if(cur==="diag"){renderDiag(m)}
+ else if(cur==="invariant"){renderInvariant(m)}
+ else if(cur==="rule"){renderRule(m)}
+ else if(cur==="video"){renderVideo(m)}
+ else if(cur==="solo"){renderSolo(m)}
+ else if(cur==="task"){renderTask(m)}
+}
+
+/* 0 · 互逆命题引入 */
+function renderInverse(m){
+ m.innerHTML='<div class="sec-id">STEP 0</div><h2>'+L("Flip the sentence, still true?","说反一句话，还成立吗")+'</h2>'+
+ '<p class="lead">'+L("Take a true sentence and say it backwards. Is the backwards one still true? Try it on right triangles.","把一句对的话倒过来说，倒过来那句还对吗？拿直角三角形试一试。")+'</p>'+
+ '<div class="step">'+L("Two sentences, one flip","两句话，翻一次")+'</div>'+
+ '<div class="box blue"><p>'+WHY.base+'</p></div>'+
+ '<div class="note blue"><b>'+L("Try these two","看这两句")+'</b><br>'+
+ L("A right triangle has two acute angles adding to 90°. Flip it: a triangle with two acute angles adding to 90° is a right triangle. Does the flipped one hold?","直角三角形的两个锐角加起来 90°。倒过来：两个锐角加起来 90° 的三角形是直角三角形。倒过来这句成立吗？")+'</div>'+
+ '<div class="note"><b>'+L("Careful — flipping is not free","当心——倒过来不白送")+'</b><br>'+
+ L("If a=b then a²=b² — true. Flip it: if a²=b² then a=b — not always, because a could be negative. A true sentence can have a false flip. So the flipped one must be proved on its own.","如果 a=b，那么 a²=b²——对。倒过来：如果 a²=b²，那么 a=b——不一定，a 可能是负数。对的话倒过来未必对，所以倒过来那句要单独证。")+'</div>'+
+ '<h3>'+L("Watch these","先看这两段")+'</h3>'+videoBlock(VIDEO.base)+
+ sayHook("base","What is the difference between a statement and its converse? Explain with the a=b example.","一句话和它倒过来的话，差在哪？用 a=b 那个例子讲一遍。")+
+ '<div class="note">'+L("That back-and-forth is called a converse. Next: can you tell, without calculating, whether a triangle is right?","这种正过来、倒过来叫互逆。下面看看：不算的话，你能判断一个三角形是不是直角吗？")+'</div>';
+ bindVideos(m);bindSay(m);
+}
+/* 1 · 诊断 */
+const DIAG=[
+ {s:L("∠A=40°, ∠B=50°, so ∠C=90°","∠A=40°，∠B=50°，所以 ∠C=90°"),k:"ok",why:L("Angle sum is 180°, so the third angle must be 90°. Strictly follows.","内角和 180°，第三个角必然是 90°。能严格推出。"),mis:L("You'd only pick otherwise by miscalculating.","算错了才会选别的。")},
+ {s:L("Sides 5, 12, 13 — so it's a right triangle","三边是 5、12、13，所以是直角三角形"),k:"ok",why:L("5²+12²=13² — the converse of Pythagoras decides it.","5²+12²=13²，勾股逆定理，能判定。"),mis:L("Memorising 'Pythagorean triple' without seeing 25+144=169.","只记住「勾股数」这个名字，说不出 25+144=169。")},
+ {s:L("Sides 5, 12, 14 — so it's a right triangle","三边是 5、12、14，所以是直角三角形"),k:"no",why:L("5²+12²≠14² — not right. Sides don't satisfy it, so you can't conclude.","5²+12²≠14²，不是直角。边不满足就不能判。"),mis:L("Seeing two numbers close to the third and calling it right.","看到两个数加上去和第三个数接近就当直角。")},
+ {s:L("The angle looks right in the drawing, so it is right","图上这个角画得像直角，所以是直角"),k:"mid",why:L("Only looks that way. A drawing can be crooked; your eyes aren't a reason.","只是画得像。图可以画歪，视觉不是理由。"),mis:L("★ Watch this one: looking right and being right are different.","★ 这条要留心：看着像直角就当结论。")},
+ {s:L("Two sides are equal, so it's an isosceles right triangle","两条边相等，所以是等腰直角三角形"),k:"no",why:L("Not enough info. Equal sides only give isosceles, not a right angle.","缺条件。两边相等只说明等腰，推不出有直角。"),mis:L("Mixing up 'isosceles' with 'isosceles right'.","把「等腰」和「等腰直角」混为一件事")}
+];
+function renderDiag(m){
+ m.innerHTML='<div class="sec-id">STEP 1</div><h2>'+L("Is it really right?","到底是不是直角三角形？")+'</h2>'+
+ '<p class="lead">'+L("For each one, pick: must be true / only looks true / not enough info. No drawing — just judge.","逐条选：一定对／只是看着对／条件不够。不用画图，就凭判断。")+'</p>'+
+ '<div class="step">'+L("5 quick calls","5 句话，马上选")+'</div><div id="dlist"></div><div id="dres"></div>';
+ const dl=m.querySelector("#dlist");
+ DIAG.forEach((d,i)=>{
+  const row=document.createElement("div");row.className="qcard";
+  row.innerHTML='<div class="qt">'+(i+1)+'. '+d.s+'</div><div class="qrow">'+
+   '<button class="sec" data-k="ok">'+L("Strictly follows","能严格推出")+'</button><button class="sec" data-k="mid">'+L("Only looks so","只是看起来")+'</button><button class="sec" data-k="no">'+L("Not enough info","缺条件")+'</button></div><div class="fb" id="df'+i+'"></div>';
+  dl.appendChild(row);
+  const fb=row.querySelector("#df"+i);
+  row.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+   const pick=b.dataset.k,ok=pick===d.k;
+   fb.className="fb show "+(ok?"ok":"err");
+   fb.innerHTML=(ok?'✓ ':'✗ ')+d.why+(ok?'':'<br>'+d.mis);
+   S["d"+i]=pick;save();
+  });
+ });
+ const done=DIAG.map((d,i)=>S["d"+i]===d.k?1:0).reduce((a,b)=>a+b,0);
+ m.querySelector("#dres").innerHTML='<div class="note '+(done<DIAG.length?'blue':'')+'"><b>'+done+' / '+DIAG.length+'</b> '+
+  (S.d5==="ok"?'<span class="chip no">'+L("For #5 you picked 'strictly follows'. Equal sides only give isosceles, not a right angle. When 'isosceles' and 'right' appear together, ask one more question.","第 5 条你选了「能严格推出」。两边相等只给等腰，不给直角。再遇到「等腰」和「直角」一起出现，多问一句。")+'</span>':L("For #5, keep this in mind: isosceles is not the same as isosceles right.","第 5 条留个心眼：等腰不等于等腰直角。"))+'</div>';
+}
+/* 2 · 不变量 */
+function renderInvariant(m){
+ m.innerHTML='<div class="sec-id">STEP 2</div><h2>'+L("One thing to remember","一个字记住直角三角形")+'</h2>'+
+ '<div class="inv"><div class="lbl">'+L("The 90° angle","那个 90°")+'</div><p style="font-size:16px;margin-top:6px">'+L("Pin down one 90° angle, and the rest follows: the other two angles add to 90°, the sides fit a²+b²=c², and congruence needs only the hypotenuse plus one leg.","钉死一个 90°，别的关系全跟着来：另两个角互余，三边满足 a²+b²=c²，全等只要斜边加一条直角边。")+'</p></div>'+
+ '<p>'+L("Two acute angles complementary, the Pythagorean theorem, its converse, HL — they are all this one right angle at work.","两锐角互余、勾股定理、勾股逆定理、HL——说来说去都是这个直角在起作用。")+'</p>'+
+ '<div class="note blue"><b>'+L("Looks vs proof","看着对 ≠ 证出对")+'</b><br>'+L("A right-angle mark printed in the book is a promise, not a proof. Only a calculation or a theorem makes it certain.","书上印个直角符号，那是约定，不是证明。只有算出来、或者用定理推出来，才算数。")+'</div>'+
+ '<h3>'+L("Try to break it","试着把它画歪")+'</h3>'+
+ '<p>'+L("Draw the right triangle badly — lopsided, ugly, way off scale. Is it still a right triangle? Your eyes are not sure. The conditions say yes. Which do you trust?","把这个直角三角形画得歪歪扭扭、比例全错。它还是直角三角形吗？眼睛拿不准，条件说一定是。你信谁？")+'</p>'+
+ '<div class="note">'+L("The 90° angle does not care how your drawing looks. What matters is whether the angles add up and the sides fit a²+b²=c².","那个 90° 不管你画得好不好看。该问的是：角加起来对不对，边满不满足 a²+b²=c²。")+'</div>';
+}
+/* 3 · 构造 */
+function renderRule(m){
+ m.innerHTML='<div class="sec-id">STEP 3</div><h2>'+L("The construction trick","构造是怎么想出来的")+'</h2>'+
+ '<div class="step">'+L("Learn the move, not the answer","学的是招，不是答案")+'</div>'+
+ '<div class="rule">'+
+  '<div class="ri">'+L("To prove a triangle is right when all you have is a relation between sides → first build a right triangle whose two legs equal the two sides you know.","想证一个三角形是直角，手里只有边的关系 → 先另造一个直角三角形，让它两条直角边等于已知的两条边。")+'</div>'+
+  '<div class="ri">'+L("Once it's built, use Pythagoras to get its hypotenuse = the third side of the original → prove the two triangles congruent by SSS.","造好之后，用勾股算出它的斜边 = 原来三角形的第三边 → 用 SSS 证两个三角形全等。")+'</div>'+
+  '<div class="ri">'+L("Corresponding angles of congruent triangles are equal → the original angle = the built right angle = 90°.","全等三角形对应角相等 → 原来的角 = 造出来的那个直角 = 90°。")+'</div>'+
+  '<div class="ri">'+L("The proof of HL uses Pythagoras in reverse: equal hypotenuse and one leg → work out the other leg is equal too → back to SSS again.","HL 的证明把勾股反过来用：斜边和一条直角边相等 → 算出另一条直角边也相等 → 还是回到 SSS。")+'</div>'+
+ '</div>'+
+ '<h3>'+L("What changes, what stays","变的和不变的")+'</h3>'+
+ '<p>'+L("The two given sides can be long or short; the triangle can sit in any position. Those change. What never changes: you can always build a right triangle from those two sides, and SSS links it back to the one you were given.","已知的两边可长可短，图形可以任意摆。这些都在变。不变的是：你总能拿这两条边造出一个直角三角形，再用 SSS 把它和原题那个连起来。")+'</p>'+
+ '<table class="tbl"><tr><th>'+L("Situation","情境")+'</th><th>'+L("What you build","构造什么")+'</th><th>'+L("What you get","读出什么")+'</th></tr>'+
+ '<tr><td>'+L("Given AB²+AC²=BC², prove ∠A=90°","已知 AB²+AC²=BC²，证 ∠A=90°")+'</td><td>'+L("Build Rt△A′B′C′ with legs AB and AC","作 Rt△A′B′C′，两直角边取 AB、AC")+'</td><td>'+L("Pythagoras → B′C′=BC → SSS → ∠A=90°","勾股 → B′C′=BC → SSS → ∠A=90°")+'</td></tr>'+
+ '<tr><td>'+L("Two right triangles: equal hypotenuse and one equal leg","两个直角三角形：斜边和一条直角边相等")+'</td><td>'+L("Use Pythagoras to get the other leg","用勾股算出另一条直角边")+'</td><td>'+L("Three sides equal → SSS → congruent (HL)","三边相等 → SSS → 全等（HL）")+'</td></tr></table>'+
+ '<div class="note blue"><b>'+L("See the pattern","看出门道了吗")+'</b><br>'+L("Both proofs do the same thing: turn what you are given into three pairs of equal sides, then use SSS. Keep the move; the two conclusions follow from it.","两个证明是同一招：把手里的条件凑成三边对应相等，再上 SSS。记住这招，两条结论都从它来。")+'</div>'+
+ '<h3>'+L("Your turn","轮到你了")+'</h3>'+
+ '<p>'+L("New problem: two right triangles share an equal hypotenuse and one equal leg. Write four parts — which side I compute → which theorem gives it → which two triangles I want congruent → which test finishes it.","新题：两个直角三角形斜边相等、一条直角边相等。写四段——我算哪条边 → 用哪条定理算 → 想凑哪两个三角形全等 → 最后用哪条判定。")+'</p>'+
+ '<textarea id="gen" placeholder="'+PH("I compute… → using… → I want to match… → I use…","我算… → 用… → 我想凑… → 我用…")+'"></textarea>'+
+ '<div class="qrow"><button class="act" id="gensub">'+L("Submit","提交")+'</button><span id="genfb" class="chip"></span></div>';
+ const ta=m.querySelector("#gen"),btn=m.querySelector("#gensub"),fb=m.querySelector("#genfb");
+ btn.onclick=()=>{
+  const v=ta.value;
+  const zhHas=["算","勾股","凑","全等","判定"].filter(k=>v.includes(k)).length;
+  const enHas=["compute","pythag","triangle","congru","sss","hl"].filter(k=>v.toLowerCase().includes(k)).length;
+  const has=Math.max(zhHas,enHas);
+  if(v.length<12){fb.className="chip no";fb.innerHTML=L("Write all four parts","四段都写到了再提交")}
+  else if(has>=3){fb.className="chip ok";fb.innerHTML=L("✓ All four parts written","✓ 四段都写到了");S.rule=true;save();renderNav()}
+  else{fb.className="chip mid";fb.innerHTML=L("Only "+has+" parts so far — check the four steps above","写到了 "+has+" 段——对照上面四步补全")}
+ };
+}
+/* 4 · 视频 */
+function renderVideo(m){
+ m.innerHTML='<div class="sec-id">STEP 4</div><h2>'+L("Watch it in English","听英文再过一遍")+'</h2>'+
+ '<p class="lead">'+L("Three groups: why the Pythagorean theorem works, HL and congruence, then using them.","三组：勾股为什么成立、HL 与全等、拿来怎么用。")+'</p>'+
+ '<div class="step">'+L("Part 1 · why Pythagoras works","第一组 · 勾股为什么成立")+'</div>'+videoBlock(VIDEO.pyth)+
+ sayHook("pyth","Your book proves the converse by building a right triangle. Now — explain the Pythagorean theorem itself in your own words.","课本证逆定理靠「造一个直角三角形」。现在用自己的话讲清勾股定理本身。")+
+ '<div class="step">'+L("Part 2 · HL and congruence","第二组 · HL 与全等")+'</div>'+videoBlock(VIDEO.hl)+
+ sayHook("hl","HL only works for right triangles. Why does the hypotenuse plus one leg fix the whole triangle?","HL 只在直角三角形里成立。为什么斜边加一条直角边，就能定死整个三角形？",'<button class="sec" data-jumpdiag>'+L("Go re-judge","回去重判")+'</button>')+
+ '<div class="step">'+L("Part 3 · using them","第三组 · 拿来用")+'</div>'+videoBlock(VIDEO.use)+
+ '<p class="src">'+L("In the order of section 3, p20–p26.","按课本第 3 节顺序，p20–p26。")+'</p>';
+ bindVideos(m);bindSay(m);
+}
+/* 5 · SOLO 开放题 */
+const SOLO_Q=[
+ {lv:"U",q:L("What is the relation between the two acute angles of a right triangle?","直角三角形的两个锐角有什么关系？"),ph:PH("Just the conclusion","只写结论即可")},
+ {lv:"M",q:L("List every way you can think of to decide that a triangle is right.","列出你能想到的、判定一个三角形是直角三角形的所有方法。"),ph:PH("List them one by one","一条一条列")},
+ {lv:"R",q:L("In △ABC, AB²+AC²=BC². Following the book, build another right triangle and prove congruence; write the full proof that ∠A=90°, and explain what your built triangle does.","已知 △ABC 中 AB²+AC²=BC²。照课本的办法，另作一个直角三角形再证全等，写出 ∠A=90° 的完整证明，并说清你作的那个三角形起了什么作用。"),ph:PH("Write the proof, each step with a reason, and explain the construction's role.","写出证明，每步带依据，并说明构造的作用")},
+ {lv:"EA",q:L("A younger student says: SSA in general can't prove congruence — why does HL work for right triangles? Answer them.","学弟说：SSA 一般不能证全等，凭什么直角三角形的 HL 就行？请你回答他。"),ph:PH("Answer in your own words.","用你自己的话回答")}
+];
+function renderSolo(m){
+ m.innerHTML='<div class="sec-id">STEP 5</div><h2>'+L("How far can you go","看看你能写到哪一步")+'</h2>'+
+ '<p class="lead">'+L("Write as much as you can. Getting it into words is the whole point.","能写多少写多少，写下来才算数。")+'</p>';
+ SOLO_Q.forEach((s,i)=>{
+  const wrap=document.createElement("div");wrap.className="qcard";
+  const lbl={U:L("Conclusion only","只写结论"),M:L("List properties","列出性质"),R:L("Write the proof","写出证明"),EA:L("Answer the challenge","回答反问")}[s.lv];
+  wrap.innerHTML='<div class="solo" style="border:none;padding:0 0 8px"><span class="lv '+s.lv.toLowerCase()+'">'+s.lv+'</span><b>'+lbl+'</b></div><div class="qt">'+s.q+'</div><textarea id="sq'+i+'" placeholder="'+s.ph+'"></textarea><div class="fb" id="sf'+i+'"></div>';
+  m.appendChild(wrap);
+ });
+ const btn=document.createElement("button");btn.className="act";btn.innerHTML=L("Check my answer","看结果");btn.style.marginTop="10px";m.appendChild(btn);
+ const note=document.createElement("div");note.className="note";note.style.marginTop="12px";m.appendChild(note);
+ btn.onclick=()=>{
+  let lv=0;
+  SOLO_Q.forEach((s,i)=>{const v=m.querySelector("#sq"+i).value;if(v.trim().length>=8){lv=i+1;const fb=m.querySelector("#sf"+i);fb.className="fb show ok";fb.innerHTML=L("✓ Written","✓ 写出来了")}});
+  const names=[L("Nothing down yet","还没落笔"),L("Conclusion only","只写了结论"),L("Properties listed","列出了性质"),L("Proof written","写出了证明"),L("Challenge answered","回答了反问")];
+  note.innerHTML='<b>'+L("You got to","你到了")+' '+names[lv]+'</b> · '+L("Next step","下一步")+'：'+
+   (lv<3?L("Add a why after each claim","试着把结论后面的「为什么」写出来。"):lv===3?L("Answer the last question: why HL is the exception to SSA","试着回答最后一问：HL 凭什么是 SSA 的例外。"):L("Now you can explain to someone else where HL and SSA part ways","你能把 HL 和 SSA 的分界讲给别人听了。"));
+  S.solo=lv;save();renderNav();
+ };
+}
+/* 6 · 表现性任务 */
+function renderTask(m){
+ m.innerHTML='<div class="sec-id">STEP 6</div><h2>'+L("Teach a younger student","讲给学弟听")+'</h2>'+
+ '<div class="task">'+
+ '<div class="gp"><b>'+PH("Who's asking","谁在问")+'</b><div>'+PH("A Year-8 student. He says: isn't HL just SSA? SSA can't prove congruence — why does it work for right triangles?","刚上八年级的学弟。他说：「HL 不就是 SSA 吗？SSA 不是不能证全等吗，怎么到了直角三角形就行？」")+'</div></div>'+
+ '<div class="gp"><b>'+PH("Your job","你要干嘛")+'</b><div>'+PH("Convince him, don't overpower him.","说服他，不是压他。")+'</div></div>'+
+ '<div class="gp"><b>'+PH("Write three parts","写三段")+'</b><div>'+PH("① Prove HL with Pythagoras + SSS, and explain what the right angle does; ② prove the converse of Pythagoras by 'building a right triangle'; ③ answer in your own words: where exactly do HL and SSA part ways.","① 用勾股加 SSS 证 HL，讲清直角帮了什么忙；② 用「造一个直角三角形」的办法证勾股逆定理；③ 用你的话回答他：HL 和 SSA 到底差在哪。")+'</div></div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("One thing to keep","记住这一句")+'</b><br>'+L("A right angle turns two sides into three. That is the whole difference between HL and SSA.","直角把两条边变成三条边。这就是 HL 和 SSA 的全部差别。")+'</div>'+
+ '<h3>'+L("Write your three parts","写这三段")+'</h3>'+
+ '<textarea id="t1" style="min-height:70px" placeholder="'+PH("① Prove HL with Pythagoras + SSS + the right angle's role","① 勾股加 SSS 证 HL + 直角的作用")+'"></textarea>'+
+ '<textarea id="t2" style="min-height:70px;margin-top:8px" placeholder="'+PH("② Prove the converse by building a right triangle","② 造直角三角形证勾股逆定理")+'"></textarea>'+
+ '<textarea id="t3" style="min-height:70px;margin-top:8px" placeholder="'+PH("③ Where do HL and SSA differ? In your words.","③ HL 和 SSA 差在哪？用你的话回答")+'"></textarea>'+
+ '<div class="qrow" style="margin-top:10px"><button class="act" id="tsub">'+L("Done","写完了")+'</button><span id="tfb" class="chip"></span></div>'+
+ '<div class="foot">'+L("Keep p20–p26 open. Rewatch any video whenever you need.","课本 p20–p26 摊开放着。卡住了就回去看重播。")+'</div>';
+ m.querySelector("#tsub").onclick=()=>{
+  const a=[m.querySelector("#t1").value,m.querySelector("#t2").value,m.querySelector("#t3").value];
+  const n=a.filter(x=>x.trim().length>=20).length;
+  const fb=m.querySelector("#tfb");
+  if(n===3){fb.className="chip ok";fb.innerHTML=L("✓ Three parts done — ready to show the Year-8 student","✓ 三段齐了，这份可以拿去给学弟看");S.task=true;save();renderNav()}
+  else{fb.className="chip mid";fb.innerHTML=L("Written "+n+"/3 parts — each part must be complete","写了 "+n+"/3 段——每段要写完整才交")}
+ };
+}
+
+/* 语言 / 主题 */
+function setLang(l){document.body.className=document.body.className.replace(/\blang-\w+\b/g,"");document.body.classList.add("lang-"+l);try{localStorage.setItem("bnu8_lang2",l)}catch(e){}document.querySelectorAll("#langseg button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l))}
+document.querySelectorAll("#langseg button").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);render()});
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("bnu8_theme",t)}catch(e){}document.querySelectorAll("#themseg button").forEach(b=>b.classList.toggle("on",b.dataset.theme===t))}
+document.querySelectorAll("#themseg button").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+try{const l=localStorage.getItem("bnu8_lang2")||"en",t=localStorage.getItem("bnu8_theme")||"light";setLang(l);setTheme(t)}catch(e){}
+render();
+</script>
+</body>
+</html>
