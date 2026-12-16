@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Proofs about Triangles · Vocabulary / 词汇表</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+:root{--ink:#1A1F36;--ink2:#59637E;--ink3:#8A94AD;--accent:#2F6BFF;--accent-deep:#3730A3;
+ --accent-soft:#E7EEFF;--page:#FFFFFF;--soft:#F6F8FC;--line:#E4E9F2;--ok:#0F9D58;--oksoft:#E8F7EE}
+@media(prefers-color-scheme:dark){:root{--ink:#F5F3FF;--ink2:#BCB6DB;--ink3:#8D87B5;--accent:#8A99FF;
+ --accent-deep:#CFC3FF;--accent-soft:#2A2560;--page:#11131C;--soft:#1B1E2B;--line:#2C3042;--ok:#4ADE80;--oksoft:#173426}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--page);
+ color:var(--ink);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px 80px}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;padding:18px 0 12px;font-size:13.5px;
+ border-bottom:1px solid var(--line)}
+.crumb a{color:var(--accent);text-decoration:none;font-weight:600;padding:3px 9px;border-radius:8px}
+.crumb a:hover{background:var(--accent-soft)}
+.crumb .sep{color:var(--ink3)}
+.crumb .here{color:var(--ink2);font-weight:600;padding:3px 2px}
+header{padding:38px 0 26px;background:none!important;box-shadow:none!important;border-radius:0!important}
+header h1{font-size:34px;line-height:1.3;margin:0 0 8px;font-weight:800;letter-spacing:-.5px}
+header .sub{color:var(--ink2);font-size:15px}
+.v-zh{display:none}
+body.lang-mix .v-zh{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 24px}
+.tools input[type=search]{flex:1;min-width:220px;font:inherit;font-size:15px;padding:12px 16px;border:1px solid var(--line);
+ border-radius:12px;background:var(--soft);color:var(--ink)}
+.tools button{font:inherit;font-size:14px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;
+ background:var(--soft);color:var(--ink);cursor:pointer}
+.tools button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tools .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tools .seg button{border:none;border-radius:0;background:var(--soft)}
+.tools .seg button+button{border-left:1px solid var(--line)}
+.progress{font-size:14px;color:var(--ink2);margin-left:auto}
+.group{margin:0 0 36px}
+.group h2{font-size:19px;margin:0 0 4px;font-weight:800}
+.group .gsub{font-size:14px;color:var(--ink2);margin:0 0 16px}
+body.lang-mix .gsub{margin-top:2px}
+.row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;padding:16px 18px;background:var(--soft);
+ border-radius:14px;margin:0 0 10px;border:1px solid transparent;transition:border .15s,background .15s}
+.row.known{background:var(--oksoft);border-color:var(--ok)}
+.word{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px}
+.word .w{font-size:21px;font-weight:800;letter-spacing:-.2px}
+.word .ipa{font-size:14px;color:var(--ink3);font-family:"SF Mono",Menlo,monospace}
+.word .pos{font-size:12px;color:var(--accent);font-style:italic;font-weight:700}
+.word .mean{font-size:16px;color:var(--ink2);font-weight:600}
+.speak{border:none;background:var(--accent-soft);color:var(--accent-deep);width:34px;height:34px;border-radius:50%;
+ cursor:pointer;font-size:16px;line-height:1;flex:none}
+.speak:hover{background:var(--accent);color:#fff}
+.eg{margin-top:7px;font-size:14.5px;color:var(--ink2);line-height:1.6}
+.eg .e-en{font-style:italic}
+.eg .e-zh{display:none;color:var(--ink3)}
+body.lang-mix .eg .e-zh{display:block;margin-top:2px}
+.acts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.known-btn{font:inherit;font-size:12.5px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+ background:var(--page);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.known-btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.empty{padding:40px;text-align:center;color:var(--ink3)}
+.hidden{display:none!important}
+@media(max-width:640px){.wrap{padding:0 18px 60px}header h1{font-size:27px}.row{grid-template-columns:1fr}.acts{flex-direction:row;justify-content:flex-end}.progress{margin-left:0;width:100%}}
+</style>
+</head>
+<body class="lang-en">
+<div class="wrap">
+<nav class="crumb" aria-label="breadcrumb">
+  <a href="home.html"><span>Home</span><span class="v-zh">首页</span></a><span class="sep">›</span>
+  <a href="math-g8b.html"><span>BNU Grade 8 · Volume 2</span><span class="v-zh">北师大版 · 八年级下册</span></a><span class="sep">›</span>
+  <span class="here"><span>Chapter 01 Vocabulary</span><span class="v-zh">第 1 章词汇表</span></span>
+</nav>
+<header>
+ <h1><span>Chapter 01 · Proofs about Triangles</span><span class="v-zh">第 1 章 · 三角形的证明</span></h1>
+ <div class="sub"><span>Words you will hear in the videos — say them, know them, then watch again.</span>
+ <span class="v-zh">视频里会听到的词——先会读、认识它，再看视频。</span></div>
+</header>
+<div class="tools">
+ <input id="q" type="search" placeholder="Search a word / 搜英文或中文…">
+ <span class="seg"><button data-lang="en">EN</button><button data-lang="mix">双语</button></span>
+ <button data-filter="all" class="on">全部 / All</button>
+ <button data-filter="unknown">只看未认识 / To learn</button>
+ <span class="progress" id="progress"></span>
+</div>
+<main><section class="group">
+    <h2><span>Core terms</span><span class="v-zh">核心术语</span></h2>
+    <p class="gsub"><span>Core terms</span><span class="v-zh">核心术语</span></p>
+    <div class="row" data-k="ch01_Cor_0">
+      <div>
+       <div class="word"><span class="w">proof</span><span class="ipa">/pruːf/</span><span class="pos">n.</span><span class="mean">证明</span></div>
+       <div class="eg"><span class="e-en">Write a proof, not just a guess.</span><span class="e-zh">写的是证明，不是猜测。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Cor_0">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Cor_1">
+      <div>
+       <div class="word"><span class="w">theorem</span><span class="ipa">/ˈθiərəm/</span><span class="pos">n.</span><span class="mean">定理</span></div>
+       <div class="eg"><span class="e-en">The theorem is true in every case.</span><span class="e-zh">定理在所有情况下都成立。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Cor_1">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Cor_2">
+      <div>
+       <div class="word"><span class="w">congruent</span><span class="ipa">/ˈkɒŋɡruənt/</span><span class="pos">adj.</span><span class="mean">全等的</span></div>
+       <div class="eg"><span class="e-en">These triangles are congruent.</span><span class="e-zh">这两个三角形全等。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Cor_2">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Cor_3">
+      <div>
+       <div class="word"><span class="w">congruence</span><span class="ipa">/ˈkɒŋɡruəns/</span><span class="pos">n.</span><span class="mean">全等</span></div>
+       <div class="eg"><span class="e-en">We prove congruence with SSS.</span><span class="e-zh">我们用 SSS 证明全等。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Cor_3">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Cor_4">
+      <div>
+       <div class="word"><span class="w">isosceles</span><span class="ipa">/aɪˈsɒsəliːz/</span><span class="pos">adj.</span><span class="mean">等腰的</span></div>
+       <div class="eg"><span class="e-en">An isosceles triangle has two equal sides.</span><span class="e-zh">等腰三角形有两条相等的边。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Cor_4">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Cor_5">
+      <div>
+       <div class="word"><span class="w">perpendicular bisector</span><span class="ipa">/ˌpɜːpənˈdɪkjələ ˈbaɪsektə/</span><span class="pos">n.</span><span class="mean">垂直平分线</span></div>
+       <div class="eg"><span class="e-en">The perpendicular bisector cuts the segment in half at 90°.</span><span class="e-zh">垂直平分线以 90° 把线段分成两半。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Cor_5">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Cor_6">
+      <div>
+       <div class="word"><span class="w">angle bisector</span><span class="ipa">/ˈæŋɡl ˈbaɪsektə/</span><span class="pos">n.</span><span class="mean">角平分线</span></div>
+       <div class="eg"><span class="e-en">The angle bisector splits the angle equally.</span><span class="e-zh">角平分线把角平分。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Cor_6">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Cor_7">
+      <div>
+       <div class="word"><span class="w">hypotenuse</span><span class="ipa">/haɪˈpɒtənjuːz/</span><span class="pos">n.</span><span class="mean">斜边</span></div>
+       <div class="eg"><span class="e-en">The hypotenuse is opposite the right angle.</span><span class="e-zh">斜边在直角对面。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Cor_7">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Cor_8">
+      <div>
+       <div class="word"><span class="w">leg</span><span class="ipa">/leɡ/</span><span class="pos">n.</span><span class="mean">直角边</span></div>
+       <div class="eg"><span class="e-en">The two legs meet at the right angle.</span><span class="e-zh">两条直角边在直角处相交。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Cor_8">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Cor_9">
+      <div>
+       <div class="word"><span class="w">converse</span><span class="ipa">/ˈkɒnvɜːs/</span><span class="pos">n.</span><span class="mean">逆命题</span></div>
+       <div class="eg"><span class="e-en">The converse swaps &quot;if&quot; and &quot;then&quot;.</span><span class="e-zh">逆命题把「如果」和「那么」对调。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Cor_9">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Cor_10">
+      <div>
+       <div class="word"><span class="w">equidistant</span><span class="ipa">/ˌiːkwɪˈdɪstənt/</span><span class="pos">adj.</span><span class="mean">等距的</span></div>
+       <div class="eg"><span class="e-en">A point on the bisector is equidistant from both ends.</span><span class="e-zh">平分线上的点到两端距离相等。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Cor_10">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Cor_11">
+      <div>
+       <div class="word"><span class="w">construction</span><span class="ipa">/kənˈstrʌkʃn/</span><span class="pos">n.</span><span class="mean">作图</span></div>
+       <div class="eg"><span class="e-en">Draw the construction with a compass.</span><span class="e-zh">用圆规完成作图。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Cor_11">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Cor_12">
+      <div>
+       <div class="word"><span class="w">compass</span><span class="ipa">/ˈkʌmpəs/</span><span class="pos">n.</span><span class="mean">圆规</span></div>
+       <div class="eg"><span class="e-en">Open the compass to the same width.</span><span class="e-zh">把圆规张到同样的宽度。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Cor_12">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Cor_13">
+      <div>
+       <div class="word"><span class="w">midpoint</span><span class="ipa">/ˈmɪdpɔɪnt/</span><span class="pos">n.</span><span class="mean">中点</span></div>
+       <div class="eg"><span class="e-en">Mark the midpoint of the segment.</span><span class="e-zh">标出线段的中点。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Cor_13">我认识</button>
+      </div>
+     </div>
+   </section><section class="group">
+    <h2><span>Question words</span><span class="v-zh">读题指令词</span></h2>
+    <p class="gsub"><span>Question words</span><span class="v-zh">读题指令词</span></p>
+    <div class="row" data-k="ch01_Que_0">
+      <div>
+       <div class="word"><span class="w">prove</span><span class="ipa">/pruːv/</span><span class="pos">v.</span><span class="mean">证明</span></div>
+       <div class="eg"><span class="e-en">Prove that the two angles are equal.</span><span class="e-zh">证明这两个角相等。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Que_0">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Que_1">
+      <div>
+       <div class="word"><span class="w">show that</span><span class="ipa">/ʃəʊ ðæt/</span><span class="pos">phrase</span><span class="mean">证明；说明</span></div>
+       <div class="eg"><span class="e-en">Show that AB equals AC.</span><span class="e-zh">说明 AB 等于 AC。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Que_1">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Que_2">
+      <div>
+       <div class="word"><span class="w">deduce</span><span class="ipa">/dɪˈdjuːs/</span><span class="pos">v.</span><span class="mean">推出</span></div>
+       <div class="eg"><span class="e-en">Deduce the size of the third angle.</span><span class="e-zh">推出第三个角的大小。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Que_2">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Que_3">
+      <div>
+       <div class="word"><span class="w">justify</span><span class="ipa">/ˈdʒʌstɪfaɪ/</span><span class="pos">v.</span><span class="mean">说明理由</span></div>
+       <div class="eg"><span class="e-en">Justify each step of your proof.</span><span class="e-zh">为证明的每一步说明理由。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Que_3">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Que_4">
+      <div>
+       <div class="word"><span class="w">state</span><span class="ipa">/steɪt/</span><span class="pos">v.</span><span class="mean">写出；陈述</span></div>
+       <div class="eg"><span class="e-en">State which theorem you used.</span><span class="e-zh">写出你用的是哪条定理。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Que_4">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Que_5">
+      <div>
+       <div class="word"><span class="w">apply</span><span class="ipa">/əˈplaɪ/</span><span class="pos">v.</span><span class="mean">应用</span></div>
+       <div class="eg"><span class="e-en">Apply the isosceles triangle theorem.</span><span class="e-zh">应用等腰三角形定理。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Que_5">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Que_6">
+      <div>
+       <div class="word"><span class="w">check whether</span><span class="ipa">/tʃek ˈweðə/</span><span class="pos">phrase</span><span class="mean">检验是否</span></div>
+       <div class="eg"><span class="e-en">Check whether the converse is true.</span><span class="e-zh">检验逆命题是否成立。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Que_6">我认识</button>
+      </div>
+     </div>
+   </section><section class="group">
+    <h2><span>Describing words</span><span class="v-zh">描述与比较</span></h2>
+    <p class="gsub"><span>Describing words</span><span class="v-zh">描述与比较</span></p>
+    <div class="row" data-k="ch01_Des_0">
+      <div>
+       <div class="word"><span class="w">reverse</span><span class="ipa">/rɪˈvɜːs/</span><span class="pos">v./n.</span><span class="mean">颠倒；反过来</span></div>
+       <div class="eg"><span class="e-en">Reverse the statement to get the converse.</span><span class="e-zh">把命题反过来得到逆命题。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Des_0">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Des_1">
+      <div>
+       <div class="word"><span class="w">follows</span><span class="ipa">/ˈfɒləʊz/</span><span class="pos">v.</span><span class="mean">由此得出</span></div>
+       <div class="eg"><span class="e-en">It follows that the angles are equal.</span><span class="e-zh">由此得出两角相等。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Des_1">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Des_2">
+      <div>
+       <div class="word"><span class="w">conclusion</span><span class="ipa">/kənˈkluːʒn/</span><span class="pos">n.</span><span class="mean">结论</span></div>
+       <div class="eg"><span class="e-en">Write the conclusion at the end.</span><span class="e-zh">最后写出结论。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Des_2">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Des_3">
+      <div>
+       <div class="word"><span class="w">property</span><span class="ipa">/ˈprɒpəti/</span><span class="pos">n.</span><span class="mean">性质</span></div>
+       <div class="eg"><span class="e-en">This is a property of isosceles triangles.</span><span class="e-zh">这是等腰三角形的性质。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Des_3">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Des_4">
+      <div>
+       <div class="word"><span class="w">assumption</span><span class="ipa">/əˈsʌmpʃn/</span><span class="pos">n.</span><span class="mean">假设</span></div>
+       <div class="eg"><span class="e-en">State your assumption first.</span><span class="e-zh">先说明你的假设。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Des_4">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Des_5">
+      <div>
+       <div class="word"><span class="w">valid</span><span class="ipa">/ˈvælɪd/</span><span class="pos">adj.</span><span class="mean">成立的；有效的</span></div>
+       <div class="eg"><span class="e-en">Is this argument valid?</span><span class="e-zh">这个推理成立吗？</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Des_5">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch01_Des_6">
+      <div>
+       <div class="word"><span class="w">strictly</span><span class="ipa">/ˈstrɪktli/</span><span class="pos">adv.</span><span class="mean">严格地</span></div>
+       <div class="eg"><span class="e-en">The two cases are strictly different.</span><span class="e-zh">两种情况严格不同。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch01_Des_6">我认识</button>
+      </div>
+     </div>
+   </section><div class="empty hidden" id="empty">没有匹配的词 / No words match.</div></main>
+</div>
+<script>
+const KEY='bnu8_vocab_ch01';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// 语言：与全站共用 bnu8_lang2，两档 en/mix
+function setLang(l){document.body.className=document.body.className.replace(/\blang-\w+\b/g,'');
+  document.body.classList.add('lang-'+l);
+  try{localStorage.setItem('bnu8_lang2',l)}catch(e){}
+  $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));}
+try{const l=(function(v){return v==='zh'?'mix':(v||'en')})(localStorage.getItem('bnu8_lang2'));setLang(l)}catch(e){}
+let known={};
+try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+let q='',onlyUnknown=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}}
+function speak(el){
+  const t=el.closest('.row').querySelector('.w').textContent.trim();
+  if(!('speechSynthesis' in window)){alert('This browser has no speech support');return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;
+  speechSynthesis.speak(u);
+}
+function toggle(el){
+  const k=el.dataset.k;
+  known[k]=!known[k];save();render();
+}
+function render(){
+  let total=0,done=0;
+  $$('.row').forEach(r=>{
+    const k=r.dataset.k, w=r.querySelector('.w').textContent.toLowerCase(),
+          m=r.querySelector('.mean').textContent, hit=(!q||w.includes(q.toLowerCase())||m.includes(q));
+    total++;if(known[k])done++;
+    const show=hit && (!onlyUnknown||!known[k]);
+    r.classList.toggle('hidden',!show);
+    const b=r.querySelector('.known-btn');
+    b.classList.toggle('done',!!known[k]);
+    b.textContent=known[k]?'✓ 已认识':'我认识';
+    r.classList.toggle('known',!!known[k]);
+  });
+  $('#progress').textContent='已认识 '+done+' / '+total;
+  const any=$$('.row').some(r=>!r.classList.contains('hidden'));
+  $('#empty').classList.toggle('hidden',any);
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('.speak');if(s){speak(s);return}
+  const b=e.target.closest('.known-btn');if(b){toggle(b);return}
+  const f=e.target.closest('[data-filter]');if(f){
+    onlyUnknown=f.dataset.filter==='unknown';
+    $$('[data-filter]').forEach(x=>x.classList.toggle('on',x===f));render();return
+  }
+  const lg=e.target.closest('[data-lang]');if(lg){setLang(lg.dataset.lang);return}
+});
+$('#q').addEventListener('input',e=>{q=e.target.value;render()});
+render();
+</script>
+</body>
+</html>
