@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Grade 8 Mathematics · BNU Volume 1 · Course Home</title>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('bnu8_theme')||'auto')}catch(e){}</script>
+<link rel="stylesheet" href="theme.css">
+<style>
+:root{
+  --kw-accent:#4F46E5; --kw-accent-soft:#eef2ff; --kw-accent-ink:#3730a3;
+  --kw-bg:#ffffff; --kw-card:#ffffff; --kw-line:#e6e8ef;
+  --kw-ink:#141824; --kw-muted:#5b6472;
+  --kw-ok:#15803d; --kw-ok-bg:#dcfce7;
+  --kw-shadow:0 1px 2px rgba(20,24,36,.04),0 8px 24px rgba(20,24,36,.05);
+}
+html[data-theme="dark"]{
+  --kw-accent:#a5b4fc; --kw-accent-soft:#232c4a; --kw-accent-ink:#c7d2fe;
+  --kw-bg:#0d1420; --kw-card:#182233; --kw-line:#2b364a;
+  --kw-ink:#f2f5fa; --kw-muted:#aab6c9;
+  --kw-ok:#86efac; --kw-ok-bg:#14532d;
+  --kw-shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.28);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --kw-accent:#a5b4fc; --kw-accent-soft:#232c4a; --kw-accent-ink:#c7d2fe;
+  --kw-bg:#0d1420; --kw-card:#182233; --kw-line:#2b364a;
+  --kw-ink:#f2f5fa; --kw-muted:#aab6c9;
+  --kw-ok:#86efac; --kw-ok-bg:#14532d;
+  --kw-shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.28);
+}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;background:var(--kw-bg);color:var(--kw-ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+.kw-wrap{max-width:1120px;margin:0 auto;padding:0 28px 60px}
+a{color:var(--kw-accent);text-decoration:none}
+button{font-family:inherit}
+
+/* ---------- thin top bar ---------- */
+.kw-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0;flex-wrap:wrap;border-bottom:1px solid var(--kw-line)}
+.kw-brand{display:flex;align-items:center;gap:12px;color:var(--kw-ink);text-decoration:none}
+.kw-mark{width:40px;height:40px;border-radius:11px;background:var(--kw-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;flex:none}
+html[data-theme="dark"] .kw-mark{color:#0d1420}
+.kw-brand-txt{font-size:18px;font-weight:800;line-height:1.25}
+.kw-brand-txt small{display:block;font-size:14px;color:var(--kw-muted);font-weight:600;margin-top:2px}
+.kw-right{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kw-seg{display:inline-flex;background:var(--kw-card);border:1px solid var(--kw-line);border-radius:999px;padding:3px}
+.kw-seg button{background:transparent;color:var(--kw-muted);font-size:14px;font-weight:600;padding:7px 14px;border:none;border-radius:999px;cursor:pointer}
+.kw-seg button.on{background:var(--kw-accent);color:#fff;font-weight:700}
+html[data-theme="dark"] .kw-seg button.on{color:#0d1420}
+html[data-theme="dark"] .kw-seg button:not(.on){color:var(--kw-muted)!important}
+
+/* ---------- course head ---------- */
+.kw-head{padding:44px 0 38px;border-bottom:1px solid var(--kw-line)}
+.kw-eyebrow{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--kw-accent-ink);background:var(--kw-accent-soft);border-radius:8px;padding:7px 14px;margin-bottom:20px}
+html[data-theme="dark"] .kw-eyebrow{color:var(--kw-accent-ink)}
+.kw-head h1{color:var(--kw-ink);font-size:clamp(34px,5.4vw,52px);line-height:1.14;font-weight:800;letter-spacing:-.025em;margin-bottom:6px}
+.kw-head h1 .zh{color:var(--kw-accent-ink)}
+html[data-theme="dark"] .kw-head h1 .zh{color:var(--kw-accent-ink)}
+.kw-head .desc{font-size:18px;line-height:1.75;color:var(--kw-muted);max-width:730px;margin-top:14px}
+.kw-head .desc .zh{color:var(--kw-muted)}
+.kw-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+body .kw-btn{font-size:16px;font-weight:700;padding:13px 26px;border:none;border-radius:11px;background:var(--kw-accent);color:#fff;cursor:pointer}
+html[data-theme="dark"] .kw-btn{color:#0d1420}
+body .kw-btn.ghost{background:transparent;color:var(--kw-accent);border:1.5px solid var(--kw-accent)}
+html[data-theme="dark"] .kw-btn.ghost{color:var(--kw-accent)}
+.kw-btn:hover{filter:brightness(.96)}
+
+/* ---------- section bar ---------- */
+.kw-secbar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:36px 0 18px;flex-wrap:wrap}
+.kw-secbar h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.kw-secbar .count{font-size:15px;color:var(--kw-muted);font-weight:600}
+
+/* ---------- course wall: unit cards ---------- */
+.kw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:960px){.kw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.kw-grid{grid-template-columns:1fr}}
+.kw-card{background:var(--kw-card);border:1px solid var(--kw-line);border-radius:18px;padding:22px 22px 20px;box-shadow:var(--kw-shadow);display:flex;flex-direction:column;transition:transform .16s ease,box-shadow .16s ease}
+.kw-card:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(20,24,36,.1)}
+html[data-theme="dark"] .kw-card:hover{box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.kw-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.kw-no{display:flex;align-items:center;gap:10px}
+.kw-no b{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--kw-accent-ink)}
+html[data-theme="dark"] .kw-no b{color:var(--kw-accent-ink)}
+.kw-no small{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--kw-muted);text-transform:uppercase;line-height:1.3}
+.kw-ring{position:relative;width:54px;height:54px;flex:none}
+.kw-ring svg{width:54px;height:54px;transform:rotate(-90deg)}
+.kw-ring .track{fill:none;stroke:var(--kw-accent-soft);stroke-width:6}
+.kw-ring .arc{fill:none;stroke:var(--kw-accent);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.kw-ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--kw-accent-ink)}
+html[data-theme="dark"] .kw-ring .pct{color:var(--kw-accent-ink)}
+.kw-title{font-size:22px;font-weight:800;line-height:1.3;letter-spacing:-.01em;min-height:58px}
+.kw-title .en{display:block}
+.kw-title .zh{display:block;font-size:19px;color:var(--kw-accent-ink);margin-top:2px}
+html[data-theme="dark"] .kw-title .zh{color:var(--kw-accent-ink)}
+.kw-book{font-size:15px;font-weight:700;color:var(--kw-muted);margin:12px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--kw-line)}
+.kw-lessons{list-style:none;display:flex;flex-direction:column;gap:2px;flex:1}
+.kw-lessons li a{display:flex;flex-direction:column;gap:1px;padding:8px 10px;border-radius:9px;color:var(--kw-ink);transition:background .14s}
+.kw-lessons li a:hover{background:var(--kw-accent-soft)}
+.kw-lessons li a.locked{color:var(--kw-muted);cursor:default}
+.kw-lessons li a.locked:hover{background:transparent}
+.kw-lessons .le{font-size:15px;font-weight:600;line-height:1.35}
+.kw-lessons .lz{font-size:13px;color:var(--kw-muted);line-height:1.35}
+.kw-lessons .arrow{color:var(--kw-accent);font-weight:800}
+.kw-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--kw-line)}
+.kw-badge{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--kw-ok-bg);color:var(--kw-ok)}
+.kw-badge.soon{background:var(--kw-accent-soft);color:var(--kw-accent-ink)}
+html[data-theme="dark"] .kw-badge.soon{color:var(--kw-accent-ink)}
+.kw-periods{font-size:13px;color:var(--kw-muted);font-weight:600}
+
+/* ---------- footer ---------- */
+.kw-foot{margin-top:44px;padding-top:22px;border-top:1px solid var(--kw-line);text-align:center;color:var(--kw-muted);font-size:14px;line-height:1.9}
+.kw-backup{margin:0 auto 20px;max-width:640px;text-align:left;background:var(--kw-card);border:1px solid var(--kw-line);border-radius:12px;padding:12px 18px}
+.kw-backup summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--kw-muted)}
+.kw-backup .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.kw-backup button{font-size:13px;font-weight:700;padding:8px 14px;border:1.5px solid var(--kw-accent);border-radius:9px;background:transparent;color:var(--kw-accent);cursor:pointer}
+html[data-theme="dark"] .kw-backup button{color:var(--kw-accent)}
+.kw-backup input[type=file]{font-size:13px;max-width:210px;color:var(--kw-muted)}
+#kwmsg{font-size:13px;color:var(--kw-muted);margin-top:8px}
+
+/* ---------- language layers: separate lines ---------- */
+.en{display:block}
+.zh{display:none}
+body.lang-mix .zh{display:block;font-size:.9em;margin-top:2px}
+body.lang-zh .en{display:block;font-size:.88em;color:var(--kw-muted);margin-top:3px}
+body.lang-zh .zh{display:block;font-size:1em;color:var(--kw-ink);margin-top:0}
+.kw-seg .en,.kw-seg .zh{display:inline;font-size:inherit;margin:0;color:inherit}
+/* 按钮/徽章/课时等紧凑控件：只显示当前语言一种，颜色强制继承控件本身，杜绝深字压深底 */
+.kw-btn .en,.kw-btn .zh,.kw-backup button .en,.kw-backup button .zh,
+.kw-badge .en,.kw-badge .zh,.kw-periods .en,.kw-periods .zh,.kw-no small .en,.kw-no small .zh{
+  display:none;font-size:inherit!important;color:inherit!important;margin:0!important;line-height:inherit!important}
+body.lang-en .kw-btn .en,body.lang-en .kw-backup button .en,body.lang-en .kw-badge .en,body.lang-en .kw-periods .en,body.lang-en .kw-no small .en,
+body.lang-mix .kw-btn .en,body.lang-mix .kw-backup button .en,body.lang-mix .kw-badge .en,body.lang-mix .kw-periods .en,body.lang-mix .kw-no small .en,
+body.lang-zh .kw-btn .zh,body.lang-zh .kw-backup button .zh,body.lang-zh .kw-badge .zh,body.lang-zh .kw-periods .zh,body.lang-zh .kw-no small .zh{display:inline!important}
+/* 每种语言下，紧凑控件里另一种语言必须隐藏（压过全局 .en/.zh 的 display:block） */
+body.lang-en .kw-btn .zh,body.lang-en .kw-backup button .zh,body.lang-en .kw-badge .zh,body.lang-en .kw-periods .zh,body.lang-en .kw-no small .zh,
+body.lang-mix .kw-btn .zh,body.lang-mix .kw-backup button .zh,body.lang-mix .kw-badge .zh,body.lang-mix .kw-periods .zh,body.lang-mix .kw-no small .zh,
+body.lang-zh .kw-btn .en,body.lang-zh .kw-backup button .en,body.lang-zh .kw-badge .en,body.lang-zh .kw-periods .en,body.lang-zh .kw-no small .en{display:none!important}
+</style>
+</head>
+<body>
+<div class="kw-wrap">
+<nav class="kw-nav">
+  <a class="kw-brand" href="home.html"><span class="kw-mark">数</span><span class="kw-brand-txt"><span class="en">Grade 8 Mathematics</span><span class="zh">八年级数学</span><small>北师大版 · 八年级上册 · BNU Edition</small></span></a>
+  <div class="kw-right">
+    <span class="kw-seg"><button data-lang="en" onclick="setLang('en')">English</button><button data-lang="mix" onclick="setLang('mix')">中英</button><button data-lang="zh" onclick="setLang('zh')">中文</button></span>
+    <span class="kw-seg"><button data-theme="light" onclick="setTheme('light')">☀</button><button data-theme="dark" onclick="setTheme('dark')">☾</button><button data-theme="auto" onclick="setTheme('auto')">◐</button></span>
+  </div>
+</nav>
+<div class="kw-head">
+  <span class="kw-eyebrow">北师大版 · 数学 · 八年级上册 &nbsp;|&nbsp; BNU Grade 8 · Volume 1</span>
+  <h1><span class="en">Grade 8 Math, Semester 1.</span><span class="zh">八年级数学·上册。</span></h1>
+  <p class="desc"><span class="en">Seven chapters in textbook order. Each chapter matches Khan Academy videos to the Chinese textbook — learned in Chinese at school, walked through in English at home.</span><span class="zh">七章，按课本顺序。每章把可汗视频对应到中国课本——学校中文学一遍，回家英文走一遍。</span></p>
+</div>
+<div class="kw-secbar"><h2><span class="en">Course contents</span><span class="zh">课程内容</span></h2><span class="count"><span class="en">7 chapters · all ready</span><span class="zh">7 章 · 全部已就绪</span></span></div>
+<div class="kw-grid">
+   <article class="kw-card" onclick="location.href='ch01.html'" style="cursor:pointer">
+     <div class="kw-card-top"><div class="kw-no"><b>01</b><small><span class="en">CH</span><span class="zh">第 1 章</span></small></div></div>
+     <div class="kw-title"><span class="en">The Pythagorean Theorem</span><span class="zh">勾股定理</span></div>
+     <div class="kw-book">北师大版 · 八年级上册 · 第 1 章（共 7 章）</div>
+     <div class="kw-lessons"><li><a><span class="le"><span class="en">Open chapter</span><span class="zh">打开本章</span> <span class="arrow">→</span></span><span class="lz"><span class="en">Khan videos + bilingual notes</span><span class="zh">可汗视频 + 中英对照</span></span></a></li></div>
+     <div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
+   </article>
+   <article class="kw-card" onclick="location.href='ch02.html'" style="cursor:pointer">
+     <div class="kw-card-top"><div class="kw-no"><b>02</b><small><span class="en">CH</span><span class="zh">第 2 章</span></small></div></div>
+     <div class="kw-title"><span class="en">Real Numbers</span><span class="zh">实数</span></div>
+     <div class="kw-book">北师大版 · 八年级上册 · 第 2 章（共 7 章）</div>
+     <div class="kw-lessons"><li><a><span class="le"><span class="en">Open chapter</span><span class="zh">打开本章</span> <span class="arrow">→</span></span><span class="lz"><span class="en">Khan videos + bilingual notes</span><span class="zh">可汗视频 + 中英对照</span></span></a></li></div>
+     <div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
+   </article>
+   <article class="kw-card" onclick="location.href='ch03.html'" style="cursor:pointer">
+     <div class="kw-card-top"><div class="kw-no"><b>03</b><small><span class="en">CH</span><span class="zh">第 3 章</span></small></div></div>
+     <div class="kw-title"><span class="en">Position & Coordinates</span><span class="zh">位置与坐标</span></div>
+     <div class="kw-book">北师大版 · 八年级上册 · 第 3 章（共 7 章）</div>
+     <div class="kw-lessons"><li><a><span class="le"><span class="en">Open chapter</span><span class="zh">打开本章</span> <span class="arrow">→</span></span><span class="lz"><span class="en">Khan videos + bilingual notes</span><span class="zh">可汗视频 + 中英对照</span></span></a></li></div>
+     <div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
+   </article>
+   <article class="kw-card" onclick="location.href='ch04.html'" style="cursor:pointer">
+     <div class="kw-card-top"><div class="kw-no"><b>04</b><small><span class="en">CH</span><span class="zh">第 4 章</span></small></div></div>
+     <div class="kw-title"><span class="en">Linear Functions</span><span class="zh">一次函数</span></div>
+     <div class="kw-book">北师大版 · 八年级上册 · 第 4 章（共 7 章）</div>
+     <div class="kw-lessons"><li><a><span class="le"><span class="en">Open chapter</span><span class="zh">打开本章</span> <span class="arrow">→</span></span><span class="lz"><span class="en">Khan videos + bilingual notes</span><span class="zh">可汗视频 + 中英对照</span></span></a></li></div>
+     <div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
+   </article>
+   <article class="kw-card" onclick="location.href='ch05.html'" style="cursor:pointer">
+     <div class="kw-card-top"><div class="kw-no"><b>05</b><small><span class="en">CH</span><span class="zh">第 5 章</span></small></div></div>
+     <div class="kw-title"><span class="en">Systems of Linear Equations</span><span class="zh">二元一次方程组</span></div>
+     <div class="kw-book">北师大版 · 八年级上册 · 第 5 章（共 7 章）</div>
+     <div class="kw-lessons"><li><a><span class="le"><span class="en">Open chapter</span><span class="zh">打开本章</span> <span class="arrow">→</span></span><span class="lz"><span class="en">Khan videos + bilingual notes</span><span class="zh">可汗视频 + 中英对照</span></span></a></li></div>
+     <div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
+   </article>
+   <article class="kw-card" onclick="location.href='ch06.html'" style="cursor:pointer">
+     <div class="kw-card-top"><div class="kw-no"><b>06</b><small><span class="en">CH</span><span class="zh">第 6 章</span></small></div></div>
+     <div class="kw-title"><span class="en">Data Analysis</span><span class="zh">数据的分析</span></div>
+     <div class="kw-book">北师大版 · 八年级上册 · 第 6 章（共 7 章）</div>
+     <div class="kw-lessons"><li><a><span class="le"><span class="en">Open chapter</span><span class="zh">打开本章</span> <span class="arrow">→</span></span><span class="lz"><span class="en">Khan videos + bilingual notes</span><span class="zh">可汗视频 + 中英对照</span></span></a></li></div>
+     <div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
+   </article>
+   <article class="kw-card" onclick="location.href='ch07.html'" style="cursor:pointer">
+     <div class="kw-card-top"><div class="kw-no"><b>07</b><small><span class="en">CH</span><span class="zh">第 7 章</span></small></div></div>
+     <div class="kw-title"><span class="en">Proof with Parallel Lines</span><span class="zh">平行线的证明</span></div>
+     <div class="kw-book">北师大版 · 八年级上册 · 第 7 章（共 7 章）</div>
+     <div class="kw-lessons"><li><a><span class="le"><span class="en">Open chapter</span><span class="zh">打开本章</span> <span class="arrow">→</span></span><span class="lz"><span class="en">Khan videos + bilingual notes</span><span class="zh">可汗视频 + 中英对照</span></span></a></li></div>
+     <div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
+   </article>
+</div>
+<div class="kw-foot">
+  <span class="en">Videos: Khan Academy · CC BY-NC-SA · For personal study only</span>
+  <span class="zh">视频来自 Khan Academy · CC BY-NC-SA · 仅作个人学习用</span>
+</div>
+</div>
+<script>
+const LKEY='bnu8_lang';
+function getLang(){try{return localStorage.getItem(LKEY)||'en';}catch(e){return 'en';}}
+function setLang(l){try{localStorage.setItem(LKEY,l);}catch(e){}applyLang();}
+function applyLang(){const l=getLang();document.body.className=document.body.className.replace(/\s*lang-(en|mix|zh)\b/g,'');document.body.classList.add('lang-'+l);document.querySelectorAll('.kw-seg button[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));}
+applyLang();
+const TKEY='bnu8_theme';
+function getTheme(){try{return localStorage.getItem(TKEY)||'auto';}catch(e){return 'auto';}}
+function setTheme(t){try{localStorage.setItem(TKEY,t);}catch(e){}applyTheme();}
+function applyTheme(){const t=getTheme();document.documentElement.setAttribute('data-theme',t);document.querySelectorAll('.kw-seg button[data-theme]').forEach(b=>b.classList.toggle('on',b.dataset.theme===t));}
+applyTheme();
+</script>
+</body>
+</html>
