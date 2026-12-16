@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Parallelograms · Vocabulary / 词汇表</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+:root{--ink:#1A1F36;--ink2:#59637E;--ink3:#8A94AD;--accent:#2F6BFF;--accent-deep:#3730A3;
+ --accent-soft:#E7EEFF;--page:#FFFFFF;--soft:#F6F8FC;--line:#E4E9F2;--ok:#0F9D58;--oksoft:#E8F7EE}
+@media(prefers-color-scheme:dark){:root{--ink:#F5F3FF;--ink2:#BCB6DB;--ink3:#8D87B5;--accent:#8A99FF;
+ --accent-deep:#CFC3FF;--accent-soft:#2A2560;--page:#11131C;--soft:#1B1E2B;--line:#2C3042;--ok:#4ADE80;--oksoft:#173426}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--page);
+ color:var(--ink);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px 80px}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;padding:18px 0 12px;font-size:13.5px;
+ border-bottom:1px solid var(--line)}
+.crumb a{color:var(--accent);text-decoration:none;font-weight:600;padding:3px 9px;border-radius:8px}
+.crumb a:hover{background:var(--accent-soft)}
+.crumb .sep{color:var(--ink3)}
+.crumb .here{color:var(--ink2);font-weight:600;padding:3px 2px}
+header{padding:38px 0 26px;background:none!important;box-shadow:none!important;border-radius:0!important}
+header h1{font-size:34px;line-height:1.3;margin:0 0 8px;font-weight:800;letter-spacing:-.5px}
+header .sub{color:var(--ink2);font-size:15px}
+.v-zh{display:none}
+body.lang-mix .v-zh{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 24px}
+.tools input[type=search]{flex:1;min-width:220px;font:inherit;font-size:15px;padding:12px 16px;border:1px solid var(--line);
+ border-radius:12px;background:var(--soft);color:var(--ink)}
+.tools button{font:inherit;font-size:14px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;
+ background:var(--soft);color:var(--ink);cursor:pointer}
+.tools button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tools .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tools .seg button{border:none;border-radius:0;background:var(--soft)}
+.tools .seg button+button{border-left:1px solid var(--line)}
+.progress{font-size:14px;color:var(--ink2);margin-left:auto}
+.group{margin:0 0 36px}
+.group h2{font-size:19px;margin:0 0 4px;font-weight:800}
+.group .gsub{font-size:14px;color:var(--ink2);margin:0 0 16px}
+body.lang-mix .gsub{margin-top:2px}
+.row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;padding:16px 18px;background:var(--soft);
+ border-radius:14px;margin:0 0 10px;border:1px solid transparent;transition:border .15s,background .15s}
+.row.known{background:var(--oksoft);border-color:var(--ok)}
+.word{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px}
+.word .w{font-size:21px;font-weight:800;letter-spacing:-.2px}
+.word .ipa{font-size:14px;color:var(--ink3);font-family:"SF Mono",Menlo,monospace}
+.word .pos{font-size:12px;color:var(--accent);font-style:italic;font-weight:700}
+.word .mean{font-size:16px;color:var(--ink2);font-weight:600}
+.speak{border:none;background:var(--accent-soft);color:var(--accent-deep);width:34px;height:34px;border-radius:50%;
+ cursor:pointer;font-size:16px;line-height:1;flex:none}
+.speak:hover{background:var(--accent);color:#fff}
+.eg{margin-top:7px;font-size:14.5px;color:var(--ink2);line-height:1.6}
+.eg .e-en{font-style:italic}
+.eg .e-zh{display:none;color:var(--ink3)}
+body.lang-mix .eg .e-zh{display:block;margin-top:2px}
+.acts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.known-btn{font:inherit;font-size:12.5px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+ background:var(--page);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.known-btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.empty{padding:40px;text-align:center;color:var(--ink3)}
+.hidden{display:none!important}
+@media(max-width:640px){.wrap{padding:0 18px 60px}header h1{font-size:27px}.row{grid-template-columns:1fr}.acts{flex-direction:row;justify-content:flex-end}.progress{margin-left:0;width:100%}}
+</style>
+</head>
+<body class="lang-en">
+<div class="wrap">
+<nav class="crumb" aria-label="breadcrumb">
+  <a href="home.html"><span>Home</span><span class="v-zh">首页</span></a><span class="sep">›</span>
+  <a href="math-g8b.html"><span>BNU Grade 8 · Volume 2</span><span class="v-zh">北师大版 · 八年级下册</span></a><span class="sep">›</span>
+  <span class="here"><span>Chapter 06 Vocabulary</span><span class="v-zh">第 6 章词汇表</span></span>
+</nav>
+<header>
+ <h1><span>Chapter 06 · Parallelograms</span><span class="v-zh">第 6 章 · 平行四边形</span></h1>
+ <div class="sub"><span>Words you will hear in the videos — say them, know them, then watch again.</span>
+ <span class="v-zh">视频里会听到的词——先会读、认识它，再看视频。</span></div>
+</header>
+<div class="tools">
+ <input id="q" type="search" placeholder="Search a word / 搜英文或中文…">
+ <span class="seg"><button data-lang="en">EN</button><button data-lang="mix">双语</button></span>
+ <button data-filter="all" class="on">全部 / All</button>
+ <button data-filter="unknown">只看未认识 / To learn</button>
+ <span class="progress" id="progress"></span>
+</div>
+<main><section class="group">
+    <h2><span>Core terms</span><span class="v-zh">核心术语</span></h2>
+    <p class="gsub"><span>Core terms</span><span class="v-zh">核心术语</span></p>
+    <div class="row" data-k="ch06_Cor_0">
+      <div>
+       <div class="word"><span class="w">parallelogram</span><span class="ipa">/ˌpærəˈleləɡræm/</span><span class="pos">n.</span><span class="mean">平行四边形</span></div>
+       <div class="eg"><span class="e-en">Both pairs of opposite sides are parallel.</span><span class="e-zh">两组对边都平行。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Cor_0">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Cor_1">
+      <div>
+       <div class="word"><span class="w">opposite sides</span><span class="ipa">/ˈɒpəzɪt saɪdz/</span><span class="pos">n.</span><span class="mean">对边</span></div>
+       <div class="eg"><span class="e-en">Opposite sides of a parallelogram are equal.</span><span class="e-zh">平行四边形对边相等。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Cor_1">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Cor_2">
+      <div>
+       <div class="word"><span class="w">parallel</span><span class="ipa">/ˈpærəlel/</span><span class="pos">adj.</span><span class="mean">平行的</span></div>
+       <div class="eg"><span class="e-en">The two lines are parallel.</span><span class="e-zh">这两条线平行。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Cor_2">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Cor_3">
+      <div>
+       <div class="word"><span class="w">diagonal</span><span class="ipa">/daɪˈæɡənl/</span><span class="pos">n.</span><span class="mean">对角线</span></div>
+       <div class="eg"><span class="e-en">Draw both diagonals.</span><span class="e-zh">画出两条对角线。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Cor_3">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Cor_4">
+      <div>
+       <div class="word"><span class="w">bisect</span><span class="ipa">/baɪˈsekt/</span><span class="pos">v.</span><span class="mean">平分</span></div>
+       <div class="eg"><span class="e-en">The diagonals bisect each other.</span><span class="e-zh">两条对角线互相平分。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Cor_4">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Cor_5">
+      <div>
+       <div class="word"><span class="w">midline</span><span class="ipa">/ˈmɪdlaɪn/</span><span class="pos">n.</span><span class="mean">中位线</span></div>
+       <div class="eg"><span class="e-en">The midline joins two midpoints.</span><span class="e-zh">中位线连接两个中点。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Cor_5">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Cor_6">
+      <div>
+       <div class="word"><span class="w">polygon</span><span class="ipa">/ˈpɒlɪɡən/</span><span class="pos">n.</span><span class="mean">多边形</span></div>
+       <div class="eg"><span class="e-en">A quadrilateral is a four-sided polygon.</span><span class="e-zh">四边形是四边的多边形。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Cor_6">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Cor_7">
+      <div>
+       <div class="word"><span class="w">interior angle</span><span class="ipa">/ɪnˈtɪəriə ˈæŋɡl/</span><span class="pos">n.</span><span class="mean">内角</span></div>
+       <div class="eg"><span class="e-en">The interior angles add to 360°.</span><span class="e-zh">内角和为 360°。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Cor_7">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Cor_8">
+      <div>
+       <div class="word"><span class="w">exterior angle</span><span class="ipa">/ɪkˈstɪəriə ˈæŋɡl/</span><span class="pos">n.</span><span class="mean">外角</span></div>
+       <div class="eg"><span class="e-en">Exterior angles add to 360°.</span><span class="e-zh">外角和为 360°。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Cor_8">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Cor_9">
+      <div>
+       <div class="word"><span class="w">quadrilateral</span><span class="ipa">/ˌkwɒdrɪˈlætərəl/</span><span class="pos">n.</span><span class="mean">四边形</span></div>
+       <div class="eg"><span class="e-en">Name the quadrilateral.</span><span class="e-zh">说出这个四边形的名称。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Cor_9">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Cor_10">
+      <div>
+       <div class="word"><span class="w">converse</span><span class="ipa">/ˈkɒnvɜːs/</span><span class="pos">n.</span><span class="mean">逆命题</span></div>
+       <div class="eg"><span class="e-en">Use the converse as a test.</span><span class="e-zh">用逆命题来判定。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Cor_10">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Cor_11">
+      <div>
+       <div class="word"><span class="w">criterion / test</span><span class="ipa">/kraɪˈtɪəriən/</span><span class="pos">n.</span><span class="mean">判定条件</span></div>
+       <div class="eg"><span class="e-en">This is a test for a parallelogram.</span><span class="e-zh">这是一个平行四边形的判定条件。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Cor_11">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Cor_12">
+      <div>
+       <div class="word"><span class="w">rhombus</span><span class="ipa">/ˈrɒmbəs/</span><span class="pos">n.</span><span class="mean">菱形</span></div>
+       <div class="eg"><span class="e-en">A rhombus has four equal sides.</span><span class="e-zh">菱形四条边相等。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Cor_12">我认识</button>
+      </div>
+     </div>
+   </section><section class="group">
+    <h2><span>Question words</span><span class="v-zh">读题指令词</span></h2>
+    <p class="gsub"><span>Question words</span><span class="v-zh">读题指令词</span></p>
+    <div class="row" data-k="ch06_Que_0">
+      <div>
+       <div class="word"><span class="w">prove</span><span class="ipa">/pruːv/</span><span class="pos">v.</span><span class="mean">证明</span></div>
+       <div class="eg"><span class="e-en">Prove that ABCD is a parallelogram.</span><span class="e-zh">证明 ABCD 是平行四边形。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Que_0">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Que_1">
+      <div>
+       <div class="word"><span class="w">determine</span><span class="ipa">/dɪˈtɜːmɪn/</span><span class="pos">v.</span><span class="mean">判定</span></div>
+       <div class="eg"><span class="e-en">Determine whether it is a parallelogram.</span><span class="e-zh">判定它是不是平行四边形。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Que_1">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Que_2">
+      <div>
+       <div class="word"><span class="w">find</span><span class="ipa">/faɪnd/</span><span class="pos">v.</span><span class="mean">求</span></div>
+       <div class="eg"><span class="e-en">Find the size of angle A.</span><span class="e-zh">求角 A 的大小。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Que_2">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Que_3">
+      <div>
+       <div class="word"><span class="w">compare</span><span class="ipa">/kəmˈpeə/</span><span class="pos">v.</span><span class="mean">比较</span></div>
+       <div class="eg"><span class="e-en">Compare the two diagonals.</span><span class="e-zh">比较两条对角线。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Que_3">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Que_4">
+      <div>
+       <div class="word"><span class="w">verify</span><span class="ipa">/ˈverɪfaɪ/</span><span class="pos">v.</span><span class="mean">验证</span></div>
+       <div class="eg"><span class="e-en">Verify with the angle sum.</span><span class="e-zh">用内角和验证。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Que_4">我认识</button>
+      </div>
+     </div>
+   </section><section class="group">
+    <h2><span>Describing words</span><span class="v-zh">描述与比较</span></h2>
+    <p class="gsub"><span>Describing words</span><span class="v-zh">描述与比较</span></p>
+    <div class="row" data-k="ch06_Des_0">
+      <div>
+       <div class="word"><span class="w">opposite</span><span class="ipa">/ˈɒpəzɪt/</span><span class="pos">adj.</span><span class="mean">对面的；相反的</span></div>
+       <div class="eg"><span class="e-en">Look at the opposite angles.</span><span class="e-zh">看对角。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Des_0">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Des_1">
+      <div>
+       <div class="word"><span class="w">adjacent</span><span class="ipa">/əˈdʒeɪsnt/</span><span class="pos">adj.</span><span class="mean">相邻的</span></div>
+       <div class="eg"><span class="e-en">Adjacent angles add to 180°.</span><span class="e-zh">邻角和为 180°。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Des_1">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Des_2">
+      <div>
+       <div class="word"><span class="w">equal in length</span><span class="ipa">/ˈiːkwəl ɪn leŋθ/</span><span class="pos">phrase</span><span class="mean">长度相等</span></div>
+       <div class="eg"><span class="e-en">The diagonals are equal in length.</span><span class="e-zh">两条对角线长度相等。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Des_2">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Des_3">
+      <div>
+       <div class="word"><span class="w">half of</span><span class="ipa">/hɑːf əv/</span><span class="pos">phrase</span><span class="mean">一半</span></div>
+       <div class="eg"><span class="e-en">The midline is half of the third side.</span><span class="e-zh">中位线是第三边的一半。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Des_3">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Des_4">
+      <div>
+       <div class="word"><span class="w">bisects each other</span><span class="ipa">/baɪˈsekts iːtʃ ˈʌðə/</span><span class="pos">phrase</span><span class="mean">互相平分</span></div>
+       <div class="eg"><span class="e-en">The diagonals bisect each other.</span><span class="e-zh">两条对角线互相平分。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Des_4">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Des_5">
+      <div>
+       <div class="word"><span class="w">property</span><span class="ipa">/ˈprɒpəti/</span><span class="pos">n.</span><span class="mean">性质</span></div>
+       <div class="eg"><span class="e-en">State one property of a parallelogram.</span><span class="e-zh">说出平行四边形的一条性质。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Des_5">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch06_Des_6">
+      <div>
+       <div class="word"><span class="w">segment</span><span class="ipa">/ˈseɡmənt/</span><span class="pos">n.</span><span class="mean">线段</span></div>
+       <div class="eg"><span class="e-en">Join the two midpoints with a segment.</span><span class="e-zh">用线段连接两个中点。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch06_Des_6">我认识</button>
+      </div>
+     </div>
+   </section><div class="empty hidden" id="empty">没有匹配的词 / No words match.</div></main>
+</div>
+<script>
+const KEY='bnu8_vocab_ch06';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// 语言：与全站共用 bnu8_lang2，两档 en/mix
+function setLang(l){document.body.className=document.body.className.replace(/\blang-\w+\b/g,'');
+  document.body.classList.add('lang-'+l);
+  try{localStorage.setItem('bnu8_lang2',l)}catch(e){}
+  $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));}
+try{const l=(function(v){return v==='zh'?'mix':(v||'en')})(localStorage.getItem('bnu8_lang2'));setLang(l)}catch(e){}
+let known={};
+try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+let q='',onlyUnknown=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}}
+function speak(el){
+  const t=el.closest('.row').querySelector('.w').textContent.trim();
+  if(!('speechSynthesis' in window)){alert('This browser has no speech support');return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;
+  speechSynthesis.speak(u);
+}
+function toggle(el){
+  const k=el.dataset.k;
+  known[k]=!known[k];save();render();
+}
+function render(){
+  let total=0,done=0;
+  $$('.row').forEach(r=>{
+    const k=r.dataset.k, w=r.querySelector('.w').textContent.toLowerCase(),
+          m=r.querySelector('.mean').textContent, hit=(!q||w.includes(q.toLowerCase())||m.includes(q));
+    total++;if(known[k])done++;
+    const show=hit && (!onlyUnknown||!known[k]);
+    r.classList.toggle('hidden',!show);
+    const b=r.querySelector('.known-btn');
+    b.classList.toggle('done',!!known[k]);
+    b.textContent=known[k]?'✓ 已认识':'我认识';
+    r.classList.toggle('known',!!known[k]);
+  });
+  $('#progress').textContent='已认识 '+done+' / '+total;
+  const any=$$('.row').some(r=>!r.classList.contains('hidden'));
+  $('#empty').classList.toggle('hidden',any);
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('.speak');if(s){speak(s);return}
+  const b=e.target.closest('.known-btn');if(b){toggle(b);return}
+  const f=e.target.closest('[data-filter]');if(f){
+    onlyUnknown=f.dataset.filter==='unknown';
+    $$('[data-filter]').forEach(x=>x.classList.toggle('on',x===f));render();return
+  }
+  const lg=e.target.closest('[data-lang]');if(lg){setLang(lg.dataset.lang);return}
+});
+$('#q').addEventListener('input',e=>{q=e.target.value;render()});
+render();
+</script>
+</body>
+</html>
