@@ -165,6 +165,14 @@ button .en,button .zh,a .en,a .zh,
 .kw-card-foot{margin-top:auto;align-self:stretch}
 </style>
 
+<style data-patch="vocablink">
+.vocab-link{position:fixed;right:22px;bottom:22px;z-index:50;display:inline-flex;align-items:center;gap:8px;
+ padding:12px 18px;border-radius:999px;background:var(--accent,#2F6BFF);color:#fff;text-decoration:none;
+ font-size:14px;font-weight:700;box-shadow:0 6px 20px rgba(47,107,255,.32);border:none;cursor:pointer}
+.vocab-link:hover{filter:brightness(1.08)}.vocab-link .vl-zh{display:none;font-weight:600}
+body.lang-mix .vocab-link .vl-zh{display:inline}
+@media(max-width:640px){.vocab-link{right:14px;bottom:14px;padding:10px 14px;font-size:13px}}
+</style>
 </head>
 <body>
 <div class="kw-wrap">
@@ -187,49 +195,49 @@ button .en,button .zh,a .en,a .zh,
      <div class="kw-title"><span class="en">The Pythagorean Theorem</span><span class="zh">勾股定理</span></div>
      <div class="kw-book">北师大版 · 八年级上册 · 第 1 章（共 7 章）</div>
      <div class="kw-lessons"><li><a><span class="le"><span class="en">Open chapter</span><span class="zh">打开本章</span> <span class="arrow">→</span></span><span class="lz"><span class="en">Khan videos + bilingual notes</span><span class="zh">可汗视频 + 中英对照</span></span></a></li></div>
-     <div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
+     <a class="vocab-link" data-patch="vocablink-node" href="vocabulary-a01.html" onclick="event.stopPropagation()" style="position:static;box-shadow:none;padding:6px 12px;font-size:12.5px;margin:8px 8px 0;display:inline-flex"><span>📖 Vocabulary</span><span class="vl-zh">本章词汇表</span></a><div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
    </article>
    <article class="kw-card" onclick="location.href='ch02.html'" style="cursor:pointer">
      <div class="kw-card-top"><div class="kw-no"><b>02</b><small><span class="en">CH</span><span class="zh">第 2 章</span></small></div></div>
      <div class="kw-title"><span class="en">Real Numbers</span><span class="zh">实数</span></div>
      <div class="kw-book">北师大版 · 八年级上册 · 第 2 章（共 7 章）</div>
      <div class="kw-lessons"><li><a><span class="le"><span class="en">Open chapter</span><span class="zh">打开本章</span> <span class="arrow">→</span></span><span class="lz"><span class="en">Khan videos + bilingual notes</span><span class="zh">可汗视频 + 中英对照</span></span></a></li></div>
-     <div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
+     <a class="vocab-link" data-patch="vocablink-node" href="vocabulary-a02.html" onclick="event.stopPropagation()" style="position:static;box-shadow:none;padding:6px 12px;font-size:12.5px;margin:8px 8px 0;display:inline-flex"><span>📖 Vocabulary</span><span class="vl-zh">本章词汇表</span></a><div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
    </article>
    <article class="kw-card" onclick="location.href='ch03.html'" style="cursor:pointer">
      <div class="kw-card-top"><div class="kw-no"><b>03</b><small><span class="en">CH</span><span class="zh">第 3 章</span></small></div></div>
      <div class="kw-title"><span class="en">Position & Coordinates</span><span class="zh">位置与坐标</span></div>
      <div class="kw-book">北师大版 · 八年级上册 · 第 3 章（共 7 章）</div>
      <div class="kw-lessons"><li><a><span class="le"><span class="en">Open chapter</span><span class="zh">打开本章</span> <span class="arrow">→</span></span><span class="lz"><span class="en">Khan videos + bilingual notes</span><span class="zh">可汗视频 + 中英对照</span></span></a></li></div>
-     <div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
+     <a class="vocab-link" data-patch="vocablink-node" href="vocabulary-a03.html" onclick="event.stopPropagation()" style="position:static;box-shadow:none;padding:6px 12px;font-size:12.5px;margin:8px 8px 0;display:inline-flex"><span>📖 Vocabulary</span><span class="vl-zh">本章词汇表</span></a><div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
    </article>
    <article class="kw-card" onclick="location.href='ch04.html'" style="cursor:pointer">
      <div class="kw-card-top"><div class="kw-no"><b>04</b><small><span class="en">CH</span><span class="zh">第 4 章</span></small></div></div>
      <div class="kw-title"><span class="en">Linear Functions</span><span class="zh">一次函数</span></div>
      <div class="kw-book">北师大版 · 八年级上册 · 第 4 章（共 7 章）</div>
      <div class="kw-lessons"><li><a><span class="le"><span class="en">Open chapter</span><span class="zh">打开本章</span> <span class="arrow">→</span></span><span class="lz"><span class="en">Khan videos + bilingual notes</span><span class="zh">可汗视频 + 中英对照</span></span></a></li></div>
-     <div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
+     <a class="vocab-link" data-patch="vocablink-node" href="vocabulary-a04.html" onclick="event.stopPropagation()" style="position:static;box-shadow:none;padding:6px 12px;font-size:12.5px;margin:8px 8px 0;display:inline-flex"><span>📖 Vocabulary</span><span class="vl-zh">本章词汇表</span></a><div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
    </article>
    <article class="kw-card" onclick="location.href='ch05.html'" style="cursor:pointer">
      <div class="kw-card-top"><div class="kw-no"><b>05</b><small><span class="en">CH</span><span class="zh">第 5 章</span></small></div></div>
      <div class="kw-title"><span class="en">Systems of Linear Equations</span><span class="zh">二元一次方程组</span></div>
      <div class="kw-book">北师大版 · 八年级上册 · 第 5 章（共 7 章）</div>
      <div class="kw-lessons"><li><a><span class="le"><span class="en">Open chapter</span><span class="zh">打开本章</span> <span class="arrow">→</span></span><span class="lz"><span class="en">Khan videos + bilingual notes</span><span class="zh">可汗视频 + 中英对照</span></span></a></li></div>
-     <div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
+     <a class="vocab-link" data-patch="vocablink-node" href="vocabulary-a05.html" onclick="event.stopPropagation()" style="position:static;box-shadow:none;padding:6px 12px;font-size:12.5px;margin:8px 8px 0;display:inline-flex"><span>📖 Vocabulary</span><span class="vl-zh">本章词汇表</span></a><div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
    </article>
    <article class="kw-card" onclick="location.href='ch06.html'" style="cursor:pointer">
      <div class="kw-card-top"><div class="kw-no"><b>06</b><small><span class="en">CH</span><span class="zh">第 6 章</span></small></div></div>
      <div class="kw-title"><span class="en">Data Analysis</span><span class="zh">数据的分析</span></div>
      <div class="kw-book">北师大版 · 八年级上册 · 第 6 章（共 7 章）</div>
      <div class="kw-lessons"><li><a><span class="le"><span class="en">Open chapter</span><span class="zh">打开本章</span> <span class="arrow">→</span></span><span class="lz"><span class="en">Khan videos + bilingual notes</span><span class="zh">可汗视频 + 中英对照</span></span></a></li></div>
-     <div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
+     <a class="vocab-link" data-patch="vocablink-node" href="vocabulary-a06.html" onclick="event.stopPropagation()" style="position:static;box-shadow:none;padding:6px 12px;font-size:12.5px;margin:8px 8px 0;display:inline-flex"><span>📖 Vocabulary</span><span class="vl-zh">本章词汇表</span></a><div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
    </article>
    <article class="kw-card" onclick="location.href='ch07.html'" style="cursor:pointer">
      <div class="kw-card-top"><div class="kw-no"><b>07</b><small><span class="en">CH</span><span class="zh">第 7 章</span></small></div></div>
      <div class="kw-title"><span class="en">Proof with Parallel Lines</span><span class="zh">平行线的证明</span></div>
      <div class="kw-book">北师大版 · 八年级上册 · 第 7 章（共 7 章）</div>
      <div class="kw-lessons"><li><a><span class="le"><span class="en">Open chapter</span><span class="zh">打开本章</span> <span class="arrow">→</span></span><span class="lz"><span class="en">Khan videos + bilingual notes</span><span class="zh">可汗视频 + 中英对照</span></span></a></li></div>
-     <div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
+     <a class="vocab-link" data-patch="vocablink-node" href="vocabulary-a07.html" onclick="event.stopPropagation()" style="position:static;box-shadow:none;padding:6px 12px;font-size:12.5px;margin:8px 8px 0;display:inline-flex"><span>📖 Vocabulary</span><span class="vl-zh">本章词汇表</span></a><div class="kw-card-foot"><span class="kw-badge"><span class="en">Ready</span><span class="zh">已就绪</span></span><span class="kw-periods"><span class="en">Full chapter</span><span class="zh">完整章节</span></span></div>
    </article>
 </div>
 <div class="kw-foot">
