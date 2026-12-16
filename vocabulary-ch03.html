@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Translation &amp; Rotation · Vocabulary / 词汇表</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+:root{--ink:#1A1F36;--ink2:#59637E;--ink3:#8A94AD;--accent:#2F6BFF;--accent-deep:#3730A3;
+ --accent-soft:#E7EEFF;--page:#FFFFFF;--soft:#F6F8FC;--line:#E4E9F2;--ok:#0F9D58;--oksoft:#E8F7EE}
+@media(prefers-color-scheme:dark){:root{--ink:#F5F3FF;--ink2:#BCB6DB;--ink3:#8D87B5;--accent:#8A99FF;
+ --accent-deep:#CFC3FF;--accent-soft:#2A2560;--page:#11131C;--soft:#1B1E2B;--line:#2C3042;--ok:#4ADE80;--oksoft:#173426}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--page);
+ color:var(--ink);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px 80px}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;padding:18px 0 12px;font-size:13.5px;
+ border-bottom:1px solid var(--line)}
+.crumb a{color:var(--accent);text-decoration:none;font-weight:600;padding:3px 9px;border-radius:8px}
+.crumb a:hover{background:var(--accent-soft)}
+.crumb .sep{color:var(--ink3)}
+.crumb .here{color:var(--ink2);font-weight:600;padding:3px 2px}
+header{padding:38px 0 26px;background:none!important;box-shadow:none!important;border-radius:0!important}
+header h1{font-size:34px;line-height:1.3;margin:0 0 8px;font-weight:800;letter-spacing:-.5px}
+header .sub{color:var(--ink2);font-size:15px}
+.v-zh{display:none}
+body.lang-mix .v-zh{display:block}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 24px}
+.tools input[type=search]{flex:1;min-width:220px;font:inherit;font-size:15px;padding:12px 16px;border:1px solid var(--line);
+ border-radius:12px;background:var(--soft);color:var(--ink)}
+.tools button{font:inherit;font-size:14px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;
+ background:var(--soft);color:var(--ink);cursor:pointer}
+.tools button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tools .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tools .seg button{border:none;border-radius:0;background:var(--soft)}
+.tools .seg button+button{border-left:1px solid var(--line)}
+.progress{font-size:14px;color:var(--ink2);margin-left:auto}
+.group{margin:0 0 36px}
+.group h2{font-size:19px;margin:0 0 4px;font-weight:800}
+.group .gsub{font-size:14px;color:var(--ink2);margin:0 0 16px}
+body.lang-mix .gsub{margin-top:2px}
+.row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:start;padding:16px 18px;background:var(--soft);
+ border-radius:14px;margin:0 0 10px;border:1px solid transparent;transition:border .15s,background .15s}
+.row.known{background:var(--oksoft);border-color:var(--ok)}
+.word{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px}
+.word .w{font-size:21px;font-weight:800;letter-spacing:-.2px}
+.word .ipa{font-size:14px;color:var(--ink3);font-family:"SF Mono",Menlo,monospace}
+.word .pos{font-size:12px;color:var(--accent);font-style:italic;font-weight:700}
+.word .mean{font-size:16px;color:var(--ink2);font-weight:600}
+.speak{border:none;background:var(--accent-soft);color:var(--accent-deep);width:34px;height:34px;border-radius:50%;
+ cursor:pointer;font-size:16px;line-height:1;flex:none}
+.speak:hover{background:var(--accent);color:#fff}
+.eg{margin-top:7px;font-size:14.5px;color:var(--ink2);line-height:1.6}
+.eg .e-en{font-style:italic}
+.eg .e-zh{display:none;color:var(--ink3)}
+body.lang-mix .eg .e-zh{display:block;margin-top:2px}
+.acts{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.known-btn{font:inherit;font-size:12.5px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+ background:var(--page);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.known-btn.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.empty{padding:40px;text-align:center;color:var(--ink3)}
+.hidden{display:none!important}
+@media(max-width:640px){.wrap{padding:0 18px 60px}header h1{font-size:27px}.row{grid-template-columns:1fr}.acts{flex-direction:row;justify-content:flex-end}.progress{margin-left:0;width:100%}}
+</style>
+</head>
+<body class="lang-en">
+<div class="wrap">
+<nav class="crumb" aria-label="breadcrumb">
+  <a href="home.html"><span>Home</span><span class="v-zh">首页</span></a><span class="sep">›</span>
+  <a href="math-g8b.html"><span>BNU Grade 8 · Volume 2</span><span class="v-zh">北师大版 · 八年级下册</span></a><span class="sep">›</span>
+  <span class="here"><span>Chapter 03 Vocabulary</span><span class="v-zh">第 3 章词汇表</span></span>
+</nav>
+<header>
+ <h1><span>Chapter 03 · Translation &amp; Rotation</span><span class="v-zh">第 3 章 · 图形的平移与旋转</span></h1>
+ <div class="sub"><span>Words you will hear in the videos — say them, know them, then watch again.</span>
+ <span class="v-zh">视频里会听到的词——先会读、认识它，再看视频。</span></div>
+</header>
+<div class="tools">
+ <input id="q" type="search" placeholder="Search a word / 搜英文或中文…">
+ <span class="seg"><button data-lang="en">EN</button><button data-lang="mix">双语</button></span>
+ <button data-filter="all" class="on">全部 / All</button>
+ <button data-filter="unknown">只看未认识 / To learn</button>
+ <span class="progress" id="progress"></span>
+</div>
+<main><section class="group">
+    <h2><span>Core terms — words the video assumes you know</span><span class="v-zh">核心术语 — 视频默认你会的词</span></h2>
+    <p class="gsub"><span>Core terms — words the video assumes you know</span><span class="v-zh">核心术语 — 视频默认你会的词</span></p>
+    <div class="row" data-k="ch03_Cor_0">
+      <div>
+       <div class="word"><span class="w">translation</span><span class="ipa">/trænsˈleɪʃn/</span><span class="pos">n.</span><span class="mean">平移；翻译</span></div>
+       <div class="eg"><span class="e-en">A translation slides every point the same distance in the same direction.</span><span class="e-zh">平移把每个点沿同一方向移动相同距离。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_0">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_1">
+      <div>
+       <div class="word"><span class="w">rotation</span><span class="ipa">/rəʊˈteɪʃn/</span><span class="pos">n.</span><span class="mean">旋转</span></div>
+       <div class="eg"><span class="e-en">A rotation turns a figure around one fixed point.</span><span class="e-zh">旋转是绕一个固定点转动图形。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_1">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_2">
+      <div>
+       <div class="word"><span class="w">reflection</span><span class="ipa">/rɪˈflekʃn/</span><span class="pos">n.</span><span class="mean">轴对称；反射</span></div>
+       <div class="eg"><span class="e-en">A reflection flips a figure across a line.</span><span class="e-zh">轴对称把图形沿一条直线翻折。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_2">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_3">
+      <div>
+       <div class="word"><span class="w">rigid motion</span><span class="ipa">/ˈrɪdʒɪd ˈməʊʃn/</span><span class="pos">n.</span><span class="mean">刚性变换</span></div>
+       <div class="eg"><span class="e-en">A rigid motion keeps lengths and angles unchanged.</span><span class="e-zh">刚性变换保持长度和角度不变。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_3">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_4">
+      <div>
+       <div class="word"><span class="w">transform</span><span class="ipa">/trænsˈfɔːm/</span><span class="pos">v.</span><span class="mean">变换</span></div>
+       <div class="eg"><span class="e-en">We transform the shape, not the paper.</span><span class="e-zh">我们变换的是图形，不是纸。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_4">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_5">
+      <div>
+       <div class="word"><span class="w">image</span><span class="ipa">/ˈɪmɪdʒ/</span><span class="pos">n.</span><span class="mean">像（变换后的图形）</span></div>
+       <div class="eg"><span class="e-en">The image is the figure after the move.</span><span class="e-zh">像是移动之后得到的图形。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_5">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_6">
+      <div>
+       <div class="word"><span class="w">preimage</span><span class="ipa">/ˌpriːˈɪmɪdʒ/</span><span class="pos">n.</span><span class="mean">原像（移动前的图形）</span></div>
+       <div class="eg"><span class="e-en">The preimage is where the figure started.</span><span class="e-zh">原像是图形开始的位置。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_6">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_7">
+      <div>
+       <div class="word"><span class="w">congruent</span><span class="ipa">/ˈkɒŋɡruənt/</span><span class="pos">adj.</span><span class="mean">全等的</span></div>
+       <div class="eg"><span class="e-en">The two triangles are congruent — same shape, same size.</span><span class="e-zh">两个三角形全等——形状一样、大小一样。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_7">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_8">
+      <div>
+       <div class="word"><span class="w">vector</span><span class="ipa">/ˈvektə(r)/</span><span class="pos">n.</span><span class="mean">向量；矢量</span></div>
+       <div class="eg"><span class="e-en">The vector tells you how far and which way to move.</span><span class="e-zh">向量告诉你移动多远、往哪个方向。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_8">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_9">
+      <div>
+       <div class="word"><span class="w">centre / center</span><span class="ipa">/ˈsentə(r)/</span><span class="pos">n.</span><span class="mean">中心</span></div>
+       <div class="eg"><span class="e-en">Every point turns around the centre of rotation.</span><span class="e-zh">每个点都绕旋转中心转动。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_9">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_10">
+      <div>
+       <div class="word"><span class="w">origin</span><span class="ipa">/əˈrɪdʒɪn/</span><span class="pos">n.</span><span class="mean">原点</span></div>
+       <div class="eg"><span class="e-en">The origin is the point (0, 0).</span><span class="e-zh">原点是点 (0, 0)。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_10">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_11">
+      <div>
+       <div class="word"><span class="w">midpoint</span><span class="ipa">/ˈmɪdpɔɪnt/</span><span class="pos">n.</span><span class="mean">中点</span></div>
+       <div class="eg"><span class="e-en">The centre is the midpoint of the segment joining a point and its image.</span><span class="e-zh">中心是连接原点和像的线段的中点。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_11">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_12">
+      <div>
+       <div class="word"><span class="w">axis</span><span class="ipa">/ˈæksɪs/</span><span class="pos">n.</span><span class="mean">轴</span></div>
+       <div class="eg"><span class="e-en">Fold along the axis and the two halves match.</span><span class="e-zh">沿轴对折，两半重合。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_12">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_13">
+      <div>
+       <div class="word"><span class="w">clockwise</span><span class="ipa">/ˈklɒkwaɪz/</span><span class="pos">adv./adj.</span><span class="mean">顺时针</span></div>
+       <div class="eg"><span class="e-en">A clock hand moves clockwise.</span><span class="e-zh">钟表指针沿顺时针方向走。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_13">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_14">
+      <div>
+       <div class="word"><span class="w">counterclockwise</span><span class="ipa">/ˌkaʊntərˈklɒkwaɪz/</span><span class="pos">adv./adj.</span><span class="mean">逆时针</span></div>
+       <div class="eg"><span class="e-en">Turn 90° counterclockwise: (x, y) becomes (−y, x).</span><span class="e-zh">逆时针转 90°：(x, y) 变成 (−y, x)。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_14">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_15">
+      <div>
+       <div class="word"><span class="w">coordinate</span><span class="ipa">/kəʊˈɔːdɪnət/</span><span class="pos">n.</span><span class="mean">坐标</span></div>
+       <div class="eg"><span class="e-en">Write the coordinate of the image after the turn.</span><span class="e-zh">写出旋转后像的坐标。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_15">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_16">
+      <div>
+       <div class="word"><span class="w">preserve</span><span class="ipa">/prɪˈzɜːv/</span><span class="pos">v.</span><span class="mean">保持（不变）</span></div>
+       <div class="eg"><span class="e-en">These motions preserve length and angle size.</span><span class="e-zh">这些变换保持长度和角度大小不变。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_16">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Cor_17">
+      <div>
+       <div class="word"><span class="w">corresponding</span><span class="ipa">/ˌkɒrɪˈspɒndɪŋ/</span><span class="pos">adj.</span><span class="mean">对应的</span></div>
+       <div class="eg"><span class="e-en">Point A and point A′ are corresponding points.</span><span class="e-zh">点 A 和点 A′ 是对应点。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Cor_17">我认识</button>
+      </div>
+     </div>
+   </section><section class="group">
+    <h2><span>Question words — what the exercise is asking</span><span class="v-zh">读题指令词 — 题目在问什么</span></h2>
+    <p class="gsub"><span>Question words — what the exercise is asking</span><span class="v-zh">读题指令词 — 题目在问什么</span></p>
+    <div class="row" data-k="ch03_Que_0">
+      <div>
+       <div class="word"><span class="w">plot</span><span class="ipa">/plɒt/</span><span class="pos">v.</span><span class="mean">描点；作图</span></div>
+       <div class="eg"><span class="e-en">Plot the point (3, −2) on the grid.</span><span class="e-zh">在方格上描出点 (3, −2)。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Que_0">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Que_1">
+      <div>
+       <div class="word"><span class="w">label</span><span class="ipa">/ˈleɪbl/</span><span class="pos">v.</span><span class="mean">标注</span></div>
+       <div class="eg"><span class="e-en">Label the image A′.</span><span class="e-zh">把像标注为 A′。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Que_1">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Que_2">
+      <div>
+       <div class="word"><span class="w">determine / decide</span><span class="ipa">/dɪˈtɜːmɪn/</span><span class="pos">v.</span><span class="mean">判断；确定</span></div>
+       <div class="eg"><span class="e-en">Determine whether the motion is a translation.</span><span class="e-zh">判断这个变换是不是平移。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Que_2">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Que_3">
+      <div>
+       <div class="word"><span class="w">describe</span><span class="ipa">/dɪˈskraɪb/</span><span class="pos">v.</span><span class="mean">描述</span></div>
+       <div class="eg"><span class="e-en">Describe the rotation in one sentence.</span><span class="e-zh">用一句话描述这个旋转。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Que_3">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Que_4">
+      <div>
+       <div class="word"><span class="w">identify</span><span class="ipa">/aɪˈdentɪfaɪ/</span><span class="pos">v.</span><span class="mean">找出；识别</span></div>
+       <div class="eg"><span class="e-en">Identify the centre of rotation.</span><span class="e-zh">找出旋转中心。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Que_4">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Que_5">
+      <div>
+       <div class="word"><span class="w">compare</span><span class="ipa">/kəmˈpeə(r)/</span><span class="pos">v.</span><span class="mean">比较</span></div>
+       <div class="eg"><span class="e-en">Compare the two figures before and after.</span><span class="e-zh">比较变换前后的两个图形。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Que_5">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Que_6">
+      <div>
+       <div class="word"><span class="w">verify</span><span class="ipa">/ˈverɪfaɪ/</span><span class="pos">v.</span><span class="mean">验证</span></div>
+       <div class="eg"><span class="e-en">Verify your answer with the rule.</span><span class="e-zh">用规则验证你的答案。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Que_6">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Que_7">
+      <div>
+       <div class="word"><span class="w">construct</span><span class="ipa">/kənˈstrʌkt/</span><span class="pos">v.</span><span class="mean">作图；构造</span></div>
+       <div class="eg"><span class="e-en">Construct the image using a ruler.</span><span class="e-zh">用尺子作出这个像。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Que_7">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Que_8">
+      <div>
+       <div class="word"><span class="w">explain</span><span class="ipa">/ɪkˈspleɪn/</span><span class="pos">v.</span><span class="mean">解释</span></div>
+       <div class="eg"><span class="e-en">Explain why the figures are congruent.</span><span class="e-zh">解释为什么这两个图形全等。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Que_8">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Que_9">
+      <div>
+       <div class="word"><span class="w">map … onto …</span><span class="ipa">/mæp/</span><span class="pos">phrase</span><span class="mean">把…映射到…</span></div>
+       <div class="eg"><span class="e-en">Map triangle ABC onto triangle A′B′C′.</span><span class="e-zh">把三角形 ABC 映射到三角形 A′B′C′。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Que_9">我认识</button>
+      </div>
+     </div>
+   </section><section class="group">
+    <h2><span>Describing words — how the video explains it</span><span class="v-zh">描述与比较 — 视频怎么讲</span></h2>
+    <p class="gsub"><span>Describing words — how the video explains it</span><span class="v-zh">描述与比较 — 视频怎么讲</span></p>
+    <div class="row" data-k="ch03_Des_0">
+      <div>
+       <div class="word"><span class="w">slide / shift</span><span class="ipa">/slaɪd/</span><span class="pos">v.</span><span class="mean">滑动；平移（口语）</span></div>
+       <div class="eg"><span class="e-en">Think of a translation as a slide.</span><span class="e-zh">把平移想象成滑动。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_0">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Des_1">
+      <div>
+       <div class="word"><span class="w">turn / spin</span><span class="ipa">/tɜːn/</span><span class="pos">v.</span><span class="mean">转动（口语）</span></div>
+       <div class="eg"><span class="e-en">A rotation is just a turn.</span><span class="e-zh">旋转就是转动。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_1">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Des_2">
+      <div>
+       <div class="word"><span class="w">flip</span><span class="ipa">/flɪp/</span><span class="pos">v.</span><span class="mean">翻折（口语）</span></div>
+       <div class="eg"><span class="e-en">A reflection is a flip.</span><span class="e-zh">轴对称就是翻折。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_2">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Des_3">
+      <div>
+       <div class="word"><span class="w">motion</span><span class="ipa">/ˈməʊʃn/</span><span class="pos">n.</span><span class="mean">运动；移动</span></div>
+       <div class="eg"><span class="e-en">Rigid motions keep the shape identical.</span><span class="e-zh">刚性变换保持形状完全相同。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_3">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Des_4">
+      <div>
+       <div class="word"><span class="w">pattern</span><span class="ipa">/ˈpætn/</span><span class="pos">n.</span><span class="mean">图案；规律</span></div>
+       <div class="eg"><span class="e-en">The pattern repeats under rotation.</span><span class="e-zh">图案在旋转下重复。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_4">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Des_5">
+      <div>
+       <div class="word"><span class="w">repeated</span><span class="ipa">/rɪˈpiːtɪd/</span><span class="pos">adj.</span><span class="mean">重复的</span></div>
+       <div class="eg"><span class="e-en">A frieze pattern has repeated copies.</span><span class="e-zh">带状图案有重复的副本。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_5">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Des_6">
+      <div>
+       <div class="word"><span class="w">identical</span><span class="ipa">/aɪˈdentɪkl/</span><span class="pos">adj.</span><span class="mean">完全相同的</span></div>
+       <div class="eg"><span class="e-en">The two images are identical.</span><span class="e-zh">两个像完全相同。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_6">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Des_7">
+      <div>
+       <div class="word"><span class="w">unchanged</span><span class="ipa">/ʌnˈtʃeɪndʒd/</span><span class="pos">adj.</span><span class="mean">不变的</span></div>
+       <div class="eg"><span class="e-en">The size stays unchanged.</span><span class="e-zh">大小保持不变。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_7">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Des_8">
+      <div>
+       <div class="word"><span class="w">fixed</span><span class="ipa">/fɪkst/</span><span class="pos">adj.</span><span class="mean">固定的</span></div>
+       <div class="eg"><span class="e-en">The centre stays fixed.</span><span class="e-zh">中心保持不动。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_8">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Des_9">
+      <div>
+       <div class="word"><span class="w">halfway</span><span class="ipa">/ˌhɑːfˈweɪ/</span><span class="pos">adv.</span><span class="mean">在中点；一半路程</span></div>
+       <div class="eg"><span class="e-en">The centre lies halfway between the point and its image.</span><span class="e-zh">中心位于点和它的像的中间。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_9">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Des_10">
+      <div>
+       <div class="word"><span class="w">opposite</span><span class="ipa">/ˈɒpəzɪt/</span><span class="pos">adj.</span><span class="mean">相反的；对面的</span></div>
+       <div class="eg"><span class="e-en">Move the same distance in the opposite direction.</span><span class="e-zh">沿相反方向移动相同距离。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_10">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Des_11">
+      <div>
+       <div class="word"><span class="w">exactly</span><span class="ipa">/ɪɡˈzæktli/</span><span class="pos">adv.</span><span class="mean">恰好；正好</span></div>
+       <div class="eg"><span class="e-en">The two sides are exactly the same length.</span><span class="e-zh">两条边长度恰好相同。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_11">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Des_12">
+      <div>
+       <div class="word"><span class="w">rule</span><span class="ipa">/ruːl/</span><span class="pos">n.</span><span class="mean">规则</span></div>
+       <div class="eg"><span class="e-en">The rule (x, y) → (−y, x) means a quarter turn.</span><span class="e-zh">规则 (x, y) → (−y, x) 表示转四分之一圈。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_12">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Des_13">
+      <div>
+       <div class="word"><span class="w">shape / size</span><span class="ipa">/ʃeɪp/</span><span class="pos">n.</span><span class="mean">形状 / 大小</span></div>
+       <div class="eg"><span class="e-en">Rigid motion changes position, not shape or size.</span><span class="e-zh">刚性变换改变位置，不改变形状或大小。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_13">我认识</button>
+      </div>
+     </div><div class="row" data-k="ch03_Des_14">
+      <div>
+       <div class="word"><span class="w">distance / direction</span><span class="ipa">/ˈdɪstəns/</span><span class="pos">n.</span><span class="mean">距离 / 方向</span></div>
+       <div class="eg"><span class="e-en">A vector gives both distance and direction.</span><span class="e-zh">向量同时给出距离和方向。</span></div>
+      </div>
+      <div class="acts">
+       <button class="speak" title="听发音">🔊</button>
+       <button class="known-btn" data-k="ch03_Des_14">我认识</button>
+      </div>
+     </div>
+   </section><div class="empty hidden" id="empty">没有匹配的词 / No words match.</div></main>
+</div>
+<script>
+const KEY='bnu8_vocab_ch03';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+// 语言：与全站共用 bnu8_lang2，两档 en/mix
+function setLang(l){document.body.className=document.body.className.replace(/\blang-\w+\b/g,'');
+  document.body.classList.add('lang-'+l);
+  try{localStorage.setItem('bnu8_lang2',l)}catch(e){}
+  $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));}
+try{const l=(function(v){return v==='zh'?'mix':(v||'en')})(localStorage.getItem('bnu8_lang2'));setLang(l)}catch(e){}
+let known={};
+try{known=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+let q='',onlyUnknown=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(known))}catch(e){}}
+function speak(el){
+  const t=el.closest('.row').querySelector('.w').textContent.trim();
+  if(!('speechSynthesis' in window)){alert('This browser has no speech support');return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;
+  speechSynthesis.speak(u);
+}
+function toggle(el){
+  const k=el.dataset.k;
+  known[k]=!known[k];save();render();
+}
+function render(){
+  let total=0,done=0;
+  $$('.row').forEach(r=>{
+    const k=r.dataset.k, w=r.querySelector('.w').textContent.toLowerCase(),
+          m=r.querySelector('.mean').textContent, hit=(!q||w.includes(q.toLowerCase())||m.includes(q));
+    total++;if(known[k])done++;
+    const show=hit && (!onlyUnknown||!known[k]);
+    r.classList.toggle('hidden',!show);
+    const b=r.querySelector('.known-btn');
+    b.classList.toggle('done',!!known[k]);
+    b.textContent=known[k]?'✓ 已认识':'我认识';
+    r.classList.toggle('known',!!known[k]);
+  });
+  $('#progress').textContent='已认识 '+done+' / '+total;
+  const any=$$('.row').some(r=>!r.classList.contains('hidden'));
+  $('#empty').classList.toggle('hidden',any);
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('.speak');if(s){speak(s);return}
+  const b=e.target.closest('.known-btn');if(b){toggle(b);return}
+  const f=e.target.closest('[data-filter]');if(f){
+    onlyUnknown=f.dataset.filter==='unknown';
+    $$('[data-filter]').forEach(x=>x.classList.toggle('on',x===f));render();return
+  }
+  const lg=e.target.closest('[data-lang]');if(lg){setLang(lg.dataset.lang);return}
+});
+$('#q').addEventListener('input',e=>{q=e.target.value;render()});
+render();
+</script>
+</body>
+</html>
