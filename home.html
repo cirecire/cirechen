@@ -8,6 +8,7 @@
 :root{
  --bg:#fafafa; --card:#fff; --line:#e5e7eb; --text:#1f2937; --muted:#5b6472;
  --accent:#4F46E5; --ok:#15803d; --err:#b91c1c; --warn:#C97A00;
+ --ch-top:#4338CA;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
@@ -18,12 +19,12 @@ header .h1sub{font-size:22px;font-weight:700;letter-spacing:.06em;margin-bottom:
 header p{opacity:.93;font-size:13px}
 .src{margin-top:10px;font-size:11px;opacity:.75}
 /* ===== Welcome guide (dismissable) ===== */
-.welcome{background:linear-gradient(135deg,#eef2ff,#e0e7ff);border:1px solid #c7d2fe;border-radius:16px;padding:22px 26px;margin-bottom:16px;position:relative}
+.welcome{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-bottom:16px;position:relative}
 .welcome-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;gap:12px}
-.welcome .hi{font-size:21px;font-weight:800;color:#3730a3;line-height:1.2}
+.welcome .hi{font-size:21px;font-weight:800;color:var(--text);line-height:1.2}
 .welcome-close{background:transparent;color:var(--accent);font-size:18px;padding:2px 8px;cursor:pointer;border:none;line-height:1;border-radius:6px}
 .welcome-close:hover{background:var(--accent-soft2)}
-.welcome-lead{font-size:15px;color:#312e81;margin-bottom:16px;line-height:1.65}
+.welcome-lead{font-size:15px;color:var(--muted);margin-bottom:16px;line-height:1.65}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:6px}
 .steps-h{font-size:13px;font-weight:700;color:var(--accent);margin:4px 0 10px;letter-spacing:.2px}
 .step-card{background:#fff;border-radius:14px;padding:16px 18px;border:1px solid var(--line);cursor:default}
@@ -33,7 +34,7 @@ header p{opacity:.93;font-size:13px}
 .welcome-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .welcome-cta .big{font-size:15px;padding:11px 20px;background:var(--accent);color:#fff;border-radius:9px;border:none;cursor:pointer;font-weight:600;font-family:inherit}
 .welcome-cta .big:hover{background:var(--accent-press)}
-.welcome-cta .skip{font-size:13px;color:#3730a3;text-decoration:underline;cursor:pointer;background:transparent;border:none;padding:4px 6px;font-family:inherit}
+.welcome-cta .skip{font-size:13px;color:var(--accent);text-decoration:underline;cursor:pointer;background:transparent;border:none;padding:4px 6px;font-family:inherit}
 .show-guide{font-size:12px;color:#fff;opacity:.85;text-decoration:underline;margin-left:12px;cursor:pointer;background:transparent;border:none;padding:0;font-family:inherit;font-weight:400}
 .show-guide:hover{opacity:1}
 /* ===== Language tiers (en / mix / zh) ===== */
@@ -102,7 +103,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
 th{font-size:11px;color:var(--muted);font-weight:600}
 .note{background:#f9fafb;border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:12px 0;font-size:13px;color:var(--muted)}
-.parents{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:14px;padding:14px 16px;margin-top:24px;font-size:12px;color:var(--muted)}
+.parents{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:24px;font-size:12px;color:var(--muted)}
 .parents summary{cursor:pointer;font-weight:600;color:var(--text);font-size:13px}
 .parents .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .parents input[type=file]{font-size:12px}
@@ -111,13 +112,13 @@ th{font-size:11px;color:var(--muted);font-weight:600}
 .parents .zh,.parents .en{display:block;margin-left:0}
 body.lang-en .parents .zh{display:none}
 .parents summary{cursor:pointer;font-weight:600;padding:4px 0 12px}
-.parents summary .zh{font-size:22px;font-weight:700;color:#5b21b6;line-height:1.35;margin:0 0 6px}
+.parents summary .zh{font-size:22px;font-weight:700;color:var(--accent);line-height:1.35;margin:0 0 6px}
 .parents summary .en{font-size:16px;font-weight:500;color:#1f2937;line-height:1.4;margin:0}
 .parents p{font-size:14px;line-height:1.7;color:var(--text);margin:0 0 14px}
 .parents p .zh{font-size:17px;line-height:1.75;color:#1f2937;margin:0}
 .parents p .en{font-size:15px;line-height:1.65;color:#5b6472;margin-top:6px}
 /* Section labels (Who it's for, etc.) — bold, slightly bigger */
-.parents p b .zh{font-size:19px;font-weight:700;color:#5b21b6;margin:14px 0 4px;display:block}
+.parents p b .zh{font-size:19px;font-weight:700;color:var(--accent);margin:14px 0 4px;display:block}
 .parents p b .en{font-size:15px;font-weight:600;color:#5b6472;margin:0;display:block}
 /* Toolbar buttons + inputs — bigger for parents */
 .parents .toolbar{margin-top:14px}
@@ -150,22 +151,22 @@ body.lang-mix .note .zh { font-size: inherit; }
 :root{color-scheme:light}
 /* welcome copy must stay readable in night mode: theme.css turns the panel dark,
    so lift the ink back to a light tint instead of the day-mode indigo. */
-html[data-theme="dark"] .welcome .hi{color:#c7d2fe!important}
+html[data-theme="dark"] .welcome .hi{color:#e5e7eb!important}
 html[data-theme="dark"] .welcome-lead,
-html[data-theme="dark"] .welcome .lead{color:#e0e7ff!important}
+html[data-theme="dark"] .welcome .lead{color:#cbd5e1!important}
 html[data-theme="dark"] .welcome .steps-h,
-html[data-theme="dark"] .welcome .step-t{color:#e0e7ff!important}
-html[data-theme="dark"] .welcome .step-d{color:#a5b4fc!important}
-html[data-theme="dark"] .welcome .skip{color:#c7d2fe!important}
+html[data-theme="dark"] .welcome .step-t{color:#e5e7eb!important}
+html[data-theme="dark"] .welcome .step-d{color:#cbd5e1!important}
+html[data-theme="dark"] .welcome .skip{color:#cbd5e1!important}
 html[data-theme="dark"] .welcome .step-card{background:var(--card2)!important}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .welcome .hi{color:#c7d2fe!important}
+  :root:not([data-theme="light"]) .welcome .hi{color:#e5e7eb!important}
   :root:not([data-theme="light"]) .welcome-lead,
-  :root:not([data-theme="light"]) .welcome .lead{color:#e0e7ff!important}
+  :root:not([data-theme="light"]) .welcome .lead{color:#cbd5e1!important}
   :root:not([data-theme="light"]) .welcome .steps-h,
-  :root:not([data-theme="light"]) .welcome .step-t{color:#e0e7ff!important}
-  :root:not([data-theme="light"]) .welcome .step-d{color:#a5b4fc!important}
-  :root:not([data-theme="light"]) .welcome .skip{color:#c7d2fe!important}
+  :root:not([data-theme="light"]) .welcome .step-t{color:#e5e7eb!important}
+  :root:not([data-theme="light"]) .welcome .step-d{color:#cbd5e1!important}
+  :root:not([data-theme="light"]) .welcome .skip{color:#cbd5e1!important}
   :root:not([data-theme="light"]) .welcome .step-card{background:var(--card2)!important}
 }
 @media (prefers-color-scheme: dark){
@@ -285,7 +286,7 @@ html[data-theme="dark"] table th{color:var(--muted)}
  <div class="src"><span class="en">Video content from Khan Academy · CC BY-NC-SA</span><span class="zh">视频内容来自 Khan Academy · CC BY-NC-SA</span></div>
 </header>
 
-<div class="card" style="margin:14px 0 18px;border-left:4px solid #7c3aed">
+<div class="card" style="margin:14px 0 18px;border-left:4px solid var(--accent)">
  <div style="font-size:16px;font-weight:700;margin-bottom:6px"><span class="en">NEW · Two finished sample units</span><span class="zh">新 · 两个做好的样板单元</span></div>
  <div style="font-size:13px;color:var(--muted);margin-bottom:12px"><span class="en">Isosceles triangles &amp; right triangles — watch the video and do the practice on the same page, no switching between sites.</span><span class="zh">等腰三角形和直角三角形——看视频、做题都在同一页，不用在两个网站之间来回跳。</span></div>
  <button onclick="location.href='samples.html'"><span class="en">Open the samples →</span><span class="zh">打开样板 →</span></button>
@@ -373,19 +374,19 @@ html[data-theme="dark"] table th{color:var(--muted)}
 
 <script>
 const CH=[
- {k:'ch01',cn:'Pythagorean Theorem',cz:'勾股定理',en:'Pythagorean Theorem',p:4,c:'#4F46E5',
+ {k:'ch01',cn:'Pythagorean Theorem',cz:'勾股定理',en:'Pythagorean Theorem',p:4,
   L:[['k1','Exploring the theorem'],['k2','Is it a right triangle?'],['k3','Applications'],['k4','Strategy: reflect']],v:13},
- {k:'ch02',cn:'Real Numbers',cz:'实数',en:'Real Numbers',p:11,c:'#7C3AED',
+ {k:'ch02',cn:'Real Numbers',cz:'实数',en:'Real Numbers',p:11,
   L:[['k1','Irrational numbers'],['k2','Square roots'],['k3','Cube roots'],['k4','Estimating roots'],['k5','Using a calculator'],['k6','The real numbers'],['k7','Radicals'],['ext','Optional extra · Scientific notation']],v:34},
- {k:'ch03',cn:'Position & Coordinates',cz:'位置与坐标',en:'Position & Coordinates',p:5,c:'#2563EB',
+ {k:'ch03',cn:'Position & Coordinates',cz:'位置与坐标',en:'Position & Coordinates',p:5,
   L:[['k1','Locating points'],['k2','The coordinate plane'],['k3','Reflections and coordinates'],['ext','Optional extra · Translations, rotations, dilations']],v:13},
- {k:'ch04',cn:'Linear Functions',cz:'一次函数',en:'Linear Functions',p:7,c:'#0EA5E9',
+ {k:'ch04',cn:'Linear Functions',cz:'一次函数',en:'Linear Functions',p:7,
   L:[['k1','What is a function?'],['k2','Linear and proportional functions'],['k3','Graphs: slope and intercept'],['k5','Finding the rule y = kx + b'],['k4','Applications']],v:56},
- {k:'ch05',cn:'Systems of Equations',cz:'二元一次方程组',en:'Systems of Equations',p:9,c:'#0BB5A6',
+ {k:'ch05',cn:'Systems of Equations',cz:'二元一次方程组',en:'Systems of Equations',p:9,
   L:[['k1','What is a system?'],['k2','Substitution'],['k3','Elimination'],['k4','Word problems'],['k5','Systems and graphs'],['k6','Find the line from two points'],['ext','Three variables (optional)']],v:36},
- {k:'ch06',cn:'Data Analysis',cz:'数据分析',en:'Data Analysis',p:6,c:'#F5328B',
+ {k:'ch06',cn:'Data Analysis',cz:'数据分析',en:'Data Analysis',p:6,
   L:[['k1','Mean / median / mode'],['k4','Reading from charts'],['k2','Variance & standard deviation'],['k3','Box plots']],v:29},
- {k:'ch07',cn:'Proofs with Parallel Lines',cz:'平行线证明',en:'Proofs with Parallel Lines',p:7,c:'#FF6A3D',
+ {k:'ch07',cn:'Proofs with Parallel Lines',cz:'平行线证明',en:'Proofs with Parallel Lines',p:7,
   L:[['k1','Why prove?'],['k2','Writing a proof'],['k3','Parallel lines: the tests'],['k4','Parallel lines: what follows'],['k5','Triangle angle sum']],v:15},
 ];
 
@@ -460,12 +461,12 @@ document.getElementById('chs').innerHTML=CH.map((c,i)=>{
  const t=s.test?`<span class="badge ${s.test.ok/s.test.tot>=0.7?'ok':'warn'}"><span class="en">chapter check ${s.test.ok}/${s.test.tot}</span><span class="zh">章末自测 ${s.test.ok}/${s.test.tot}</span></span>`:'<span class="badge"><span class="en">Chapter check not taken</span><span class="zh">还没做章末自测</span></span>';
  const m=s.lv.filter(x=>x===4).length;
  return `<div class="ch">
-  <div class="top" style="background:${c.c}">
+  <div class="top">
    <div><div class="t"><span class="en">${c.cn}</span><span class="zh">${c.cz}</span></div><div class="en" style="font-size:11px;opacity:.9">Chapter ${chNo(c)}</div></div>
    <div class="no"><span class="en">Chapter ${chNo(c)}</span><span class="zh">第 ${chNo(c)} 章</span><br><span class="en">${m}/${c.L.length} topics done</span><span class="zh">${m}/${c.L.length} 个知识点已学完</span></div>
   </div>
   <div class="body">
-   <div class="pbar"><div style="width:${pct}%;background:${c.c}"></div></div>
+   <div class="pbar"><div style="width:${pct}%;background:var(--ch-top)"></div></div>
    <div style="font-size:12px;color:var(--muted)">${pct}% · <span class="en">videos ${s.vw}/${c.v} · practice ${s.tot?s.ok+'/'+s.tot:'not practised yet'}</span><span class="zh">视频 ${s.vw}/${c.v} · 练习 ${s.tot?s.ok+'/'+s.tot:'还没练'}</span></div>
    <div class="klist">${kps}</div>
    <div class="mrow"><span>${t}</span><span><span class="en">${c.p} periods</span><span class="zh">${c.p} 课时</span></span></div>
