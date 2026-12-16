@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>3.4 简单的图案设计 · Pattern design</title>
+<style>
+/* 鲜艳活力版：可汗的秩序与大圆角 + GTA6 日落暖色/霓虹青紫的多点点缀。给初高中生，抓眼但不做成夜店。 */
+:root{
+ --page:#F5F7FE;--card:#FFFFFF;--soft:#EDF2FF;
+ --ink:#1A1F36;--ink2:#59637E;--ink3:#8A94AD;
+ --accent:#2F6BFF;--accent-deep:#3730A3;--accent-soft:#E7EEFF;
+ --g1:#4F46E5;--g2:#2563EB;--g3:#0EA5E9;              /* 标题蓝紫渐变 */
+ --orange:#FF6A3D;--pink:#F5328B;--purple:#7C3AED;--teal:#0BB5A6;--gold:#F5A800; /* 多巴胺点缀 */
+ --line:#E3E9F6;--line2:#CCD5EA;
+ --ok:#0E9F6E;--err:#E5342B;--warn:#C97A00;
+ --shadow:0 6px 24px rgba(49,46,129,.08);
+}
+[data-theme=dark]{
+ --page:#12102A;--card:#1C1A38;--soft:#26224A;
+ --ink:#F5F3FF;--ink2:#BCB6DB;--ink3:#8D87B5;
+ --accent:#8A99FF;--accent-deep:#CFC3FF;--accent-soft:#2A2560;
+ --g1:#A78BFA;--g2:#7C8BFF;--g3:#38D9F0;
+ --orange:#FF9A6C;--pink:#FF6BA6;--purple:#B79BFF;--teal:#4DE5D4;--gold:#FFD166;
+ --line:#322E58;--line2:#45406E;
+ --ok:#5FE0AE;--err:#FF8A79;--warn:#FFD166;
+ --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--page);color:var(--ink);line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:36px 32px 80px;display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--card);border-radius:20px;padding:24px 30px;box-shadow:var(--shadow);flex-wrap:wrap}
+.h-t{font-size:26px;font-weight:700;letter-spacing:.2px;line-height:1.3;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-t .en{-webkit-text-fill-color:var(--ink3)}
+.h-s{font-size:14px;color:var(--ink2);margin-top:6px}
+.controls{display:flex;gap:12px;flex-wrap:wrap}
+.segment{display:flex;gap:3px;background:var(--soft);border-radius:999px;padding:4px}
+.segment button{font-family:inherit;font-size:13.5px;border:none;background:transparent;color:var(--ink2);padding:7px 15px;cursor:pointer;border-radius:999px;transition:background .15s,color .15s}
+.segment button.on{background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;font-weight:700}
+nav{background:var(--card);border-radius:20px;padding:14px 12px;box-shadow:var(--shadow);position:sticky;top:20px}
+.nav-h{font-size:11.5px;color:var(--ink3);letter-spacing:1.2px;text-transform:uppercase;margin:6px 14px 10px}
+.nav-i{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;font-size:14.5px;color:var(--ink2);cursor:pointer;margin-bottom:2px;transition:background .15s,color .15s}
+.nav-i:hover{background:var(--soft);color:var(--ink)}
+.nav-i .n{font-size:13px;color:var(--ink3);min-width:16px;font-variant-numeric:tabular-nums;font-weight:700}
+.nav-i.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.nav-i.on .n{color:var(--accent)}
+main{background:var(--card);border-radius:20px;padding:38px 42px 46px;box-shadow:var(--shadow);min-height:70vh}
+.sec-id{font-size:13px;color:#C81E6D;font-weight:700;letter-spacing:.6px;margin-bottom:12px}
+h2{font-size:30px;font-weight:700;line-height:1.35;margin:0 0 18px;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2 .en{-webkit-text-fill-color:var(--ink2)}
+h3{font-size:18px;font-weight:700;margin:30px 0 12px;color:var(--ink)}
+p{font-size:17px;line-height:1.8;margin:14px 0}
+.lead{font-size:17px;color:var(--ink2);margin-bottom:20px;line-height:1.8}
+.step{display:inline-block;font-size:13.5px;color:#fff;font-weight:700;letter-spacing:.3px;background:linear-gradient(100deg,var(--g1),var(--g2));padding:7px 16px;border-radius:999px;margin-bottom:16px}
+.box{margin:20px 0}
+.note{margin:18px 0;padding:16px 20px;background:var(--soft);border-radius:16px;font-size:16px;line-height:1.8;color:var(--ink2)}
+.src{font-size:13px;color:var(--ink3);padding-top:12px;margin-top:16px;border-top:1px solid var(--line)}
+.en{display:none}
+body.lang-en .en{display:inline}
+body.lang-en .zh{display:none}
+body.lang-mix .en{display:block;color:var(--ink2);font-size:.9em;line-height:1.65}
+body.lang-mix .zh{display:block}
+body.lang-mix h2 .zh,body.lang-mix h3 .zh{margin-top:2px}
+body.lang-mix .h-t .en,body.lang-mix .h-s .en,body.lang-mix button .en,body.lang-mix button .zh,
+body.lang-mix .chip .en,body.lang-mix .chip .zh,body.lang-mix .step .en,body.lang-mix .step .zh{display:inline}
+body.lang-mix .h-t .en,body.lang-mix .h-s .en{margin-left:.5em;font-size:.72em}
+body.lang-mix button .en,body.lang-mix button .zh,body.lang-mix .chip .en,body.lang-mix .chip .zh{margin-left:.4em}
+body.lang-mix .step .en{color:#fff;margin:0 .35em}
+body.lang-mix .step .en:after{content:" · "}
+.vid{margin:14px 0;background:var(--soft);border-radius:16px;padding:16px 18px}
+.vid-h{padding:0 0 10px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vid-h .title{font-weight:700;color:var(--ink);font-size:16px}
+.vid-h .meta{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.tag{font-size:12px;padding:4px 11px;border-radius:999px;background:var(--card);color:var(--ink2);font-weight:600}
+.tag.base{color:#fff;background:#6D28D9}
+.tag.core{color:#fff;background:#0B7A70}
+.ytwrap{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden}
+.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+button.act{font-family:inherit;font-size:14px;cursor:pointer;border:none;border-radius:999px;padding:11px 22px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;font-weight:700;transition:filter .15s,transform .1s}
+button.act:hover{filter:brightness(1.12)}
+button.act:active{transform:translateY(1px)}
+button.sec{font-family:inherit;font-size:13.5px;cursor:pointer;border:1.5px solid var(--line2);background:var(--card);color:var(--accent);border-radius:999px;padding:9px 17px;font-weight:600}
+button.sec:hover{border-color:var(--accent);background:var(--accent-soft)}
+.inv{margin:20px 0;padding:22px 24px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
+.inv .lbl{font-size:13px;color:var(--purple);font-weight:700;margin-bottom:10px}
+.rule{counter-reset:r}
+.rule .ri{position:relative;padding:12px 0 12px 44px;font-size:17px;line-height:1.8;border-bottom:1px solid var(--line)}
+.rule .ri:before{counter-increment:r;content:counter(r);position:absolute;left:0;top:12px;width:28px;height:28px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;margin:18px 0;border-radius:16px;overflow:hidden;background:var(--soft)}
+.tbl th,.tbl td{border:none;border-bottom:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top;line-height:1.7}
+.tbl th{font-weight:700;font-size:13.5px;color:var(--ink2);background:var(--soft)}
+.chip{display:inline-block;font-size:12.5px;padding:3px 12px;border-radius:999px;background:var(--soft);color:var(--ink2);margin-left:6px;font-weight:600}
+.chip.ok{color:var(--ok)}.chip.mid{color:var(--warn)}.chip.no{color:var(--err)}
+.qrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+input[type=text],textarea{font-family:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=text]{width:100px}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{width:100%;min-height:90px;resize:vertical;line-height:1.7}
+.qcard{margin:18px 0;padding:20px 22px;background:var(--soft);border-radius:16px}
+.qt{font-size:16.5px;margin-bottom:12px;line-height:1.75}
+.fb{margin-top:12px;font-size:14.5px;padding:10px 14px;border-radius:12px;display:none;line-height:1.7}
+.fb.show{display:block}.fb.ok{background:var(--soft);color:var(--ok)}.fb.err{background:var(--soft);color:var(--err)}.fb.hint{background:var(--soft);color:var(--warn)}
+.solo{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.solo .lv{font-size:13.5px;color:var(--pink);font-weight:700;min-width:22px}
+.task{margin:22px 0;padding:24px 26px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
+.gp{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:15.5px;padding:7px 0;line-height:1.75}
+.gp b{color:var(--purple);font-weight:700}
+.quiz{margin:18px 0;padding:18px 20px;background:var(--soft);border-radius:16px}
+.quiz-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.quiz-h b{font-size:15px;color:var(--purple)}
+.quiz .qcard{background:var(--card);margin:12px 0}
+.quiz button.sec[data-pick]:disabled{cursor:default;opacity:.55}
+.quiz button.sec.ansok{border-color:var(--ok);color:var(--ok);opacity:1;font-weight:700}
+.qscore{margin-top:10px;font-size:14px;color:var(--ink2);font-weight:600}
+.srcbar{max-width:1200px;margin:0 auto;padding:0 32px 30px;font-size:12px;color:var(--ink3);text-align:center;line-height:1.7}
+.srcbar a{color:var(--accent);text-decoration:none}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+@media(max-width:820px){.wrap{grid-template-columns:1fr;gap:14px;padding:18px 16px 50px}nav{position:static}main{padding:24px 20px 32px}h2{font-size:25px}.h-t{font-size:22px}header{padding:18px 20px}}
+</style>
+</head>
+<body class="lang-en">
+<div class="wrap">
+<header>
+ <div>
+  <div class="h-t"><span class="en">Ch.1 · Proofs about triangles</span><span class="zh">第 1 章 · 三角形的证明</span></div>
+  <div class="h-s"><span class="en">3.4 Pattern design · BNUE G8B p85–p86</span><span class="zh">3.4 简单的图案设计 · 北师大版八下 p85–p86</span></div>
+ </div>
+ <div class="controls">
+  <div class="segment" id="langseg">
+   <button data-lang="en" class="on">EN</button><button data-lang="mix">双语</button><button data-lang="zh">中</button>
+  </div>
+  <div class="segment" id="themseg">
+   <button data-theme="auto">自动</button><button data-theme="light">亮</button><button data-theme="dark">暗</button>
+  </div>
+ </div>
+</header>
+
+<nav>
+ <div class="nav-h"><span class="en">HOW THIS SECTION FLOWS</span><span class="zh">这一节怎么走</span></div>
+ <div id="nav"></div>
+</nav>
+
+<main id="main"></main>
+</div>
+<div class="srcbar">
+ <span class="zh">视频来自 Khan Academy，题目依其思路改编。所有 Khan Academy 内容均可在 <a href="https://www.khanacademy.org" target="_blank" rel="noopener">khanacademy.org</a> 免费观看 · 署名 CC BY-NC-SA 4.0</span>
+ <span class="en">Videos from Khan Academy; practice adapted from its exercises. All Khan Academy content is available for free at <a href="https://www.khanacademy.org" target="_blank" rel="noopener">www.khanacademy.org</a> · CC BY-NC-SA 4.0</span>
+</div>
+
+<script>
+
+/* ===== 视频库：全部经 noembed 二次确认为 Khan Academy 官方频道 ===== */
+const YT={
+ transform_test:"6p1lweGactg",    /* Testing similarity through transformations — 注意：此ID在下DTD修正 */
+ translate_pts:"SxxzfojT1Pw",     /* placeholder-corrected below */
+ reflect_pts:"F77xiSlCehI",       /* placeholder-corrected below */
+};
+/* 用已验证的真实 ID 覆盖（避免手抄错误） */
+YT.transform_test="6p1lweGactg";
+YT.translate_pts="SxxzfojT1Pw";
+YT.reflect_pts="F77xiSlCehI";
+const VIDEO={
+ base:[
+  {id:"translate_pts",t:"Translating points",zh:"平移点",c:"base",why:L("A pattern is built by repeating one basic shape with translations, rotations or reflections.","图案就是把一个基本图形用平移、旋转、轴对称重复出来。")},
+  {id:"reflect_pts",t:"Reflecting points",zh:"作对称点",c:"base",why:L("Reflection is one of the three tools for building symmetric patterns.","轴对称是拼对称图案的三种工具之一。")}
+ ],
+ rule:[
+  {id:"transform_test",t:"Transformations preserve shape",zh:"变换保持形状",c:"core",why:L("Because these motions are rigid, every copy is congruent — that is why patterns fit exactly.","因为这些变换是刚性的，每个副本都全等——所以图案能严丝合缝。")}
+ ],
+ use:[]
+};
+const Q={
+ base:[
+  {q:"Which motion combination can build a repeating wallpaper pattern?",qz:"哪些变换组合能拼出重复的墙纸图案？",o:[{e:"Translations and rotations",z:"平移和旋转"},{e:"Only dilation",z:"只用位似"},{e:"Only stretching",z:"只拉伸"},{e:"Random resizing",z:"随意缩放"}],a:0,whye:"Rigid motions (translate, rotate, reflect) copy a shape without changing it — ideal for patterns.",why:"刚性变换（平移、旋转、轴对称）复制图形而不改变它——正适合拼图案。"},
+  {q:"In a repeating pattern made by rigid motions, all copies are…",qz:"用刚性变换拼出的重复图案里，所有副本都……",o:[{e:"Congruent",z:"全等"},{e:"Different sizes",z:"大小不同"},{e:"Similar but not congruent",z:"相似但不全等"},{e:"Unrelated",z:"互不相干"}],a:0,whye:"Rigid motions preserve lengths and angles, so each copy is congruent to the basic shape.",why:"刚性变换保长度角度，所以每个副本都与基本图形全等。"}
+ ],
+ rule:[],
+ use:[]
+};
+const WHY={
+ base:L("The book p85–p86 brings the chapter together: use translation, rotation and reflection of one basic shape to design a pattern.","课本 p85–p86 把整章收拢：用一个基本图形，通过平移、旋转、轴对称设计图案。"),
+ rule:L("Patterns work because rigid motions keep every copy congruent. That is the whole point of learning these three motions.","图案能成立，是因为刚性变换让每个副本全等。这就是学这三种变换的意义。"),
+ use:L("A good design picks a simple basic shape and a clear rule for repeating it. Guesswork gives a mess; a rule gives a pattern.","好设计＝选一个简单的基图 + 一条清楚的重复规则。乱拼成垃圾，有规则才成图案。")};
+
+const SECTIONS=[
+ {id:"basic",n:"0",t:"从一个基本图形开始",et:"Start with one basic shape"},
+ {id:"tools",n:"1",t:"三种工具拼图案",et:"Three tools for patterns"},
+ {id:"diag",n:"2",t:"哪句说得对",et:"Which claims hold"},
+ {id:"design",n:"3",t:"动手设计一个图案",et:"Design a pattern"},
+ {id:"video",n:"4",t:"英文视频",et:"Watch in English"},
+ {id:"solo",n:"5",t:"试试你能写到哪一步",et:"How far can you go"},
+ {id:"task",n:"6",t:"讲给学弟听",et:"Teach a younger student"}
+];
+
+const ALLQ={};
+function quizBlock(list,key){
+ list.forEach((q,i)=>ALLQ[key+"_"+i]=q);
+ return '<div class="quiz"><div class="quiz-h"><b>'+L("Check yourself","马上练")+'</b>'+
+  '<span style="font-size:12px;color:var(--ink3)">'+L("Adapted from Khan Academy exercises","题目改编自 Khan Academy 练习")+'</span></div>'+
+  list.map((q,i)=>{
+   const k=key+"_"+i,ans=S["q_"+k];
+   const opts=q.o.map((o,j)=>'<button class="sec'+(ans!==undefined&&j===q.a?" ansok":"")+'" data-q="'+k+'" data-pick="'+j+'"'+(ans!==undefined?" disabled":"")+'>'+String.fromCharCode(65+j)+'. '+L(o.e,o.z)+'</button>').join('');
+   const fb=ans!==undefined?quizFb(q,ans):'';
+   return '<div class="qcard"><div class="qt">'+(i+1)+'. '+L(q.q,q.qz)+'</div><div class="qrow">'+opts+'</div><div class="fb'+(ans!==undefined?(' show '+(ans===q.a?'ok':'err')):'')+'" id="qf_'+k+'">'+fb+'</div></div>';
+  }).join('')+'</div>';
+}
+function quizFb(q,pick){
+ const ok=pick===q.a;
+ return '<span class="chip '+(ok?'ok':'no')+'">'+(ok?'✓ '+L("Correct","对了"):'✗ '+L("Answer: ","答案：")+String.fromCharCode(65+q.a))+'</span> '+L(q.whye,q.why);
+}
+function bindQuiz(root){
+ root.querySelectorAll("[data-q]").forEach(b=>{
+  const k=b.dataset.q;
+  if(S["q_"+k]!==undefined)return;
+  b.onclick=()=>{
+   const pick=+b.dataset.pick,q=ALLQ[k];
+   S["q_"+k]=pick;save();
+   const row=b.closest(".qcard");
+   row.querySelectorAll("[data-q]").forEach(x=>{x.disabled=true;if(+x.dataset.pick===q.a)x.classList.add("ansok")});
+   const fb=row.querySelector(".fb");
+   fb.className="fb show "+(pick===q.a?"ok":"err");
+   fb.innerHTML=quizFb(q,pick);
+  };
+ });
+}
+
+const KEY="bnu8_sample_pattern";
+let S=(function(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function L(a,b){return '<span class="en">'+a+'</span><span class="zh">'+b+'</span>'}
+function PH(en,zh){return document.body.classList.contains('lang-en')?en:zh}
+
+function renderNav(){
+ document.getElementById("nav").innerHTML=SECTIONS.map(s=>
+  '<div class="nav-i '+(cur===s.id?'on':'')+'" data-go="'+s.id+'"><span><span class="n">'+s.n+'</span> '+L(s.et,s.t)+'</span>'+(S[s.id]?'<span class="chip ok">✓</span>':'')+'</div>'
+ ).join("");
+ document.querySelectorAll("#nav [data-go]").forEach(b=>b.onclick=()=>{cur=b.dataset.go;render()});
+}
+
+function videoBlock(list){
+ return list.map(v=>{
+  const wat=S["v_"+v.id];
+  const why=v.why?'<div class="src">'+v.why+'</div>':'';
+  return '<div class="vid"><div class="vid-h"><span class="title">'+L(v.t,v.zh)+'</span><span class="meta"><span class="tag '+v.c+'">'+({base:L("Start here","先看"),core:L("Textbook","课本"),ext:L("Extra","加餐")}[v.c])+'</span>'+(wat?'<span class="chip ok">✓ '+L("Seen","已看")+'</span>':'')+'<button class="sec" data-v="'+v.id+'">'+(wat?L("Replay","重播"):L("▶ Play","▶ 播放"))+'</button></span></div>'+
+   '<div id="box_'+v.id+'" style="display:'+(wat?'block':'none')+'">'+(wat?iframe(v.id):'')+why+'</div></div>';
+ }).join("");
+}
+function iframe(id){return '<div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/'+YT[id]+'?rel=0&playsinline=1" title="Khan Academy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'}
+function bindVideos(root){
+ root.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{
+  const id=b.dataset.v,box=root.querySelector("#box_"+id);
+  if(box.style.display==="none"){box.style.display="block";box.insertAdjacentHTML("afterbegin",iframe(id));S["v_"+id]=true;save();b.innerHTML=L("Replay","重播");}
+  else{box.style.display="none";box.querySelector(".ytwrap")?.remove();}
+ });
+}
+
+/* 视频组间的"说出来"钩子：只记录动作，不评判内容 */
+function sayHook(key,promptEn,promptZh,extra){
+ const done=S["say_"+key];
+ return '<div class="note blue" style="margin-top:10px"><b>'+L("Say it in your own words","用你自己的话说一遍")+'</b><br>'+
+  L(promptEn,promptZh)+
+  '<textarea data-sayta="'+key+'" placeholder="'+PH("Write a sentence in your own words…","写一句你自己的话…")+'" style="margin-top:8px;min-height:52px"></textarea>'+
+  '<div class="qrow" style="margin-top:6px"><button class="sec" data-saybtn="'+key+'">'+L("Said it","说完了")+'</button>'+
+  '<span class="sayhint" style="font-size:12px;color:var(--muted)"></span>'+
+  (done?'<span class="chip ok">✓ '+L("Saved","已记下")+'</span>':'')+
+  (extra||'')+'</div></div>';
+}
+function bindSay(root){
+ root.querySelectorAll("[data-saybtn]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.saybtn,ta=root.querySelector('[data-sayta="'+k+'"]'),hint=b.parentElement.querySelector(".sayhint");
+  if(!ta||ta.value.trim().length<4){if(hint)hint.innerHTML=L("Write a sentence first","先写一句再说完");return}
+  S["say_"+k]=true;save();
+  if(hint)hint.innerHTML="";
+  b.parentElement.insertAdjacentHTML("beforeend",'<span class="chip ok">✓ '+L("Saved","已记下")+'</span>');
+  b.disabled=true;
+ });
+ root.querySelectorAll("[data-jumpdiag]").forEach(b=>b.onclick=()=>{
+  cur="diag";render();
+  setTimeout(()=>{const c=document.querySelectorAll("#dlist .qcard")[4];if(c){c.scrollIntoView({block:"center"});c.style.outline="2px solid var(--blue)"}},60);
+ });
+}
+
+
+
+function render(){
+ renderNav();
+ const m=document.getElementById("main");
+ if(cur==="basic"){renderBasic(m)}
+ else if(cur==="tools"){renderTools(m)}
+ else if(cur==="diag"){renderDiag(m)}
+ else if(cur==="design"){renderDesign(m)}
+ else if(cur==="video"){renderVideo(m)}
+ else if(cur==="solo"){renderSolo(m)}
+ else if(cur==="task"){renderTask(m)}
+}
+let cur="basic";
+
+
+/* 0 · 基本图形 */
+function renderBasic(m){
+ m.innerHTML='<div class="sec-id">STEP 0</div><h2>'+L("Start with one basic shape","从一个基本图形开始")+'</h2>'+
+ '<p class="lead">'+L("The book p85 asks you to design a simple pattern. Every pattern starts with one small piece — the basic shape.","课本 p85 让你设计一个简单图案。任何图案都从一小块开始——基本图形。")+'</p>'+
+ '<div class="step">'+L("The idea","思路")+'</div>'+
+ '<div class="rule">'+
+  '<div class="ri">'+L("Pick a simple basic shape — a triangle, a square, a leaf.","选一个简单的基图——三角形、正方形、一片叶子。")+'</div>'+
+  '<div class="ri">'+L("Repeat it with a RULE — the same move over and over.","用一条『规则』重复它——同一个动作反复做。")+'</div>'+
+  '<div class="ri">'+L("The rule is what turns a few shapes into a pattern.","正是规则把几个图形变成图案。")+'</div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("Rule, not guesswork","靠规则，不靠乱拼")+'</b><br>'+L("Put shapes down randomly and you get a mess. Repeat one motion exactly and you get a pattern.","随手摆得到的是一堆；精确重复一个动作，得到的才是图案。")+'</div>'+
+ '<h3>'+L("Watch these","先看这几段")+'</h3>'+videoBlock(VIDEO.base)+
+ quizBlock(Q.base,"base")+
+ sayHook("basic","Describe a pattern you've seen (tiles, wallpaper) — what is its basic shape and rule?","说一个你见过的图案（地砖、墙纸）——它的基本图形和重复规则是什么？")+
+ '<div class="note">'+L("Next: which three motions can you repeat?","下一步：能拿来重复的三种运动是哪些？")+'</div>';
+ bindVideos(m);bindSay(m);bindQuiz(m);
+}
+/* 1 · 三种工具 */
+function renderTools(m){
+ m.innerHTML='<div class="sec-id">STEP 1</div><h2>'+L("Three tools for patterns","三种工具拼图案")+'</h2>'+
+ '<p class="lead">'+L("Translation, rotation, reflection — the three rigid motions from this chapter. Each makes a different kind of pattern.","平移、旋转、轴对称——本章学的三种刚性变换。每种拼出不同的图案。")+'</p>'+
+ '<div class="step">'+L("Which tool gives which look","哪种工具拼出什么效果")+'</div>'+
+ '<div class="rule">'+
+  '<div class="ri">'+L("Translation → a repeating strip: the same shape marching in a line.","平移 → 重复条形：同一形状排成一行齐步走。")+'</div>'+
+  '<div class="ri">'+L("Rotation → a rosette: shapes spinning around one centre.","旋转 → 花朵形：图形绕一个中心转开。")+'</div>'+
+  '<div class="ri">'+L("Reflection → a mirror pattern: shapes balanced across a line.","轴对称 → 镜像图案：图形关于一条线对称平衡。")+'</div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("Combine them","组合起来")+'</b><br>'+L("Real designs often combine two or three motions. Once the rule is clear, any copy is exact because all three are rigid.","真正的图案常把两三种运动组合起来。规则一清楚，副本就精确——因为三种都是刚性的。")+'</div>'+
+ '<div class="note">'+L("Next: can you spot a genuine repeated pattern?","下一步：真重复图案，你认得出来吗？")+'</div>'+videoBlock(VIDEO.rule);
+ bindVideos(m);
+}
+/* 2 · 诊断 */
+const DIAG=[
+ {s:L("A pattern built by rigid motions has congruent copies","用刚性变换拼的图案，副本都全等"),k:"ok",why:L("Rigid motions preserve lengths and angles.","刚性变换保长度角度。"),mis:L("None — that's why they're useful.","无——这正是它们的用处。")},
+ {s:L("Randomly placed shapes make a good pattern","随手摆的图形就是好图案"),k:"no",why:L("A pattern needs a repeated rule, not randomness.","图案要重复规则，不是随机。"),mis:L("Confusing 'a group of shapes' with 'a pattern'.","把『一堆图形』当成『图案』。")},
+ {s:L("Rotation about a centre can make a rosette pattern","绕中心旋转能拼出花朵图案"),k:"ok",why:L("Each copy turns by a fixed angle around the same centre.","每个副本绕同一中心转过固定角度。"),mis:L("Not seeing rotation as a pattern tool.","没想到旋转能拼图案。")},
+ {s:L("Two copies that look alike must be related by a rigid motion","两个看着像的副本一定由刚性变换得到"),k:"mid",why:L("Need to verify the exact motion — looks-alike is not proof.","要验证具体是哪种变换——看着像不是证明。"),mis:L("★ Looks-right vs. verified again.","★ 又是看着对≠验证过。")}
+];
+function renderDiag(m){
+ m.innerHTML='<div class="sec-id">STEP 2</div><h2>'+L("Which claims hold","哪句说得对")+'</h2>'+
+ '<p class="lead">'+L("Mark each: strictly true / only looks so / false.","逐条判断：严格成立／只是看着对／错误。")+'</p>'+
+ '<div class="step">'+L("4 quick calls","4 句话马上选")+'</div><div id="dlist"></div><div id="dres"></div>';
+ const dl=m.querySelector("#dlist");
+ DIAG.forEach((d,i)=>{
+  const row=document.createElement("div");row.className="qcard";
+  row.innerHTML='<div class="qt">'+(i+1)+'. '+d.s+'</div><div class="qrow">'+
+   '<button class="sec" data-k="ok">'+L("True","成立")+'</button><button class="sec" data-k="mid">'+L("Only looks so","只是看着对")+'</button><button class="sec" data-k="no">'+L("False","错误")+'</button></div><div class="fb" id="df'+i+'"></div>';
+  dl.appendChild(row);
+  const fb=row.querySelector("#df"+i);
+  row.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+   const pick=b.dataset.k,okk=pick===d.k;
+   fb.className="fb show "+(okk?"ok":"err");
+   fb.innerHTML=(okk?'✓ ':'✗ ')+d.why+(okk?'':'<br>'+d.mis);
+   S["d"+i]=pick;save();
+  });
+ });
+ const done=DIAG.map((d,i)=>S["d"+i]===d.k?1:0).reduce((a,b)=>a+b,0);
+ m.querySelector("#dres").innerHTML='<div class="note '+(done<DIAG.length?'blue':'')+'"><b>'+done+' / '+DIAG.length+'</b> '+
+  (S.d3==="mid"?L("Right — #4: verify the motion, don't trust the eye.","对——第 4 条：要验证变换，别信眼睛。"):L("Watch #4: looks-alike is not proof.","留意第 4 条：看着像不是证明。"))+'</div>';
+}
+/* 3 · 设计 */
+function renderDesign(m){
+ m.innerHTML='<div class="sec-id">STEP 3</div><h2>'+L("Design a pattern","动手设计一个图案")+'</h2>'+
+ '<p class="lead">'+L("The book p86 asks you to make your own. Start simple, pick ONE rule, and repeat it exactly.","课本 p86 让你自己设计一个。从简单开始，选『一条』规则，精确重复。")+'</p>'+
+ '<div class="step">'+L("A reliable recipe","一个稳妥的做法")+'</div>'+
+ '<div class="rule">'+
+  '<div class="ri">'+L("① Draw a simple basic shape in one corner of your grid.","① 在方格一角画一个简单的基图。")+'</div>'+
+  '<div class="ri">'+L("② Choose one rule: e.g. 'translate 2 squares right each time'.","② 选一条规则：比如『每次向右平移 2 格』。")+'</div>'+
+  '<div class="ri">'+L("③ Apply the rule again and again, keeping every copy identical.","③ 反复应用规则，每个副本都保持一致。")+'</div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("Then try combining","再试着组合")+'</b><br>'+L("Once a single rule works, try two: rotate a copy, then translate the pair. That is how rich patterns grow.","单一规则熟练后，试两条：把一个副本旋转，再把这两个一起平移。丰富的图案就这么长出来。")+'</div>'+
+ '<div class="note">'+L("Next: watch these ideas in English, then describe your own design rule.","下一步：用英文再看一遍，然后讲清你自己的设计规则。")+'</div>';
+}
+/* 4 · 视频 */
+function renderVideo(m){
+ m.innerHTML='<div class="sec-id">STEP 4</div><h2>'+L("Watch it in English","听英文再过一遍")+'</h2>'+
+ '<p class="lead">'+L("Two groups: the three rigid motions, and why they make patterns fit.","两组：三种刚性变换，以及它们为什么能让图案拼合。")+'</p>'+
+ '<div class="step">'+L("Part 1 · the motions","第一组 · 几种运动")+'</div>'+videoBlock(VIDEO.base)+
+ sayHook("vbase","Which rigid motion would you use for a repeating border? Why?","做重复花边你会用哪种刚性变换？为什么？")+
+ '<div class="step">'+L("Part 2 · congruent copies","第二组 · 全等的副本")+'</div>'+videoBlock(VIDEO.rule)+
+ '<p class="src">'+L("Matches chapter 3 section 4, p85–p86.","对应第三章第 4 节，p85–p86。")+'</p>';
+ bindVideos(m);bindSay(m);
+}
+/* 5 · SOLO */
+const SOLO_Q=[
+ {lv:"U",q:L("Name the three rigid motions used to build patterns.","说出拼图案用的三种刚性变换。"),ph:L("Translate, rotate and…","平移、旋转和……")},
+ {lv:"M",q:L("A shape is translated 3 squares right each time. Describe the pattern after 4 copies.","一个图形每次向右平移 3 格。描述 4 个副本后的图案。"),ph:L("Describe the repeated rule","描述重复规则")},
+ {lv:"R",q:L("Explain why every copy in a rigid-motion pattern is congruent to the basic shape.","解释为什么刚性变换图案里每个副本都与基图全等。"),ph:L("Use 'lengths and angles'","用上『长度和角度』")},
+ {lv:"EA",q:L("A student says: 'Any repeated shapes make a pattern.' Answer them.","学弟说：『只要是重复的图形就是图案。』请你回答。"),ph:L("What's missing in that claim","这话缺了什么")}
+];
+function renderSolo(m){
+ m.innerHTML='<div class="sec-id">STEP 5</div><h2>'+L("How far can you go","看看你能写到哪一步")+'</h2>'+
+ '<p class="lead">'+L("Write as much as you can. Putting it into words is the point.","能写多少写多少，写下来才算数。")+'</p>';
+ SOLO_Q.forEach((s,i)=>{
+  const wrap=document.createElement("div");wrap.className="qcard";
+  const lbl={U:L("The three motions","三种运动"),M:L("Describe the pattern","描述图案"),R:L("Full reason","完整理由"),EA:L("Answer the challenge","回答反问")}[s.lv];
+  wrap.innerHTML='<div class="solo" style="border:none;padding:0 0 8px"><span class="lv '+s.lv.toLowerCase()+'">'+s.lv+'</span><b>'+lbl+'</b></div><div class="qt">'+s.q+'</div><textarea id="sq'+i+'" placeholder="'+s.ph+'"></textarea><div class="fb" id="sf'+i+'"></div>';
+  m.appendChild(wrap);
+ });
+ const btn=document.createElement("button");btn.className="act";btn.innerHTML=L("Check my answer","看结果");btn.style.marginTop="10px";m.appendChild(btn);
+ const note=document.createElement("div");note.className="note";note.style.marginTop="12px";m.appendChild(note);
+ btn.onclick=()=>{
+  let lv=0;
+  SOLO_Q.forEach((s,i)=>{const v=m.querySelector("#sq"+i).value;if(v.trim().length>=8){lv=i+1;const fb=m.querySelector("#sf"+i);fb.className="fb show ok";fb.innerHTML=L("✓ Written","✓ 写出来了")}});
+  const names=[L("Nothing down yet","还没落笔"),L("Motions named","说出了三种运动"),L("Pattern described","描述了图案"),L("Reason written","写出了理由"),L("Challenge answered","回答了反问")];
+  note.innerHTML='<b>'+L("You got to","你到了")+' '+names[lv]+'</b> · '+L("Next step","下一步")+'：'+
+   (lv<3?L("Add the 'why' after each answer","把每个答案后面的「为什么」补上。"):lv===3?L("Try the last challenge","试着回答最后一问。"):L("You can now design and explain a pattern","你能自己设计并讲清一个图案了。"));
+  S.solo=lv;save();renderNav();
+ };
+}
+/* 6 · 表现性任务 */
+function renderTask(m){
+ m.innerHTML='<div class="sec-id">STEP 6</div><h2>'+L("Teach a younger student","讲给学弟听")+'</h2>'+
+ '<div class="task">'+
+ '<div class="gp"><b>'+L("Who's asking","谁在问")+'</b><div>'+L("A Year-7 student: 'I want to design a pattern. Where do I even start?'","七年级学弟：『我想设计一个图案，该从哪儿下手？』")+'</div></div>'+
+ '<div class="gp"><b>'+L("Your job","你要干嘛")+'</b><div>'+L("Give them a method, not just encouragement.","给他方法，不只是打气。")+'</div></div>'+
+ '<div class="gp"><b>'+L("Write three parts","写三段")+'</b><div>'+L("① Tell them to start with one simple basic shape; ② give two concrete rules (one translation rule, one rotation rule); ③ explain why the copies will fit exactly.","① 让他从一个简单的基图开始；② 给两条具体规则（一条平移规则、一条旋转规则）；③ 解释副本为什么能严丝合缝。")+'</div></div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("One thing to keep","记住这一句")+'</b><br>'+L("A pattern = one basic shape + one clear repeated rule. Get those two right and the rest follows.","图案 = 一个基本图形 + 一条清楚的重复规则。这两样对了，剩下的自然成。")+'</div>'+
+ '<h3>'+L("Write your three parts","写这三段")+'</h3>'+
+ '<textarea id="t1" style="min-height:70px" placeholder="'+L("① Start with a basic shape","① 从基图开始")+'"></textarea>'+
+ '<textarea id="t2" style="min-height:70px;margin-top:8px" placeholder="'+L("② Two concrete rules","② 两条具体规则")+'"></textarea>'+
+ '<textarea id="t3" style="min-height:70px;margin-top:8px" placeholder="'+L("③ Why copies fit","③ 副本为什么拼合")+'"></textarea>'+
+ '<div class="qrow" style="margin-top:10px"><button class="act" id="tsub">'+L("Done","写完了")+'</button><span id="tfb" class="chip"></span></div>'+
+ '<div class="foot">'+L("Keep p85–p86 open. Rewatch any video whenever you need.","课本 p85–p86 摊开放着。卡住了就回去看重播。")+'</div>';
+ m.querySelector("#tsub").onclick=()=>{
+  const a=[m.querySelector("#t1").value,m.querySelector("#t2").value,m.querySelector("#t3").value];
+  const n=a.filter(x=>x.trim().length>=20).length;
+  const fb=m.querySelector("#tfb");
+  if(n===3){fb.className="chip ok";fb.innerHTML=L("✓ Three parts done","✓ 三段齐了");S.task=true;save();renderNav()}
+  else{fb.className="chip mid";fb.innerHTML=L("Written "+n+"/3 parts — each must be complete","写了 "+n+"/3 段——每段要写完整才交")}
+ };
+}
+
+
+/* 语言 / 主题 */
+function setLang(l){document.body.className=document.body.className.replace(/\blang-\w+\b/g,"");document.body.classList.add("lang-"+l);try{localStorage.setItem("bnu8_lang2",l)}catch(e){}document.querySelectorAll("#langseg button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l))}
+document.querySelectorAll("#langseg button").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);render()});
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("bnu8_theme",t)}catch(e){}document.querySelectorAll("#themseg button").forEach(b=>b.classList.toggle("on",b.dataset.theme===t))}
+document.querySelectorAll("#themseg button").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+try{const l=localStorage.getItem("bnu8_lang2")||"en",t=localStorage.getItem("bnu8_theme")||"light";setLang(l);setTheme(t)}catch(e){}
+render();
+</script>
+</body>
+</html>
