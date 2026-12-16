@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>1.1 三角形内角和定理 · Triangle angle sum</title>
+<style>
+/* 鲜艳活力版：可汗的秩序与大圆角 + GTA6 日落暖色/霓虹青紫的多点点缀。给初高中生，抓眼但不做成夜店。 */
+:root{
+ --page:#F5F7FE;--card:#FFFFFF;--soft:#EDF2FF;
+ --ink:#1A1F36;--ink2:#59637E;--ink3:#8A94AD;
+ --accent:#2F6BFF;--accent-deep:#3730A3;--accent-soft:#E7EEFF;
+ --g1:#4F46E5;--g2:#2563EB;--g3:#0EA5E9;              /* 标题蓝紫渐变 */
+ --orange:#FF6A3D;--pink:#F5328B;--purple:#7C3AED;--teal:#0BB5A6;--gold:#F5A800; /* 多巴胺点缀 */
+ --line:#E3E9F6;--line2:#CCD5EA;
+ --ok:#0E9F6E;--err:#E5342B;--warn:#C97A00;
+ --shadow:0 6px 24px rgba(49,46,129,.08);
+}
+[data-theme=dark]{
+ --page:#12102A;--card:#1C1A38;--soft:#26224A;
+ --ink:#F5F3FF;--ink2:#BCB6DB;--ink3:#8D87B5;
+ --accent:#8A99FF;--accent-deep:#CFC3FF;--accent-soft:#2A2560;
+ --g1:#A78BFA;--g2:#7C8BFF;--g3:#38D9F0;
+ --orange:#FF9A6C;--pink:#FF6BA6;--purple:#B79BFF;--teal:#4DE5D4;--gold:#FFD166;
+ --line:#322E58;--line2:#45406E;
+ --ok:#5FE0AE;--err:#FF8A79;--warn:#FFD166;
+ --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--page);color:var(--ink);line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:36px 32px 80px;display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--card);border-radius:20px;padding:24px 30px;box-shadow:var(--shadow);flex-wrap:wrap}
+.h-t{font-size:26px;font-weight:700;letter-spacing:.2px;line-height:1.3;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-t .en{-webkit-text-fill-color:var(--ink3)}
+.h-s{font-size:14px;color:var(--ink2);margin-top:6px}
+.controls{display:flex;gap:12px;flex-wrap:wrap}
+.segment{display:flex;gap:3px;background:var(--soft);border-radius:999px;padding:4px}
+.segment button{font-family:inherit;font-size:13.5px;border:none;background:transparent;color:var(--ink2);padding:7px 15px;cursor:pointer;border-radius:999px;transition:background .15s,color .15s}
+.segment button.on{background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;font-weight:700}
+nav{background:var(--card);border-radius:20px;padding:14px 12px;box-shadow:var(--shadow);position:sticky;top:20px}
+.nav-h{font-size:11.5px;color:var(--ink3);letter-spacing:1.2px;text-transform:uppercase;margin:6px 14px 10px}
+.nav-i{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;font-size:14.5px;color:var(--ink2);cursor:pointer;margin-bottom:2px;transition:background .15s,color .15s}
+.nav-i:hover{background:var(--soft);color:var(--ink)}
+.nav-i .n{font-size:13px;color:var(--ink3);min-width:16px;font-variant-numeric:tabular-nums;font-weight:700}
+.nav-i.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.nav-i.on .n{color:var(--accent)}
+main{background:var(--card);border-radius:20px;padding:38px 42px 46px;box-shadow:var(--shadow);min-height:70vh}
+.sec-id{font-size:13px;color:#C81E6D;font-weight:700;letter-spacing:.6px;margin-bottom:12px}
+h2{font-size:30px;font-weight:700;line-height:1.35;margin:0 0 18px;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2 .en{-webkit-text-fill-color:var(--ink2)}
+h3{font-size:18px;font-weight:700;margin:30px 0 12px;color:var(--ink)}
+p{font-size:17px;line-height:1.8;margin:14px 0}
+.lead{font-size:17px;color:var(--ink2);margin-bottom:20px;line-height:1.8}
+.step{display:inline-block;font-size:13.5px;color:#fff;font-weight:700;letter-spacing:.3px;background:linear-gradient(100deg,var(--g1),var(--g2));padding:7px 16px;border-radius:999px;margin-bottom:16px}
+.box{margin:20px 0}
+.note{margin:18px 0;padding:16px 20px;background:var(--soft);border-radius:16px;font-size:16px;line-height:1.8;color:var(--ink2)}
+.src{font-size:13px;color:var(--ink3);padding-top:12px;margin-top:16px;border-top:1px solid var(--line)}
+.en{display:none}
+body.lang-en .en{display:inline}
+body.lang-en .zh{display:none}
+body.lang-mix .en{display:block;color:var(--ink2);font-size:.9em;line-height:1.65}
+body.lang-mix .zh{display:block}
+body.lang-mix h2 .zh,body.lang-mix h3 .zh{margin-top:2px}
+body.lang-mix .h-t .en,body.lang-mix .h-s .en,body.lang-mix button .en,body.lang-mix button .zh,
+body.lang-mix .chip .en,body.lang-mix .chip .zh,body.lang-mix .step .en,body.lang-mix .step .zh{display:inline}
+body.lang-mix .h-t .en,body.lang-mix .h-s .en{margin-left:.5em;font-size:.72em}
+body.lang-mix button .en,body.lang-mix button .zh,body.lang-mix .chip .en,body.lang-mix .chip .zh{margin-left:.4em}
+body.lang-mix .step .en{color:#fff;margin:0 .35em}
+body.lang-mix .step .en:after{content:" · "}
+.vid{margin:14px 0;background:var(--soft);border-radius:16px;padding:16px 18px}
+.vid-h{padding:0 0 10px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vid-h .title{font-weight:700;color:var(--ink);font-size:16px}
+.vid-h .meta{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.tag{font-size:12px;padding:4px 11px;border-radius:999px;background:var(--card);color:var(--ink2);font-weight:600}
+.tag.base{color:#fff;background:#6D28D9}
+.tag.core{color:#fff;background:#0B7A70}
+.ytwrap{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden}
+.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+button.act{font-family:inherit;font-size:14px;cursor:pointer;border:none;border-radius:999px;padding:11px 22px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;font-weight:700;transition:filter .15s,transform .1s}
+button.act:hover{filter:brightness(1.12)}
+button.act:active{transform:translateY(1px)}
+button.sec{font-family:inherit;font-size:13.5px;cursor:pointer;border:1.5px solid var(--line2);background:var(--card);color:var(--accent);border-radius:999px;padding:9px 17px;font-weight:600}
+button.sec:hover{border-color:var(--accent);background:var(--accent-soft)}
+.inv{margin:20px 0;padding:22px 24px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
+.inv .lbl{font-size:13px;color:var(--purple);font-weight:700;margin-bottom:10px}
+.rule{counter-reset:r}
+.rule .ri{position:relative;padding:12px 0 12px 44px;font-size:17px;line-height:1.8;border-bottom:1px solid var(--line)}
+.rule .ri:before{counter-increment:r;content:counter(r);position:absolute;left:0;top:12px;width:28px;height:28px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;margin:18px 0;border-radius:16px;overflow:hidden;background:var(--soft)}
+.tbl th,.tbl td{border:none;border-bottom:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top;line-height:1.7}
+.tbl th{font-weight:700;font-size:13.5px;color:var(--ink2);background:var(--soft)}
+.chip{display:inline-block;font-size:12.5px;padding:3px 12px;border-radius:999px;background:var(--soft);color:var(--ink2);margin-left:6px;font-weight:600}
+.chip.ok{color:var(--ok)}.chip.mid{color:var(--warn)}.chip.no{color:var(--err)}
+.qrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+input[type=text],textarea{font-family:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=text]{width:100px}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{width:100%;min-height:90px;resize:vertical;line-height:1.7}
+.qcard{margin:18px 0;padding:20px 22px;background:var(--soft);border-radius:16px}
+.qt{font-size:16.5px;margin-bottom:12px;line-height:1.75}
+.fb{margin-top:12px;font-size:14.5px;padding:10px 14px;border-radius:12px;display:none;line-height:1.7}
+.fb.show{display:block}.fb.ok{background:var(--soft);color:var(--ok)}.fb.err{background:var(--soft);color:var(--err)}.fb.hint{background:var(--soft);color:var(--warn)}
+.solo{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.solo .lv{font-size:13.5px;color:var(--pink);font-weight:700;min-width:22px}
+.task{margin:22px 0;padding:24px 26px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
+.gp{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:15.5px;padding:7px 0;line-height:1.75}
+.gp b{color:var(--purple);font-weight:700}
+.quiz{margin:18px 0;padding:18px 20px;background:var(--soft);border-radius:16px}
+.quiz-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.quiz-h b{font-size:15px;color:var(--purple)}
+.quiz .qcard{background:var(--card);margin:12px 0}
+.quiz button.sec[data-pick]:disabled{cursor:default;opacity:.55}
+.quiz button.sec.ansok{border-color:var(--ok);color:var(--ok);opacity:1;font-weight:700}
+.qscore{margin-top:10px;font-size:14px;color:var(--ink2);font-weight:600}
+.srcbar{max-width:1200px;margin:0 auto;padding:0 32px 30px;font-size:12px;color:var(--ink3);text-align:center;line-height:1.7}
+.srcbar a{color:var(--accent);text-decoration:none}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+@media(max-width:820px){.wrap{grid-template-columns:1fr;gap:14px;padding:18px 16px 50px}nav{position:static}main{padding:24px 20px 32px}h2{font-size:25px}.h-t{font-size:22px}header{padding:18px 20px}}
+</style>
+</head>
+<body class="lang-en">
+<div class="wrap">
+<header>
+ <div>
+  <div class="h-t"><span class="en">Ch.1 · Proofs about triangles</span><span class="zh">第 1 章 · 三角形的证明</span></div>
+  <div class="h-s"><span class="en">1.1 Triangle angle sum · BNUE G8B p2–p9</span><span class="zh">1.1 三角形内角和定理 · 北师大版八下 p2–p9</span></div>
+ </div>
+ <div class="controls">
+  <div class="segment" id="langseg">
+   <button data-lang="en" class="on">EN</button><button data-lang="mix">双语</button><button data-lang="zh">中</button>
+  </div>
+  <div class="segment" id="themseg">
+   <button data-theme="auto">自动</button><button data-theme="light">亮</button><button data-theme="dark">暗</button>
+  </div>
+ </div>
+</header>
+
+<nav>
+ <div class="nav-h"><span class="en">HOW THIS SECTION FLOWS</span><span class="zh">这一节怎么走</span></div>
+ <div id="nav"></div>
+</nav>
+
+<main id="main"></main>
+</div>
+<div class="srcbar">
+ <span class="zh">视频来自 Khan Academy，题目依其思路改编。所有 Khan Academy 内容均可在 <a href="https://www.khanacademy.org" target="_blank" rel="noopener">khanacademy.org</a> 免费观看 · 署名 CC BY-NC-SA 4.0</span>
+ <span class="en">Videos from Khan Academy; practice adapted from its exercises. All Khan Academy content is available for free at <a href="https://www.khanacademy.org" target="_blank" rel="noopener">www.khanacademy.org</a> · CC BY-NC-SA 4.0</span>
+</div>
+
+<script>
+/* ===== 已校验视频库：全部 oembed 确认为 Khan Academy 官方频道 ===== */
+const YT={
+ angles_sum_proof:"6s1CI3uuhko",   /* Proof: Sum of angles in a triangle are 180 */
+ angles_sum_alt:"OPG-9IFnJnI",     /* Proof - Sum of Measures of Angles in a Triangle */
+ poly_sum:"qG3HnRccrQU",           /* Sum of interior angles of a polygon */
+ tri_ex1:"hmj3_zbz2eg",            /* Triangle angle example 1 */
+ tri_ex2:"eTwnt4G5xE4",            /* Triangle angle example 2 */
+ ext_angle:"RFKQq6yvRSc",          /* Exterior angle property (Khan India English) */
+ aas_cong:"5EX7tYQEB_M",           /* Proving ASA and AAS congruence */
+ other_cong:"8Ld8Csu4sEs",         /* Other triangle congruence postulates */
+ prove_cong:"Q8EtrFIHJuc",         /* Proving triangle congruence */
+ find_cong:"d5UCZ9hO8X4",          /* Finding congruent triangles */
+ angle_basics:"H-de6Tkxej8"        /* Angle basics */
+};
+const VIDEO={
+ base:[
+  {id:"angles_sum_proof",t:"Proof: the angles in a triangle add to 180°",zh:"证明三角形内角和 180°",c:"base",why:L("Your book gets 180° by tearing the three corners off and lining them up. This proof makes that move exact with a parallel line.","课本用撕角拼成一条直线得到 180°。这条视频把那个动作用平行线严格写出来。")},
+  {id:"angles_sum_alt",t:"Sum of angles in a triangle — another proof",zh:"内角和的另一种证明",c:"ext",why:L("Same conclusion, a different construction. Compare which auxiliary line each one draws.","同一个结论，换一种辅助线。对照看两次各作了哪条平行线。")},
+  {id:"tri_ex1",t:"Triangle angle example 1",zh:"用内角和求角",c:"core",why:L("Given two angles, find the third. The everyday use of the 180° sum.","已知两个角求第三个——内角和最日常的用法。")}
+ ],
+ ext:[
+  {id:"ext_angle",t:"Exterior angle property",zh:"三角形外角定理",c:"core",why:L("The book's推论 on p5: an exterior angle equals the sum of the two remote interior angles.","课本 p5 的推论：外角等于和它不相邻的两个内角之和。")},
+  {id:"tri_ex2",t:"Triangle angle example 2",zh:"内角和与外角例题",c:"ext",why:L("Another worked example mixing interior and exterior angles.","内角、外角混着用的例题，再过一遍。")}
+ ],
+ use:[
+  {id:"poly_sum",t:"Sum of the interior angles of a polygon",zh:"多边形内角和",c:"ext",why:L("Cut a polygon into triangles. This is where 180° per triangle pays off later.","把多边形切成三角形——一个 180° 用在一堆图形上，后面章节会回来。")},
+  {id:"aas_cong",t:"Proving ASA and AAS congruence using transformations",zh:"用变换证明 ASA 与 AAS",c:"core",why:L("The book adds AAS on p4 by combining the 180° sum with ASA. Watch why two angles and a side are enough.","课本 p4 用内角和把 ASA 凑成 AAS。看两条角加一条边为什么够判定全等。")},
+  {id:"other_cong",t:"Other triangle congruence postulates",zh:"其他全等判定",c:"ext",why:L("Put SSS, SAS, ASA, AAS side by side — which ones this chapter will keep using.","把 SSS/SAS/ASA/AAS 摆一起看——这一章反复用的是哪几条。")}
+ ]
+};
+/* ===== 站内即时练习：参考 Khan 对应技能题型改编（换数字/情境） ===== */
+const Q={
+ base:[
+  {q:"Two angles of a triangle are 47° and 68°. The third is…",qz:"三角形两个角是 47°、68°，第三个角是……",o:[{e:"65°",z:"65°"},{e:"75°",z:"75°"},{e:"105°",z:"105°"},{e:"115°",z:"115°"}],a:0,whye:"180−47−68=65°. Interior angles always add to 180°.",why:"180−47−68=65°。内角和恒为 180°。"},
+  {q:"A triangle has angles x, x and 40°. Find x.",qz:"三角形三个角是 x、x、40°，求 x。",o:[{e:"60°",z:"60°"},{e:"70°",z:"70°"},{e:"80°",z:"80°"},{e:"140°",z:"140°"}],a:1,whye:"2x+40=180 → x=70°. Two equal angles means an isosceles triangle.",why:"2x+40=180 → x=70°。两个角相等，是等腰三角形。"}
+ ],
+ ext:[
+  {q:"An exterior angle of a triangle is 120°. One remote interior angle is 50°. The other is…",qz:"三角形一个外角是 120°，一个不相邻内角是 50°，另一个是……",o:[{e:"70°",z:"70°"},{e:"60°",z:"60°"},{e:"30°",z:"30°"},{e:"130°",z:"130°"}],a:0,whye:"Exterior = sum of the two remote interior angles → 120−50=70°.",why:"外角等于两不相邻内角和 → 120−50=70°。"},
+  {q:"Which is always true about an exterior angle of a triangle?",qz:"关于三角形的外角，哪句一定对？",o:[{e:"It is greater than either remote interior angle",z:"它大于任何一个不相邻的内角"},{e:"It equals the adjacent interior angle",z:"它等于相邻的内角"},{e:"It is always 90°",z:"它总是 90°"},{e:"It is smaller than the interior angles",z:"它比内角都小"}],a:0,whye:"Exterior = sum of two remote interior angles, so it is bigger than each one alone.",why:"外角等于两个不相邻内角之和，所以比其中每一个都大。"}
+ ]
+};
+const WHY={
+ base:L("Tearing the corners off a paper triangle and lining them up gives a straight line. The book does this on p2, then asks: can you prove it instead of just seeing it? That's where the auxiliary line comes in.","把纸三角形的三个角撕下来拼成一条直线——课本 p2 就是这么做的。然后它问：能不能不靠拼、把它证出来？辅助线就是从这里登场的。"),
+ ext:L("Once you accept that the angles add to 180°, a whole new fact falls out for free: the exterior angle. The book calls it a 推论 — a theorem you get directly from another theorem.","一旦承认内角和 180°，外角这条结论就白送了。课本叫它推论——从别的定理直接推出来的定理。"),
+ use:L("This chapter keeps one move: 180° plus a parallel line. Here you see where it travels next — into polygon angles and into proving triangles congruent by AAS.","这一章反复就一招：180° 加平行线。下面看它往哪儿走——多边形内角、还有 AAS 全等判定。")};
+
+const SECTIONS=[
+ {id:"tear",n:"0",t:"撕角拼成一条直线",et:"Tear the corners"},
+ {id:"aux",n:"1",t:"辅助线是怎么想出来的",et:"Where the auxiliary line comes from"},
+ {id:"diag",n:"2",t:"这几句站得住吗",et:"Does each claim hold"},
+ {id:"ext",n:"3",t:"外角：180° 白送的推论",et:"Exterior angle, free from 180°"},
+ {id:"video",n:"4",t:"英文视频",et:"Watch in English"},
+ {id:"solo",n:"5",t:"试试你能写到哪一步",et:"How far can you go"},
+ {id:"task",n:"6",t:"讲给学弟听",et:"Teach a younger student"}
+];
+
+const ALLQ={};
+function quizBlock(list,key){
+ list.forEach((q,i)=>ALLQ[key+"_"+i]=q);
+ return '<div class="quiz"><div class="quiz-h"><b>'+L("Check yourself","马上练")+'</b>'+
+  '<span style="font-size:12px;color:var(--ink3)">'+L("Adapted from Khan Academy exercises","题目改编自 Khan Academy 练习")+'</span></div>'+
+  list.map((q,i)=>{
+   const k=key+"_"+i,ans=S["q_"+k];
+   const opts=q.o.map((o,j)=>'<button class="sec'+(ans!==undefined&&j===q.a?" ansok":"")+'" data-q="'+k+'" data-pick="'+j+'"'+(ans!==undefined?" disabled":"")+'>'+String.fromCharCode(65+j)+'. '+L(o.e,o.z)+'</button>').join('');
+   const fb=ans!==undefined?quizFb(q,ans):'';
+   return '<div class="qcard"><div class="qt">'+(i+1)+'. '+L(q.q,q.qz)+'</div><div class="qrow">'+opts+'</div><div class="fb'+(ans!==undefined?(' show '+(ans===q.a?'ok':'err')):'')+'" id="qf_'+k+'">'+fb+'</div></div>';
+  }).join('')+'</div>';
+}
+function quizFb(q,pick){
+ const ok=pick===q.a;
+ return '<span class="chip '+(ok?'ok':'no')+'">'+(ok?'✓ '+L("Correct","对了"):'✗ '+L("Answer: ","答案：")+String.fromCharCode(65+q.a))+'</span> '+L(q.whye,q.why);
+}
+function bindQuiz(root){
+ root.querySelectorAll("[data-q]").forEach(b=>{
+  const k=b.dataset.q;
+  if(S["q_"+k]!==undefined)return;
+  b.onclick=()=>{
+   const pick=+b.dataset.pick,q=ALLQ[k];
+   S["q_"+k]=pick;save();
+   const row=b.closest(".qcard");
+   row.querySelectorAll("[data-q]").forEach(x=>{x.disabled=true;if(+x.dataset.pick===q.a)x.classList.add("ansok")});
+   const fb=row.querySelector(".fb");
+   fb.className="fb show "+(pick===q.a?"ok":"err");
+   fb.innerHTML=quizFb(q,pick);
+  };
+ });
+}
+
+const KEY="bnu8_sample_angle";
+let S=(function(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function L(a,b){return '<span class="en">'+a+'</span><span class="zh">'+b+'</span>'}
+function PH(en,zh){return document.body.classList.contains('lang-en')?en:zh}
+
+function renderNav(){
+ document.getElementById("nav").innerHTML=SECTIONS.map(s=>
+  '<div class="nav-i '+(cur===s.id?'on':'')+'" data-go="'+s.id+'"><span><span class="n">'+s.n+'</span> '+L(s.et,s.t)+'</span>'+(S[s.id]?'<span class="chip ok">✓</span>':'')+'</div>'
+ ).join("");
+ document.querySelectorAll("#nav [data-go]").forEach(b=>b.onclick=()=>{cur=b.dataset.go;render()});
+}
+
+function videoBlock(list){
+ return list.map(v=>{
+  const wat=S["v_"+v.id];
+  const why=v.why?'<div class="src">'+v.why+'</div>':'';
+  return '<div class="vid"><div class="vid-h"><span class="title">'+L(v.t,v.zh)+'</span><span class="meta"><span class="tag '+v.c+'">'+({base:L("Start here","先看"),core:L("Textbook","课本"),ext:L("Extra","加餐")}[v.c])+'</span>'+(wat?'<span class="chip ok">✓ '+L("Seen","已看")+'</span>':'')+'<button class="sec" data-v="'+v.id+'">'+(wat?L("Replay","重播"):L("▶ Play","▶ 播放"))+'</button></span></div>'+
+   '<div id="box_'+v.id+'" style="display:'+(wat?'block':'none')+'">'+(wat?iframe(v.id):'')+why+'</div></div>';
+ }).join("");
+}
+function iframe(id){return '<div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/'+YT[id]+'?rel=0&playsinline=1" title="Khan Academy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'}
+function bindVideos(root){
+ root.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{
+  const id=b.dataset.v,box=root.querySelector("#box_"+id);
+  if(box.style.display==="none"){box.style.display="block";box.insertAdjacentHTML("afterbegin",iframe(id));S["v_"+id]=true;save();b.innerHTML=L("Replay","重播");}
+  else{box.style.display="none";box.querySelector(".ytwrap")?.remove();}
+ });
+}
+
+/* 视频组间的"说出来"钩子：只记录动作，不评判内容 */
+function sayHook(key,promptEn,promptZh,extra){
+ const done=S["say_"+key];
+ return '<div class="note blue" style="margin-top:10px"><b>'+L("Say it in your own words","用你自己的话说一遍")+'</b><br>'+
+  L(promptEn,promptZh)+
+  '<textarea data-sayta="'+key+'" placeholder="'+PH("Write a sentence in your own words…","写一句你自己的话…")+'" style="margin-top:8px;min-height:52px"></textarea>'+
+  '<div class="qrow" style="margin-top:6px"><button class="sec" data-saybtn="'+key+'">'+L("Said it","说完了")+'</button>'+
+  '<span class="sayhint" style="font-size:12px;color:var(--muted)"></span>'+
+  (done?'<span class="chip ok">✓ '+L("Saved","已记下")+'</span>':'')+
+  (extra||'')+'</div></div>';
+}
+function bindSay(root){
+ root.querySelectorAll("[data-saybtn]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.saybtn,ta=root.querySelector('[data-sayta="'+k+'"]'),hint=b.parentElement.querySelector(".sayhint");
+  if(!ta||ta.value.trim().length<4){if(hint)hint.innerHTML=L("Write a sentence first","先写一句再说完");return}
+  S["say_"+k]=true;save();
+  if(hint)hint.innerHTML="";
+  b.parentElement.insertAdjacentHTML("beforeend",'<span class="chip ok">✓ '+L("Saved","已记下")+'</span>');
+  b.disabled=true;
+ });
+ root.querySelectorAll("[data-jumpdiag]").forEach(b=>b.onclick=()=>{
+  cur="diag";render();
+  setTimeout(()=>{const c=document.querySelectorAll("#dlist .qcard")[4];if(c){c.scrollIntoView({block:"center"});c.style.outline="2px solid var(--blue)"}},60);
+ });
+}
+
+
+
+function render(){
+ renderNav();
+ const m=document.getElementById("main");
+ if(cur==="tear"){renderTear(m)}
+ else if(cur==="aux"){renderAux(m)}
+ else if(cur==="diag"){renderDiag(m)}
+ else if(cur==="ext"){renderExt(m)}
+ else if(cur==="video"){renderVideo(m)}
+ else if(cur==="solo"){renderSolo(m)}
+ else if(cur==="task"){renderTask(m)}
+}
+let cur="tear";
+
+/* 0 · 撕角 */
+function renderTear(m){
+ m.innerHTML='<div class="sec-id">STEP 0</div><h2>'+L("Tear the corners and line them up","把三个角撕下来，拼成一条直线")+'</h2>'+
+ '<p class="lead">'+L("You already know the three angles of a triangle add to 180°. How do you know? Try to remember how you first saw it.","你早知道三角形三个角加起来 180°。凭什么知道？回忆一下你第一次是怎么看见这件事的。")+'</p>'+
+ '<div class="step">'+L("See it first, prove it later","先看出来，再证出来")+'</div>'+
+ '<div class="note blue"><b>'+L("Do this with paper","拿张纸试一下")+'</b><br>'+
+ L("Draw any triangle, colour the three corners differently, tear them off, and put the three tips together. They make a straight line — 180°. Nobody had to measure anything.","随便画个三角形，三个角涂不同颜色，撕下来把角尖拼在一起。它们排成一条直线——180°。谁也没量过。")+'</div>'+
+ '<div class="note"><b>'+L("But seeing is not proving","看出来 ≠ 证出来")+'</b><br>'+
+ L("Paper always works. But a drawing could be crooked, and paper has thickness. The book asks on p2: write a proof that works for every triangle, on paper or not.","纸片每次都成功。但图可能画歪，纸还有厚度。课本 p2 接着问：写一个证明，不管画得准不准都对。")+'</div>'+
+ '<h3>'+L("Watch these","先看这几段")+'</h3>'+videoBlock(VIDEO.base)+
+ quizBlock(Q.base,"base")+
+ sayHook("tear","Why does lining the three corners up give 180° — and why isn't that a proof yet?","三个角拼成直线为什么就说明 180°？为什么这还不算证明？")+
+ '<div class="note">'+L("Next: the book turns that tearing motion into one drawn line. That line has a name — an auxiliary line.","下一步：课本把撕角的动作变成画一条线。这条线有个名字——辅助线。")+'</div>';
+ bindVideos(m);bindSay(m);bindQuiz(m);
+}
+/* 1 · 辅助线 */
+function renderAux(m){
+ m.innerHTML='<div class="sec-id">STEP 1</div><h2>'+L("Where the auxiliary line comes from","辅助线是怎么想出来的")+'</h2>'+
+ '<p class="lead">'+L("The proof draws a line through C parallel to AB. It looks like a trick. It isn't — it's the tearing motion, drawn.","证明里过 C 作了一条平行于 AB 的线。看着像窍门，其实不是——它就是撕角那个动作画了出来。")+'</p>'+
+ '<div class="step">'+L("Learn the move","学这一招")+'</div>'+
+ '<div class="rule">'+
+  '<div class="ri">'+L("Tear-off move: put angle A and angle B next to angle C so their tips form a straight line.","撕角动作：把 ∠A、∠B 挪到 ∠C 旁边，三个角尖凑成一条直线。")+'</div>'+
+  '<div class="ri">'+L("Draw move: extend BC to D, then draw CE parallel to BA. That one line does the same job as moving the two corners.","画图动作：延长 BC 到 D，过 C 作 CE ∥ BA。这一条线干的事，跟挪走两个角一模一样。")+'</div>'+
+  '<div class="ri">'+L("Parallel lines make ∠A = ∠1 and ∠B = ∠2 (alternate / corresponding angles). So ∠A + ∠B + ∠C = ∠1 + ∠2 + ∠C = 180°.","平行线给出 ∠A = ∠1、∠B = ∠2（内错角/同位角）。于是 ∠A+∠B+∠C = ∠1+∠2+∠C = 180°。")+'</div>'+
+  '<div class="ri">'+L("Each angle is replaced by an equal angle in a straight line. That's the whole proof.","每个角都被换成了直线上一个相等的角。证明就这么多。")+'</div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("Why an auxiliary line is allowed","辅助线为什么能画")+'</b><br>'+L("You may draw any line you like in a proof, as long as you say how you drew it — here, 'through C, parallel to BA'. The line isn't given; you make it. But once made, parallel-line rules apply to it.","证明里你想画哪条线都行，只要说清怎么画的——这里是『过 C 作 BA 的平行线』。这条线不是题目给的，是你造的。造出来之后，平行线的性质就能用在它身上。")+'</div>'+
+ '<h3>'+L("What changes, what stays","变的和不变的")+'</h3>'+
+ '<p>'+L("The triangle can be fat, thin, tilted — the tearing still works. What never changes: three angles always fill exactly a straight line. The auxiliary line just makes that visible on paper.","三角形可以胖、瘦、歪——撕角照样成功。不变的是：三个角永远刚好铺满一条直线。辅助线只是让这件事在纸上看得见。")+'</p>'+
+ '<div class="note">'+L("The book calls CD and CE 辅助线 and draws them dashed (p2). A dashed line means 'I added this' — it isn't part of the original figure.","课本把 CD、CE 叫辅助线，画成虚线（p2）。虚线的意思是『这是我加的』——原题图里本来没有。")+'</div>';
+}
+/* 2 · 诊断 */
+const DIAG=[
+ {s:L("Angles 30°, 60°, 90° — the third is 90°","三个角是 30°、60°、90°——第三个是 90°"),k:"ok",why:L("30+60+90=180. Once two angles are known the third is fixed.","30+60+90=180。知道两个角，第三个就定死了。"),mis:L("Only a slip of arithmetic picks otherwise.","算错才会选别的。")},
+ {s:L("A triangle can have two right angles","一个三角形可以有两个直角"),k:"no",why:L("Two 90° angles already use up 180°, leaving 0° for the third — impossible.","两个 90° 已经占满 180°，第三个只能是 0°——不可能。"),mis:L("Forgetting the three angles must add to exactly 180°.","忘了三个角加起来必须正好 180°。")},
+ {s:L("The three angles add to 180° because they look like it on the drawing","三个角加起来 180°，因为图上看着是这样"),k:"mid",why:L("A drawing is not a reason. The proof uses a parallel line, not the picture.","图不是理由。证明靠的是平行线，不是那张图。"),mis:L("★ Treating 'looks right' as proof — this chapter's main trap.","★ 把『看着对』当证明——这一章的主要坑。")},
+ {s:L("Draw a line through C parallel to AB to prove the angle sum","过 C 作 AB 的平行线来证内角和"),k:"ok",why:L("That's exactly the book's auxiliary line on p2. Legal, because you say how it's drawn.","这正是课本 p2 的辅助线。合法，因为说清了怎么画。"),mis:L("Thinking you may only use lines already in the figure.","以为只能用原图里已有的线。")},
+ {s:L("AAS works because two angles give the third, reducing to ASA","AAS 成立，因为两个角定出第三个角，就化归成 ASA"),k:"ok",why:L("Two angles known → third = 180 minus them → two angles and the included side → ASA.","知道两个角 → 第三个角 = 180 减去它们 → 两角夹一边 → ASA。"),mis:L("Memorising AAS as a separate trick without seeing it come from 180°.","把 AAS 当独立窍门背，没看出它从 180° 来。")}
+];
+function renderDiag(m){
+ m.innerHTML='<div class="sec-id">STEP 2</div><h2>'+L("Do these claims hold?","这几句站得住吗？")+'</h2>'+
+ '<p class="lead">'+L("Pick: strictly follows / only looks so / not enough. No measuring — judge by reason.","逐条选：能严格推出／只是看着对／条件不够。不要量，凭道理判断。")+'</p>'+
+ '<div class="step">'+L("5 quick calls","5 句话，马上选")+'</div><div id="dlist"></div><div id="dres"></div>';
+ const dl=m.querySelector("#dlist");
+ DIAG.forEach((d,i)=>{
+  const row=document.createElement("div");row.className="qcard";
+  row.innerHTML='<div class="qt">'+(i+1)+'. '+d.s+'</div><div class="qrow">'+
+   '<button class="sec" data-k="ok">'+L("Strictly follows","能严格推出")+'</button><button class="sec" data-k="mid">'+L("Only looks so","只是看着对")+'</button><button class="sec" data-k="no">'+L("Not enough","条件不够")+'</button></div><div class="fb" id="df'+i+'"></div>';
+  dl.appendChild(row);
+  const fb=row.querySelector("#df"+i);
+  row.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+   const pick=b.dataset.k,ok=pick===d.k;
+   fb.className="fb show "+(ok?"ok":"err");
+   fb.innerHTML=(ok?'✓ ':'✗ ')+d.why+(ok?'':'<br>'+d.mis);
+   S["d"+i]=pick;save();
+  });
+ });
+ const done=DIAG.map((d,i)=>S["d"+i]===d.k?1:0).reduce((a,b)=>a+b,0);
+ m.querySelector("#dres").innerHTML='<div class="note '+(done<DIAG.length?'blue':'')+'"><b>'+done+' / '+DIAG.length+'</b> '+
+  (S.d2==="ok"?L("For #3: 'looks like it' is never a reason in this chapter. The reason is the auxiliary line plus parallel-line angles.","第 3 条：这一章里『看着像』永远不是理由。理由是辅助线加平行线的角关系。"):L("Keep #3 in mind: a picture is never the reason.","第 3 条留个心眼：图永远不是理由。"))+'</div>';
+}
+/* 3 · 外角 */
+function renderExt(m){
+ m.innerHTML='<div class="sec-id">STEP 3</div><h2>'+L("The exterior angle — 180° gives it away","外角：180° 白送的结论")+'</h2>'+
+ '<p class="lead">'+L("Extend one side of a triangle. The angle outside is called an exterior angle. It has a surprisingly simple relationship to the angles inside.","把三角形一条边延长，外面那个角叫外角。它跟里面几个角有个很简单的关系。")+'</p>'+
+ '<div class="step">'+L("A free result","白送的结论")+'</div>'+
+ '<div class="inv"><div class="lbl">'+L("Two 推论 on p5","课本 p5 的两条推论")+'</div>'+
+  '<p style="font-size:16px;margin-top:6px">'+L("An exterior angle equals the sum of the two interior angles it is NOT next to. So it is bigger than either of them alone.","三角形的一个外角，等于和它不相邻的两个内角之和。所以外角比其中任何一个都大。")+'</p></div>'+
+ '<p>'+L("Why? The exterior angle and its neighbouring interior angle make a straight line — 180°. The three interior angles also make 180°. Subtract the shared interior angle from both, and the exterior angle must equal the other two.","为什么？外角和旁边那个内角拼成平角 180°；三个内角也是 180°。两边同时减掉那个公共内角，外角就只能等于另外两个内角之和。")+'</p>'+
+ '<div class="note blue"><b>'+L("推论 — a theorem you get for free","推论——白捡的定理")+'</b><br>'+L("The book marks these with a 推论 label (p5). It means: no new proof from scratch, just another theorem applied once. You'll see 推论 again and again this chapter.","课本给它们标了『推论』（p5）。意思是：不用重新从头证，把别的定理用一次就行。这一章后面还会反复见到推论。")+'</div>'+
+ '<h3>'+L("Try it","试一下")+'</h3>'+
+ '<p>'+L("A triangle has interior angles 50°, 60°, 70°. Extend the side at the 70° corner. What is the exterior angle there — and can you get it two different ways?","三角形三个内角是 50°、60°、70°。把 70° 那个角所在边延长，外角是多少？你能用两种办法算出来吗？")+'</p>'+
+ '<div class="note">'+L("Way 1: 180 − 70 = 110° (straight line). Way 2: 50 + 60 = 110° (the 推论). They must agree — that's the point.","办法一：180−70=110°（平角）。办法二：50+60=110°（推论）。两者必须一样——这正是推论的用处。")+'</div>';
+}
+/* 4 · 视频 */
+function renderVideo(m){
+ m.innerHTML='<div class="sec-id">STEP 4</div><h2>'+L("Watch it in English","听英文再过一遍")+'</h2>'+
+ '<p class="lead">'+L("Three groups: prove the 180° sum, the exterior angle result, then where 180° travels next.","三组：证 180°、外角结论、180° 接下来走到哪儿。")+'</p>'+
+ '<div class="step">'+L("Part 1 · proving 180°","第一组 · 证 180°")+'</div>'+videoBlock(VIDEO.base)+
+ sayHook("vbase","The book tears the corners; Khan draws a parallel line. Explain why those are the same move.","课本撕角，可汗作平行线。讲清为什么这是同一个动作。")+
+ '<div class="step">'+L("Part 2 · the exterior angle","第二组 · 外角")+'</div>'+videoBlock(VIDEO.ext)+
+ quizBlock(Q.ext,"ext")+
+ sayHook("vext","Why must the exterior angle be bigger than each remote interior angle?","外角凭什么比每个不相邻内角都大？",'<button class="sec" data-jumpext>'+L("Go back to step 3","回第 3 步")+'</button>')+
+ '<div class="step">'+L("Part 3 · where 180° travels","第三组 · 180° 往哪儿走")+'</div>'+videoBlock(VIDEO.use)+
+ '<p class="src">'+L("In the order of section 1, p2–p9.","按课本第 1 节顺序，p2–p9。")+'</p>';
+ const b=m.querySelector("[data-jumpext]");if(b)b.onclick=()=>{cur="ext";render()};
+ bindVideos(m);bindSay(m);bindQuiz(m);
+}
+/* 5 · SOLO */
+const SOLO_Q=[
+ {lv:"U",q:L("What do the three interior angles of a triangle add to?","三角形三个内角加起来是多少？"),ph:L("Just the number","只写结论")},
+ {lv:"M",q:L("List the ways you know to prove that the three angles add to 180°.","列出你知道的、能证明内角和 180° 的办法。"),ph:L("List them one by one","一条一条列")},
+ {lv:"R",q:L("In △ABC, draw CE parallel to BA with BC extended to D. Write the full proof that ∠A+∠B+∠C=180°, naming which parallel-line angle fact you use at each step.","在 △ABC 中，延长 BC 到 D，过 C 作 CE ∥ BA。写出 ∠A+∠B+∠C=180° 的完整证明，每一步写明用的是哪条平行线角关系。"),ph:L("Each step with its reason","每步带依据")},
+ {lv:"EA",q:L("A younger student says: 'I tore the corners and they made a straight line, so that's the proof.' Answer them.","学弟说：『我把三个角撕下来拼成直线了，这就是证明。』请你回答他。"),ph:L("Answer in your own words","用你自己的话回答")}
+];
+function renderSolo(m){
+ m.innerHTML='<div class="sec-id">STEP 5</div><h2>'+L("How far can you go","看看你能写到哪一步")+'</h2>'+
+ '<p class="lead">'+L("Write as much as you can. Getting it into words is the whole point.","能写多少写多少，写下来才算数。")+'</p>';
+ SOLO_Q.forEach((s,i)=>{
+  const wrap=document.createElement("div");wrap.className="qcard";
+  const lbl={U:L("Conclusion only","只写结论"),M:L("List methods","列出方法"),R:L("Write the proof","写出证明"),EA:L("Answer the challenge","回答反问")}[s.lv];
+  wrap.innerHTML='<div class="solo" style="border:none;padding:0 0 8px"><span class="lv '+s.lv.toLowerCase()+'">'+s.lv+'</span><b>'+lbl+'</b></div><div class="qt">'+s.q+'</div><textarea id="sq'+i+'" placeholder="'+s.ph+'"></textarea><div class="fb" id="sf'+i+'"></div>';
+  m.appendChild(wrap);
+ });
+ const btn=document.createElement("button");btn.className="act";btn.innerHTML=L("Check my answer","看结果");btn.style.marginTop="10px";m.appendChild(btn);
+ const note=document.createElement("div");note.className="note";note.style.marginTop="12px";m.appendChild(note);
+ btn.onclick=()=>{
+  let lv=0;
+  SOLO_Q.forEach((s,i)=>{const v=m.querySelector("#sq"+i).value;if(v.trim().length>=8){lv=i+1;const fb=m.querySelector("#sf"+i);fb.className="fb show ok";fb.innerHTML=L("✓ Written","✓ 写出来了")}});
+  const names=[L("Nothing down yet","还没落笔"),L("Conclusion only","只写了结论"),L("Methods listed","列出了方法"),L("Proof written","写出了证明"),L("Challenge answered","回答了反问")];
+  note.innerHTML='<b>'+L("You got to","你到了")+' '+names[lv]+'</b> · '+L("Next step","下一步")+'：'+
+   (lv<3?L("Add a why after each claim","试着把结论后面的「为什么」写出来。"):lv===3?L("Answer the last question: why tearing isn't yet a proof","试着回答最后一问：撕角为什么还不算证明。"):L("Now you can explain the auxiliary line to someone else","你能把辅助线这招讲给别人听了。"));
+  S.solo=lv;save();renderNav();
+ };
+}
+/* 6 · 表现性任务 */
+function renderTask(m){
+ m.innerHTML='<div class="sec-id">STEP 6</div><h2>'+L("Teach a younger student","讲给学弟听")+'</h2>'+
+ '<div class="task">'+
+ '<div class="gp"><b>'+L("Who's asking","谁在问")+'</b><div>'+L("A Year-7 student. He says: 'I get 180° by tearing the paper. Why bother drawing a parallel line?'","刚上七年级的学弟。他说：『撕纸就得到 180° 了，干嘛还要作平行线？』")+'</div></div>'+
+ '<div class="gp"><b>'+L("Your job","你要干嘛")+'</b><div>'+L("Convince him, don't overpower him.","说服他，不是压他。")+'</div></div>'+
+ '<div class="gp"><b>'+L("Write three parts","写三段")+'</b><div>'+L("① Explain what the auxiliary line CE does, step by step; ② prove the exterior-angle 推论 from the 180° sum; ③ answer him in your own words: what does a proof give that tearing doesn't.","① 一步步讲清辅助线 CE 起了什么作用；② 从内角和推出外角推论；③ 用你的话回答他：证明比撕纸多了什么。")+'</div></div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("One thing to keep","记住这一句")+'</b><br>'+L("Tearing shows it on one triangle. A proof shows it for every triangle.","撕角只说明这一个三角形；证明说明所有三角形。")+'</div>'+
+ '<h3>'+L("Write your three parts","写这三段")+'</h3>'+
+ '<textarea id="t1" style="min-height:70px" placeholder="'+L("① What the auxiliary line does","① 辅助线的作用")+'"></textarea>'+
+ '<textarea id="t2" style="min-height:70px;margin-top:8px" placeholder="'+L("② Prove the exterior-angle 推论","② 证外角推论")+'"></textarea>'+
+ '<textarea id="t3" style="min-height:70px;margin-top:8px" placeholder="'+L("③ What proof adds, in your words","③ 证明多了什么，用你的话")+'"></textarea>'+
+ '<div class="qrow" style="margin-top:10px"><button class="act" id="tsub">'+L("Done","写完了")+'</button><span id="tfb" class="chip"></span></div>'+
+ '<div class="foot">'+L("Keep p2–p9 open. Rewatch any video whenever you need.","课本 p2–p9 摊开放着。卡住了就回去看重播。")+'</div>';
+ m.querySelector("#tsub").onclick=()=>{
+  const a=[m.querySelector("#t1").value,m.querySelector("#t2").value,m.querySelector("#t3").value];
+  const n=a.filter(x=>x.trim().length>=20).length;
+  const fb=m.querySelector("#tfb");
+  if(n===3){fb.className="chip ok";fb.innerHTML=L("✓ Three parts done — ready to show the Year-7 student","✓ 三段齐了，这份可以拿去给学弟看");S.task=true;save();renderNav()}
+  else{fb.className="chip mid";fb.innerHTML=L("Written "+n+"/3 parts — each part must be complete","写了 "+n+"/3 段——每段要写完整才交")}
+ };
+}
+
+
+/* 语言 / 主题 */
+function setLang(l){document.body.className=document.body.className.replace(/\blang-\w+\b/g,"");document.body.classList.add("lang-"+l);try{localStorage.setItem("bnu8_lang2",l)}catch(e){}document.querySelectorAll("#langseg button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l))}
+document.querySelectorAll("#langseg button").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);render()});
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("bnu8_theme",t)}catch(e){}document.querySelectorAll("#themseg button").forEach(b=>b.classList.toggle("on",b.dataset.theme===t))}
+document.querySelectorAll("#themseg button").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+try{const l=localStorage.getItem("bnu8_lang2")||"en",t=localStorage.getItem("bnu8_theme")||"light";setLang(l);setTheme(t)}catch(e){}
+render();
+</script>
+</body>
+</html>
