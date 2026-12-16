@@ -233,6 +233,21 @@ html[data-theme="dark"] .bridge .bl{color:#92400e!important}
 </style>
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('bnu8_theme')||'auto');}catch(e){}</script>
   <link rel="stylesheet" href="theme.css">
+
+<style data-patch="anticlash">
+/* === 全站撞色兜底 === 彩色/深色底控件内，双语文案继承控件文字色 === */
+.tag .en,.tag .zh,.chip .en,.chip .zh,.step .en,.step .zh,
+button .en,button .zh,a .en,a .zh,
+.kw-btn .en,.kw-btn .zh,.kw-badge .en,.kw-badge .zh,.kw-periods .en,.kw-periods .zh,
+.kw-no small .en,.kw-no small .zh,.lv .en,.lv .zh,
+.badge .en,.badge .zh,[data-pick] .en,[data-pick] .zh,.opt .en,.opt .zh,
+.chip.ok .en,.chip.ok .zh,.chip.no .en,.chip.no .zh,.chip.mid .en,.chip.mid .zh{
+  color:inherit!important;-webkit-text-fill-color:inherit!important;
+  font-size:inherit!important;line-height:inherit!important;
+  margin:0!important;padding:0!important;letter-spacing:inherit!important
+}
+</style>
+
 </head>
 <body>
 <div style="background:#fff;border-bottom:1px solid #e5e7eb;padding:8px 12px;font-size:13px;display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:99">
@@ -245,8 +260,7 @@ html[data-theme="dark"] .bridge .bl{color:#92400e!important}
  <span class="langseg">
   <button data-lang="en" onclick="setLang('en')">English</button>
   <button data-lang="mix" onclick="setLang('mix')">English + 中文</button>
-  <button data-lang="zh" onclick="setLang('zh')">中文 + English</button>
- </span>
+  </span>
 </div>
 <div class="themebar" title="日间 / 夜间 / 自动 · Day / Night / Auto">
  <span class="themseg">
@@ -999,7 +1013,7 @@ function introRender(main){
 }
 const NAVZH={"intro":"概览","k1":"函数","k2":"一次函数","k3":"斜率与截距","k5":"求表达式","k4":"应用","test":"章末自测"};
 const LKEY='bnu8_lang';
-function getLang(){return localStorage.getItem(LKEY)||'en';}
+function getLang(){return (function(v){return v==="zh"?"mix":(v||'en')})(localStorage.getItem(LKEY));}
 function setLang(l){localStorage.setItem(LKEY,l);applyLang();}
 function applyLang(){const l=getLang();document.body.className=(' '+document.body.className+' ').replace(/\s+lang-(en|mix|zh)\b/g,' ').trim();if(l==='mix'||l==='zh')document.body.classList.add('lang-'+l);document.querySelectorAll('.langseg button').forEach(b=>{b.classList.toggle('on',b.dataset.lang===l);});}
 applyLang();
