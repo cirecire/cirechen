@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>2.2 一元一次不等式 · Linear inequality</title>
+<style>
+/* 鲜艳活力版：可汗的秩序与大圆角 + GTA6 日落暖色/霓虹青紫的多点点缀。给初高中生，抓眼但不做成夜店。 */
+:root{
+ --page:#F5F7FE;--card:#FFFFFF;--soft:#EDF2FF;
+ --ink:#1A1F36;--ink2:#59637E;--ink3:#8A94AD;
+ --accent:#2F6BFF;--accent-deep:#3730A3;--accent-soft:#E7EEFF;
+ --g1:#4F46E5;--g2:#2563EB;--g3:#0EA5E9;              /* 标题蓝紫渐变 */
+ --orange:#FF6A3D;--pink:#F5328B;--purple:#7C3AED;--teal:#0BB5A6;--gold:#F5A800; /* 多巴胺点缀 */
+ --line:#E3E9F6;--line2:#CCD5EA;
+ --ok:#0E9F6E;--err:#E5342B;--warn:#C97A00;
+ --shadow:0 6px 24px rgba(49,46,129,.08);
+}
+[data-theme=dark]{
+ --page:#12102A;--card:#1C1A38;--soft:#26224A;
+ --ink:#F5F3FF;--ink2:#BCB6DB;--ink3:#8D87B5;
+ --accent:#8A99FF;--accent-deep:#CFC3FF;--accent-soft:#2A2560;
+ --g1:#A78BFA;--g2:#7C8BFF;--g3:#38D9F0;
+ --orange:#FF9A6C;--pink:#FF6BA6;--purple:#B79BFF;--teal:#4DE5D4;--gold:#FFD166;
+ --line:#322E58;--line2:#45406E;
+ --ok:#5FE0AE;--err:#FF8A79;--warn:#FFD166;
+ --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--page);color:var(--ink);line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:36px 32px 80px;display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--card);border-radius:20px;padding:24px 30px;box-shadow:var(--shadow);flex-wrap:wrap}
+.h-t{font-size:26px;font-weight:700;letter-spacing:.2px;line-height:1.3;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-t .en{-webkit-text-fill-color:var(--ink3)}
+.h-s{font-size:14px;color:var(--ink2);margin-top:6px}
+.controls{display:flex;gap:12px;flex-wrap:wrap}
+.segment{display:flex;gap:3px;background:var(--soft);border-radius:999px;padding:4px}
+.segment button{font-family:inherit;font-size:13.5px;border:none;background:transparent;color:var(--ink2);padding:7px 15px;cursor:pointer;border-radius:999px;transition:background .15s,color .15s}
+.segment button.on{background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;font-weight:700}
+nav{background:var(--card);border-radius:20px;padding:14px 12px;box-shadow:var(--shadow);position:sticky;top:20px}
+.nav-h{font-size:11.5px;color:var(--ink3);letter-spacing:1.2px;text-transform:uppercase;margin:6px 14px 10px}
+.nav-i{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;font-size:14.5px;color:var(--ink2);cursor:pointer;margin-bottom:2px;transition:background .15s,color .15s}
+.nav-i:hover{background:var(--soft);color:var(--ink)}
+.nav-i .n{font-size:13px;color:var(--ink3);min-width:16px;font-variant-numeric:tabular-nums;font-weight:700}
+.nav-i.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.nav-i.on .n{color:var(--accent)}
+main{background:var(--card);border-radius:20px;padding:38px 42px 46px;box-shadow:var(--shadow);min-height:70vh}
+.sec-id{font-size:13px;color:#C81E6D;font-weight:700;letter-spacing:.6px;margin-bottom:12px}
+h2{font-size:30px;font-weight:700;line-height:1.35;margin:0 0 18px;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2 .en{-webkit-text-fill-color:var(--ink2)}
+h3{font-size:18px;font-weight:700;margin:30px 0 12px;color:var(--ink)}
+p{font-size:17px;line-height:1.8;margin:14px 0}
+.lead{font-size:17px;color:var(--ink2);margin-bottom:20px;line-height:1.8}
+.step{display:inline-block;font-size:13.5px;color:#fff;font-weight:700;letter-spacing:.3px;background:linear-gradient(100deg,var(--g1),var(--g2));padding:7px 16px;border-radius:999px;margin-bottom:16px}
+.box{margin:20px 0}
+.note{margin:18px 0;padding:16px 20px;background:var(--soft);border-radius:16px;font-size:16px;line-height:1.8;color:var(--ink2)}
+.src{font-size:13px;color:var(--ink3);padding-top:12px;margin-top:16px;border-top:1px solid var(--line)}
+.en{display:none}
+body.lang-en .en{display:inline}
+body.lang-en .zh{display:none}
+body.lang-mix .en{display:block;color:var(--ink2);font-size:.9em;line-height:1.65}
+body.lang-mix .zh{display:block}
+body.lang-mix h2 .zh,body.lang-mix h3 .zh{margin-top:2px}
+body.lang-mix .h-t .en,body.lang-mix .h-s .en,body.lang-mix button .en,body.lang-mix button .zh,
+body.lang-mix .chip .en,body.lang-mix .chip .zh,body.lang-mix .step .en,body.lang-mix .step .zh{display:inline}
+body.lang-mix .h-t .en,body.lang-mix .h-s .en{margin-left:.5em;font-size:.72em}
+body.lang-mix button .en,body.lang-mix button .zh,body.lang-mix .chip .en,body.lang-mix .chip .zh{margin-left:.4em}
+body.lang-mix .step .en{color:#fff;margin:0 .35em}
+body.lang-mix .step .en:after{content:" · "}
+.vid{margin:14px 0;background:var(--soft);border-radius:16px;padding:16px 18px}
+.vid-h{padding:0 0 10px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vid-h .title{font-weight:700;color:var(--ink);font-size:16px}
+.vid-h .meta{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.tag{font-size:12px;padding:4px 11px;border-radius:999px;background:var(--card);color:var(--ink2);font-weight:600}
+.tag.base{color:#fff;background:#6D28D9}
+.tag.core{color:#fff;background:#0B7A70}
+.ytwrap{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden}
+.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+button.act{font-family:inherit;font-size:14px;cursor:pointer;border:none;border-radius:999px;padding:11px 22px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;font-weight:700;transition:filter .15s,transform .1s}
+button.act:hover{filter:brightness(1.12)}
+button.act:active{transform:translateY(1px)}
+button.sec{font-family:inherit;font-size:13.5px;cursor:pointer;border:1.5px solid var(--line2);background:var(--card);color:var(--accent);border-radius:999px;padding:9px 17px;font-weight:600}
+button.sec:hover{border-color:var(--accent);background:var(--accent-soft)}
+.inv{margin:20px 0;padding:22px 24px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
+.inv .lbl{font-size:13px;color:var(--purple);font-weight:700;margin-bottom:10px}
+.rule{counter-reset:r}
+.rule .ri{position:relative;padding:12px 0 12px 44px;font-size:17px;line-height:1.8;border-bottom:1px solid var(--line)}
+.rule .ri:before{counter-increment:r;content:counter(r);position:absolute;left:0;top:12px;width:28px;height:28px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;margin:18px 0;border-radius:16px;overflow:hidden;background:var(--soft)}
+.tbl th,.tbl td{border:none;border-bottom:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top;line-height:1.7}
+.tbl th{font-weight:700;font-size:13.5px;color:var(--ink2);background:var(--soft)}
+.chip{display:inline-block;font-size:12.5px;padding:3px 12px;border-radius:999px;background:var(--soft);color:var(--ink2);margin-left:6px;font-weight:600}
+.chip.ok{color:var(--ok)}.chip.mid{color:var(--warn)}.chip.no{color:var(--err)}
+.qrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+input[type=text],textarea{font-family:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=text]{width:100px}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{width:100%;min-height:90px;resize:vertical;line-height:1.7}
+.qcard{margin:18px 0;padding:20px 22px;background:var(--soft);border-radius:16px}
+.qt{font-size:16.5px;margin-bottom:12px;line-height:1.75}
+.fb{margin-top:12px;font-size:14.5px;padding:10px 14px;border-radius:12px;display:none;line-height:1.7}
+.fb.show{display:block}.fb.ok{background:var(--soft);color:var(--ok)}.fb.err{background:var(--soft);color:var(--err)}.fb.hint{background:var(--soft);color:var(--warn)}
+.solo{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.solo .lv{font-size:13.5px;color:var(--pink);font-weight:700;min-width:22px}
+.task{margin:22px 0;padding:24px 26px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
+.gp{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:15.5px;padding:7px 0;line-height:1.75}
+.gp b{color:var(--purple);font-weight:700}
+.quiz{margin:18px 0;padding:18px 20px;background:var(--soft);border-radius:16px}
+.quiz-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.quiz-h b{font-size:15px;color:var(--purple)}
+.quiz .qcard{background:var(--card);margin:12px 0}
+.quiz button.sec[data-pick]:disabled{cursor:default;opacity:.55}
+.quiz button.sec.ansok{border-color:var(--ok);color:var(--ok);opacity:1;font-weight:700}
+.qscore{margin-top:10px;font-size:14px;color:var(--ink2);font-weight:600}
+.srcbar{max-width:1200px;margin:0 auto;padding:0 32px 30px;font-size:12px;color:var(--ink3);text-align:center;line-height:1.7}
+.srcbar a{color:var(--accent);text-decoration:none}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+@media(max-width:820px){.wrap{grid-template-columns:1fr;gap:14px;padding:18px 16px 50px}nav{position:static}main{padding:24px 20px 32px}h2{font-size:25px}.h-t{font-size:22px}header{padding:18px 20px}}
+</style>
+</head>
+<body class="lang-en">
+<div class="wrap">
+<header>
+ <div>
+  <div class="h-t"><span class="en">Ch.1 · Proofs about triangles</span><span class="zh">第 1 章 · 三角形的证明</span></div>
+  <div class="h-s"><span class="en">2.2 Linear inequality · BNUE G8B p59–p62</span><span class="zh">2.2 一元一次不等式 · 北师大版八下 p59–p62</span></div>
+ </div>
+ <div class="controls">
+  <div class="segment" id="langseg">
+   <button data-lang="en" class="on">EN</button><button data-lang="mix">双语</button><button data-lang="zh">中</button>
+  </div>
+  <div class="segment" id="themseg">
+   <button data-theme="auto">自动</button><button data-theme="light">亮</button><button data-theme="dark">暗</button>
+  </div>
+ </div>
+</header>
+
+<nav>
+ <div class="nav-h"><span class="en">HOW THIS SECTION FLOWS</span><span class="zh">这一节怎么走</span></div>
+ <div id="nav"></div>
+</nav>
+
+<main id="main"></main>
+</div>
+<div class="srcbar">
+ <span class="zh">视频来自 Khan Academy，题目依其思路改编。所有 Khan Academy 内容均可在 <a href="https://www.khanacademy.org" target="_blank" rel="noopener">khanacademy.org</a> 免费观看 · 署名 CC BY-NC-SA 4.0</span>
+ <span class="en">Videos from Khan Academy; practice adapted from its exercises. All Khan Academy content is available for free at <a href="https://www.khanacademy.org" target="_blank" rel="noopener">www.khanacademy.org</a> · CC BY-NC-SA 4.0</span>
+</div>
+
+<script>
+
+/* ===== 已校验视频库：全部 oembed 确认为 Khan Academy 官方频道 ===== */
+const YT={
+ two_step:"y7QLay8wrW8",           /* Solving a two-step inequality */
+ multi_step:"xOxvyeSl0uA",         /* Multi-step inequalities */
+ two_step_ex:"pbLiN8D9gAk",        /* Constructing, solving two-step inequality */
+ mult_div:"PNXozoJWsWc",           /* Multiplying and dividing with inequalities */
+ plot_number:"ilWDSYnTEFs",        /* Plot inequalities on a number line */
+ word_prob:"3HD-Ak_a6VE",          /* Inequality word problems */
+ one_step:"17a443nL7Qw"            /* One-step inequality addition */
+};
+const VIDEO={
+ base:[
+  {id:"two_step",t:"Solving a two-step inequality",zh:"解两步不等式",c:"base",why:L("Same moves as an equation — undo addition, then undo multiplication. Watch the one place it differs.","和解方程一样的动作——先消加减，再消乘除。看清楚唯一不同的地方。")},
+  {id:"two_step_ex",t:"Construct and solve a two-step inequality",zh:"列并解两步不等式",c:"base",why:L("A worked example: build the inequality from words, then solve it.","一道完整例题：先把文字变成不等式，再解。")}
+ ],
+ solve:[
+  {id:"multi_step",t:"Multi-step inequalities",zh:"多步不等式",c:"core",why:L("The book p59 example: add 2x, add 3, divide by −3 — and flip. Watch the full chain.","课本 p59 例题：加 2x、加 3、除以 −3——翻号。看完整链条。")},
+  {id:"mult_div",t:"Multiplying and dividing with inequalities",zh:"乘除与翻号",c:"core",why:L("The decisive step: coefficient is negative, so the sign reverses when you divide it out.","关键一步：系数为负，除掉它时不等号反转。")}
+ ],
+ use:[
+  {id:"plot_number",t:"Plot inequalities on a number line",zh:"数轴表示解集",c:"core",why:L("The book asks for the solution set ON the number line — the graph is part of the answer, not decoration.","课本要求把解集画在数轴上——图是答案的一部分，不是配饰。")},
+  {id:"word_prob",t:"Inequality word problems",zh:"不等式应用题",c:"ext",why:L("Turn 'at least' and 'at most' into a sign, then solve. This is where the algebra pays off.","把『至少』『至多』变成不等号再解。代数在这里派上用场。")}
+ ]
+};
+const Q={
+ base:[
+  {q:"Solve 2x + 3 < 11. What is x?","qz":"解 2x + 3 < 11，x 是？",o:[{e:"x < 4",z:"x < 4"},{e:"x > 4",z:"x > 4"},{e:"x < 7",z:"x < 7"},{e:"x > 7",z:"x > 7"}],a:0,whye:"Subtract 3: 2x < 8. Divide by positive 2: x < 4. No flip.",why:"减 3：2x < 8。除以正数 2：x < 4。不翻号。"},
+  {q:"Solve −x + 5 ≥ 2. What is x?","qz":"解 −x + 5 ≥ 2，x 是？",o:[{e:"x ≤ 3",z:"x ≤ 3"},{e:"x ≥ 3",z:"x ≥ 3"},{e:"x ≤ 7",z:"x ≤ 7"},{e:"x ≥ 7",z:"x ≥ 7"}],a:0,whye:"−x ≥ −3; multiply by −1 and flip: x ≤ 3.",why:"−x ≥ −3；乘 −1 翻号：x ≤ 3。"}
+ ],
+ solve:[
+  {q:"Solve 3 − x < 2x + 6 (the book's example). The solution is…","qz":"解课本例题 3 − x < 2x + 6，解集是……",o:[{e:"x > −1",z:"x > −1"},{e:"x < −1",z:"x < −1"},{e:"x > 1",z:"x > 1"},{e:"x < 1",z:"x < 1"}],a:0,whye:"Add 2x, add 3 → −3x < 3 → divide by −3 and flip → x > −1.",why:"加 2x、加 3 → −3x < 3 → 除以 −3 翻号 → x > −1。"}
+ ],
+ use:[
+  {q:"A number plus 4 is at least 10. Which inequality and solution?","qz":"一个数加 4 至少是 10。哪个不等式和解？",o:[{e:"x+4 ≥ 10, so x ≥ 6",z:"x+4 ≥ 10，所以 x ≥ 6"},{e:"x+4 > 10, so x > 6",z:"x+4 > 10，所以 x > 6"},{e:"x+4 ≤ 10, so x ≤ 6",z:"x+4 ≤ 10，所以 x ≤ 6"},{e:"x+4 ≥ 10, so x ≤ 6",z:"x+4 ≥ 10，所以 x ≤ 6"}],a:0,whye:"'At least' means ≥. Subtract 4: x ≥ 6.",why:"『至少』是 ≥。减 4：x ≥ 6。"}
+ ]
+};
+const WHY={
+ base:L("An inequality with one unknown, power 1 — that's a 一元一次不等式. You already solve the equations; here the moves are the same except one.","只含一个未知数、次数是 1 的不等式，就是一元一次不等式。方程你会解；这里动作一样，只差一个地方。"),
+ solve:L("The book p59 solves 3−x < 2x+6 by moving terms — exactly like an equation — until −3x < 3. Then dividing by −3 forces the flip. That single step is the whole difference.","课本 p59 解 3−x < 2x+6：像解方程一样移项，直到 −3x < 3。然后除以 −3，必须翻号。这一步就是全部区别。"),
+ use:L("The answer to an inequality is a set — usually a whole interval. Drawing it on a number line isn't optional; it shows which side of the boundary and whether the boundary itself counts.","不等式的答案是一个集合，通常是一整段。画数轴不是可选项——它说明边界哪一边算、边界本身算不算。")};
+
+const SECTIONS=[
+ {id:"recognize",n:"0",t:"什么是一元一次不等式",et:"What it is"},
+ {id:"solve",n:"1",t:"解法：跟方程差在哪",et:"The solving moves"},
+ {id:"diag",n:"2",t:"哪步会翻车",et:"Where it goes wrong"},
+ {id:"graph",n:"3",t:"解集画在数轴上",et:"Draw the solution set"},
+ {id:"video",n:"4",t:"英文视频",et:"Watch in English"},
+ {id:"solo",n:"5",t:"试试你能写到哪一步",et:"How far can you go"},
+ {id:"task",n:"6",t:"讲给学弟听",et:"Teach a younger student"}
+];
+
+const ALLQ={};
+function quizBlock(list,key){
+ list.forEach((q,i)=>ALLQ[key+"_"+i]=q);
+ return '<div class="quiz"><div class="quiz-h"><b>'+L("Check yourself","马上练")+'</b>'+
+  '<span style="font-size:12px;color:var(--ink3)">'+L("Adapted from Khan Academy exercises","题目改编自 Khan Academy 练习")+'</span></div>'+
+  list.map((q,i)=>{
+   const k=key+"_"+i,ans=S["q_"+k];
+   const opts=q.o.map((o,j)=>'<button class="sec'+(ans!==undefined&&j===q.a?" ansok":"")+'" data-q="'+k+'" data-pick="'+j+'"'+(ans!==undefined?" disabled":"")+'>'+String.fromCharCode(65+j)+'. '+L(o.e,o.z)+'</button>').join('');
+   const fb=ans!==undefined?quizFb(q,ans):'';
+   return '<div class="qcard"><div class="qt">'+(i+1)+'. '+L(q.q,q.qz)+'</div><div class="qrow">'+opts+'</div><div class="fb'+(ans!==undefined?(' show '+(ans===q.a?'ok':'err')):'')+'" id="qf_'+k+'">'+fb+'</div></div>';
+  }).join('')+'</div>';
+}
+function quizFb(q,pick){
+ const ok=pick===q.a;
+ return '<span class="chip '+(ok?'ok':'no')+'">'+(ok?'✓ '+L("Correct","对了"):'✗ '+L("Answer: ","答案：")+String.fromCharCode(65+q.a))+'</span> '+L(q.whye,q.why);
+}
+function bindQuiz(root){
+ root.querySelectorAll("[data-q]").forEach(b=>{
+  const k=b.dataset.q;
+  if(S["q_"+k]!==undefined)return;
+  b.onclick=()=>{
+   const pick=+b.dataset.pick,q=ALLQ[k];
+   S["q_"+k]=pick;save();
+   const row=b.closest(".qcard");
+   row.querySelectorAll("[data-q]").forEach(x=>{x.disabled=true;if(+x.dataset.pick===q.a)x.classList.add("ansok")});
+   const fb=row.querySelector(".fb");
+   fb.className="fb show "+(pick===q.a?"ok":"err");
+   fb.innerHTML=quizFb(q,pick);
+  };
+ });
+}
+
+const KEY="bnu8_sample_ineq2";
+let S=(function(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function L(a,b){return '<span class="en">'+a+'</span><span class="zh">'+b+'</span>'}
+function PH(en,zh){return document.body.classList.contains('lang-en')?en:zh}
+
+function renderNav(){
+ document.getElementById("nav").innerHTML=SECTIONS.map(s=>
+  '<div class="nav-i '+(cur===s.id?'on':'')+'" data-go="'+s.id+'"><span><span class="n">'+s.n+'</span> '+L(s.et,s.t)+'</span>'+(S[s.id]?'<span class="chip ok">✓</span>':'')+'</div>'
+ ).join("");
+ document.querySelectorAll("#nav [data-go]").forEach(b=>b.onclick=()=>{cur=b.dataset.go;render()});
+}
+
+function videoBlock(list){
+ return list.map(v=>{
+  const wat=S["v_"+v.id];
+  const why=v.why?'<div class="src">'+v.why+'</div>':'';
+  return '<div class="vid"><div class="vid-h"><span class="title">'+L(v.t,v.zh)+'</span><span class="meta"><span class="tag '+v.c+'">'+({base:L("Start here","先看"),core:L("Textbook","课本"),ext:L("Extra","加餐")}[v.c])+'</span>'+(wat?'<span class="chip ok">✓ '+L("Seen","已看")+'</span>':'')+'<button class="sec" data-v="'+v.id+'">'+(wat?L("Replay","重播"):L("▶ Play","▶ 播放"))+'</button></span></div>'+
+   '<div id="box_'+v.id+'" style="display:'+(wat?'block':'none')+'">'+(wat?iframe(v.id):'')+why+'</div></div>';
+ }).join("");
+}
+function iframe(id){return '<div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/'+YT[id]+'?rel=0&playsinline=1" title="Khan Academy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'}
+function bindVideos(root){
+ root.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{
+  const id=b.dataset.v,box=root.querySelector("#box_"+id);
+  if(box.style.display==="none"){box.style.display="block";box.insertAdjacentHTML("afterbegin",iframe(id));S["v_"+id]=true;save();b.innerHTML=L("Replay","重播");}
+  else{box.style.display="none";box.querySelector(".ytwrap")?.remove();}
+ });
+}
+
+/* 视频组间的"说出来"钩子：只记录动作，不评判内容 */
+function sayHook(key,promptEn,promptZh,extra){
+ const done=S["say_"+key];
+ return '<div class="note blue" style="margin-top:10px"><b>'+L("Say it in your own words","用你自己的话说一遍")+'</b><br>'+
+  L(promptEn,promptZh)+
+  '<textarea data-sayta="'+key+'" placeholder="'+PH("Write a sentence in your own words…","写一句你自己的话…")+'" style="margin-top:8px;min-height:52px"></textarea>'+
+  '<div class="qrow" style="margin-top:6px"><button class="sec" data-saybtn="'+key+'">'+L("Said it","说完了")+'</button>'+
+  '<span class="sayhint" style="font-size:12px;color:var(--muted)"></span>'+
+  (done?'<span class="chip ok">✓ '+L("Saved","已记下")+'</span>':'')+
+  (extra||'')+'</div></div>';
+}
+function bindSay(root){
+ root.querySelectorAll("[data-saybtn]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.saybtn,ta=root.querySelector('[data-sayta="'+k+'"]'),hint=b.parentElement.querySelector(".sayhint");
+  if(!ta||ta.value.trim().length<4){if(hint)hint.innerHTML=L("Write a sentence first","先写一句再说完");return}
+  S["say_"+k]=true;save();
+  if(hint)hint.innerHTML="";
+  b.parentElement.insertAdjacentHTML("beforeend",'<span class="chip ok">✓ '+L("Saved","已记下")+'</span>');
+  b.disabled=true;
+ });
+ root.querySelectorAll("[data-jumpdiag]").forEach(b=>b.onclick=()=>{
+  cur="diag";render();
+  setTimeout(()=>{const c=document.querySelectorAll("#dlist .qcard")[4];if(c){c.scrollIntoView({block:"center"});c.style.outline="2px solid var(--blue)"}},60);
+ });
+}
+
+
+
+function render(){
+ renderNav();
+ const m=document.getElementById("main");
+ if(cur==="recognize"){renderRecognize(m)}
+ else if(cur==="solve"){renderSolve(m)}
+ else if(cur==="diag"){renderDiag(m)}
+ else if(cur==="graph"){renderGraph(m)}
+ else if(cur==="video"){renderVideo(m)}
+ else if(cur==="solo"){renderSolo(m)}
+ else if(cur==="task"){renderTask(m)}
+}
+let cur="recognize";
+
+
+/* 0 · 认识 */
+function renderRecognize(m){
+ m.innerHTML='<div class="sec-id">STEP 0</div><h2>'+L("What is a linear inequality?","什么是一元一次不等式")+'</h2>'+
+ '<p class="lead">'+L("Look at x+6>10, x−1≤2x, 3x>27. What do they have in common?","看 x+6>10、x−1≤2x、3x>27。它们有什么共同点？")+'</p>'+
+ '<div class="step">'+L("Name the shape","给这个形状起个名")+'</div>'+
+ '<div class="inv"><div class="lbl">'+L("一元一次不等式","linear inequality with one unknown")+'</div>'+
+  '<p style="font-size:16px;margin-top:6px">'+L("Both sides are polynomials; only ONE unknown appears; its power is 1. That's it.","两边都是整式；只含一个未知数；未知数的次数是 1。就这么简单。")+'</p></div>'+
+ '<p>'+L("It's the inequality version of the linear equation you already know. Same shape, different sign — and one different move when you solve it.","这就是你熟悉的一元一次方程的『不等式版』。形状一样，符号不同——解法上也只有一处不同。")+'</p>'+
+ '<div class="note blue"><b>'+L("Which sign can it be?","不等号可以是哪个？")+'</b><br>'+L(">, <, ≥, ≤ all count. Only '=' would make it an equation instead.",">、<、≥、≤ 都算。只有『=』会让它变成方程。")+'</div>'+
+ '<h3>'+L("Watch these","先看这几段")+'</h3>'+videoBlock(VIDEO.base)+
+ quizBlock(Q.base,"base")+
+ sayHook("recognize","Give an example of a linear inequality, and one thing that is NOT one — say why.","举一个一元一次不等式的例子，再举一个不是的——说清为什么。")+
+ '<div class="note">'+L("Next: the solving moves. Almost all of them are the equation moves you know.","下一步：解法。几乎全是你已会的方程动作。")+'</div>';
+ bindVideos(m);bindSay(m);bindQuiz(m);
+}
+/* 1 · 解法 */
+function renderSolve(m){
+ m.innerHTML='<div class="sec-id">STEP 1</div><h2>'+L("The solving moves","解法：跟方程差在哪")+'</h2>'+
+ '<p class="lead">'+L("The book p59 solves 3−x < 2x+6. Follow the chain — and spot the one step that has no equation version.","课本 p59 解 3−x < 2x+6。跟着走一遍——找出方程里没有对应的那一步。")+'</p>'+
+ '<div class="step">'+L("The full chain","完整链条")+'</div>'+
+ '<div class="rule">'+
+  '<div class="ri">'+L("Bring x to one side: add 2x to both → 3−x−2x < 2x+6−2x.","把 x 挪到一边：两边加 2x → 3−x−2x < 2x+6−2x。")+'</div>'+
+  '<div class="ri">'+L("Combine: 3−3x < 6.","合并：3−3x < 6。")+'</div>'+
+  '<div class="ri">'+L("Move the constant: subtract 3 → −3x < 3.","移常数：减 3 → −3x < 3。")+'</div>'+
+  '<div class="ri">'+L("Divide by −3 → x > −1. The < flipped to > because −3 is negative.","除以 −3 → x > −1。< 翻成 >，因为 −3 是负数。")+'</div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("Compare with an equation","跟方程比")+'</b><br>'+L("Every step up to −3x < 3 is exactly what you'd do with an equation. Only the last step — dividing by a NEGATIVE — has no equation counterpart.","到 −3x < 3 为止，每一步都和解方程一模一样。只有最后一步——除以负数——方程里没有对应。")+'</div>'+
+ '<h3>'+L("The general recipe","通用步骤")+'</h3>'+
+ '<p>'+L("Clear denominators → remove brackets → move terms → combine → divide by the coefficient. At that last step, ask one question: is the coefficient negative? If yes, flip.","去分母 → 去括号 → 移项 → 合并 → 系数化 1。最后一步只问一句：系数是负的吗？是，就翻号。")+'</p>'+
+ '<div class="note">'+L("The book's speech bubble on p59 says it plainly: equation rearrangements work the same way for inequalities. Only the sign flip is new.","课本 p59 的对话框说得很直白：方程的移项变形对不等式同样适用。只有翻号是新东西。")+'</div>';
+}
+/* 2 · 诊断 */
+const DIAG=[
+ {s:L("2x < 8 ⇒ x < 4","2x < 8 ⇒ x < 4"),k:"ok",why:L("Divided by positive 2 — sign stays.","除以正数 2——不翻号。"),mis:L("Only an arithmetic slip picks otherwise.","算错才会选别的。")},
+ {s:L("−2x < 8 ⇒ x < −4","−2x < 8 ⇒ x < −4"),k:"no",why:L("Divided by −2 — must flip: x > −4.","除以 −2——必须翻：x > −4。"),mis:L("★ Forgetting the flip when the coefficient is negative.","★ 系数为负忘了翻号。")},
+ {s:L("3−x < 2x+6 ⇒ x > −1","3−x < 2x+6 ⇒ x > −1"),k:"ok",why:L("Ends at −3x<3; divide by −3 and flip → x>−1.","化到 −3x<3；除以 −3 翻号 → x>−1。"),mis:L("Getting the direction wrong at the last step.","最后一步方向弄反。")},
+ {s:L("Moving a term across the sign always flips the inequality","移项一定要翻不等号"),k:"no",why:L("Moving terms doesn't flip anything — you're just adding/subtracting both sides. Only multiplying or dividing by a negative flips.","移项不翻号——只是两边加减。只有乘除负数才翻。"),mis:L("Confusing 'move a term' with 'multiply by a negative'.","把『移项』和『乘负数』混了。")},
+ {s:L("The answer to an inequality is usually a range of numbers","不等式的答案通常是一段数"),k:"ok",why:L("Not one value — an interval, drawn on a number line.","不是一个值——是一段区间，画在数轴上。"),mis:L("Thinking inequalities must have a single answer like equations.","以为不等式也像方程只有一个答案。")}
+];
+function renderDiag(m){
+ m.innerHTML='<div class="sec-id">STEP 2</div><h2>'+L("Where it goes wrong","哪步会翻车？")+'</h2>'+
+ '<p class="lead">'+L("Judge each step. Watch the sign of the coefficient, not the move itself.","逐条判断。盯住系数的正负，不是动作本身。")+'</p>'+
+ '<div class="step">'+L("5 quick calls","5 句话，马上选")+'</div><div id="dlist"></div><div id="dres"></div>';
+ const dl=m.querySelector("#dlist");
+ DIAG.forEach((d,i)=>{
+  const row=document.createElement("div");row.className="qcard";
+  row.innerHTML='<div class="qt">'+(i+1)+'. '+d.s+'</div><div class="qrow">'+
+   '<button class="sec" data-k="ok">'+L("Correct","对")+'</button><button class="sec" data-k="mid">'+L("Only looks so","看着对")+'</button><button class="sec" data-k="no">'+L("Wrong","错")+'</button></div><div class="fb" id="df'+i+'"></div>';
+  dl.appendChild(row);
+  const fb=row.querySelector("#df"+i);
+  row.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+   const pick=b.dataset.k,ok=pick===d.k;
+   fb.className="fb show "+(ok?"ok":"err");
+   fb.innerHTML=(ok?'✓ ':'✗ ')+d.why+(ok?'':'<br>'+d.mis);
+   S["d"+i]=pick;save();
+  });
+ });
+ const done=DIAG.map((d,i)=>S["d"+i]===d.k?1:0).reduce((a,b)=>a+b,0);
+ m.querySelector("#dres").innerHTML='<div class="note '+(done<DIAG.length?'blue':'')+'"><b>'+done+' / '+DIAG.length+'</b> '+
+  (S.d1==="ok"?L("For #2: a negative coefficient forces the flip.","第 2 条：系数为负必须翻号。"):L("Keep #2 in mind: negative coefficient means flip.","第 2 条留个心眼：系数为负要翻号。"))+'</div>';
+}
+/* 3 · 数轴 */
+function renderGraph(m){
+ m.innerHTML='<div class="sec-id">STEP 3</div><h2>'+L("Draw the solution set","解集画在数轴上")+'</h2>'+
+ '<p class="lead">'+L("Solving gives you x>−1. The book asks for more: show that answer on a number line.","解出 x>−1 还没完。课本还要求：把这个答案画在数轴上。")+'</p>'+
+ '<div class="step">'+L("Three decisions","三个决定")+'</div>'+
+ '<div class="rule">'+
+  '<div class="ri">'+L("Where's the boundary? At −1 — that's where the expression equals.","边界在哪？在 −1——那是取等号的地方。")+'</div>'+
+  '<div class="ri">'+L("Which side? x>−1 shades right; x<−1 shades left.","涂哪边？x>−1 涂右边；x<−1 涂左边。")+'</div>'+
+  '<div class="ri">'+L("Open or closed dot? > and < open; ≥ and ≤ closed. Here x>−1 → OPEN at −1.","空心还是实心？>、< 空心；≥、≤ 实心。这里 x>−1 → −1 处空心。")+'</div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("Why the dot matters","点为什么重要")+'</b><br>'+L("An open circle says −1 itself is NOT included. A closed circle says it IS. One dot changes the answer.","空心点说 −1 本身不算；实心点说算。一个点就改变了答案。")+'</div>'+
+ '<h3>'+L("Try the book's answer","画课本的答案")+'</h3>'+
+ '<p>'+L("Draw the solution of 3−x<2x+6. Solve it first (you did it in step 1), then put it on the line.","画出 3−x<2x+6 的解。先解（第 1 步做过），再画到数轴上。")+'</p>'+
+ '<div class="note">'+L("x>−1: open circle at −1, arrow to the right. That picture IS the solution set.","x>−1：−1 处空心点，箭头向右。这张图就是解集。")+'</div>';
+}
+/* 4 · 视频 */
+function renderVideo(m){
+ m.innerHTML='<div class="sec-id">STEP 4</div><h2>'+L("Watch it in English","听英文再过一遍")+'</h2>'+
+ '<p class="lead">'+L("Three groups: solve in steps, read the number line, use it in a problem.","三组：分步解、数轴读图、应用题。")+'</p>'+
+ '<div class="step">'+L("Part 1 · solve","第一组 · 解")+'</div>'+videoBlock(VIDEO.solve)+
+ quizBlock(Q.solve,"solve")+
+ sayHook("vsolve","Walk through a solution and say exactly where the sign flips and why.","口述一道题的解法，说清符号在哪翻、为什么翻。",'<button class="sec" data-jumpsolve>'+L("Back to the solving moves","回解法那步")+'</button>')+
+ '<div class="step">'+L("Part 2 · the number line","第二组 · 数轴")+'</div>'+videoBlock(VIDEO.use.slice(0,1))+
+ '<div class="step">'+L("Part 3 · in a problem","第三组 · 应用")+'</div>'+videoBlock(VIDEO.use.slice(1))+
+ quizBlock(Q.use,"use")+
+ '<p class="src">'+L("In the order of section 2, p59–p62.","按课本第 2 节顺序，p59–p62。")+'</p>';
+ const b=m.querySelector("[data-jumpsolve]");if(b)b.onclick=()=>{cur="solve";render()};
+ bindVideos(m);bindSay(m);bindQuiz(m);
+}
+/* 5 · SOLO */
+const SOLO_Q=[
+ {lv:"U",q:L("What is a linear inequality with one unknown?","什么是一元一次不等式？"),ph:L("The three conditions","三个条件")},
+ {lv:"M",q:L("List the steps for solving one, in order.","按顺序列出解一元一次不等式的步骤。"),ph:L("List them one by one","一条一条列")},
+ {lv:"R",q:L("Solve 3−x < 2x+6 in full steps, with a reason each time, then draw the solution set on a number line.","分步解 3−x < 2x+6，每步带依据，再把解集画在数轴上。"),ph:L("Steps with reasons, then the graph","每步带依据，再画图")},
+ {lv:"EA",q:L("A student says: 'You flip the sign whenever you move a term.' Correct them.","学弟说：『只要移项就要翻号。』纠正他。"),ph:L("Answer in your own words","用你自己的话回答")}
+];
+function renderSolo(m){
+ m.innerHTML='<div class="sec-id">STEP 5</div><h2>'+L("How far can you go","看看你能写到哪一步")+'</h2>'+
+ '<p class="lead">'+L("Write as much as you can. Getting it into words is the whole point.","能写多少写多少，写下来才算数。")+'</p>';
+ SOLO_Q.forEach((s,i)=>{
+  const wrap=document.createElement("div");wrap.className="qcard";
+  const lbl={U:L("The definition","定义"),M:L("List steps","列步骤"),R:L("Solve and draw","解并画图"),EA:L("Correct the claim","纠正说法")}[s.lv];
+  wrap.innerHTML='<div class="solo" style="border:none;padding:0 0 8px"><span class="lv '+s.lv.toLowerCase()+'">'+s.lv+'</span><b>'+lbl+'</b></div><div class="qt">'+s.q+'</div><textarea id="sq'+i+'" placeholder="'+s.ph+'"></textarea><div class="fb" id="sf'+i+'"></div>';
+  m.appendChild(wrap);
+ });
+ const btn=document.createElement("button");btn.className="act";btn.innerHTML=L("Check my answer","看结果");btn.style.marginTop="10px";m.appendChild(btn);
+ const note=document.createElement("div");note.className="note";note.style.marginTop="12px";m.appendChild(note);
+ btn.onclick=()=>{
+  let lv=0;
+  SOLO_Q.forEach((s,i)=>{const v=m.querySelector("#sq"+i).value;if(v.trim().length>=8){lv=i+1;const fb=m.querySelector("#sf"+i);fb.className="fb show ok";fb.innerHTML=L("✓ Written","✓ 写出来了")}});
+  const names=[L("Nothing down yet","还没落笔"),L("Definition","写了定义"),L("Steps listed","列了步骤"),L("Solved and drawn","解了并画了"),L("Claim corrected","纠正了说法")];
+  note.innerHTML='<b>'+L("You got to","你到了")+' '+names[lv]+'</b> · '+L("Next step","下一步")+'：'+
+   (lv<3?L("Add a why after each step","试着把每步后面的「为什么」写出来。"):lv===3?L("Answer the last question: move vs multiply by negative","试着回答最后一问：移项与乘负数的区别。"):L("You can now teach the whole solve to someone else","你能把整套解法讲给别人听了。"));
+  S.solo=lv;save();renderNav();
+ };
+}
+/* 6 · 表现性任务 */
+function renderTask(m){
+ m.innerHTML='<div class="sec-id">STEP 6</div><h2>'+L("Teach a younger student","讲给学弟听")+'</h2>'+
+ '<div class="task">'+
+ '<div class="gp"><b>'+L("Who's asking","谁在问")+'</b><div>'+L("A Year-7 student: 'I moved a term in my inequality and my friend said I should flip the sign. Do I?'","七年级学弟：『我解不等式移了一项，朋友说要翻号。到底要不要？』")+'</div></div>'+
+ '<div class="gp"><b>'+L("Your job","你要干嘛")+'</b><div>'+L("Convince him, don't overpower him.","说服他，不是压他。")+'</div></div>'+
+ '<div class="gp"><b>'+L("Write three parts","写三段")+'</b><div>'+L("① Explain what moving a term really is (adding both sides); ② explain the one move that DOES flip; ③ work the book's 3−x<2x+6 for him, with the number line.","① 讲清移项到底是什么（两边加减）；② 讲清唯一会翻的那个动作；③ 带他把课本的 3−x<2x+6 做一遍，配数轴。")+'</div></div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("One thing to keep","记住这一句")+'</b><br>'+L("Moving a term never flips. Dividing by a negative always does.","移项永远不翻。除以负数永远翻。")+'</div>'+
+ '<h3>'+L("Write your three parts","写这三段")+'</h3>'+
+ '<textarea id="t1" style="min-height:70px" placeholder="'+L("① What moving a term is","① 移项的实质")+'"></textarea>'+
+ '<textarea id="t2" style="min-height:70px;margin-top:8px" placeholder="'+L("② The one move that flips","② 唯一翻号的动作")+'"></textarea>'+
+ '<textarea id="t3" style="min-height:70px;margin-top:8px" placeholder="'+L("③ Work the example + number line","③ 做例题 + 数轴")+'"></textarea>'+
+ '<div class="qrow" style="margin-top:10px"><button class="act" id="tsub">'+L("Done","写完了")+'</button><span id="tfb" class="chip"></span></div>'+
+ '<div class="foot">'+L("Keep p59–p62 open. Rewatch any video whenever you need.","课本 p59–p62 摊开放着。卡住了就回去看重播。")+'</div>';
+ m.querySelector("#tsub").onclick=()=>{
+  const a=[m.querySelector("#t1").value,m.querySelector("#t2").value,m.querySelector("#t3").value];
+  const n=a.filter(x=>x.trim().length>=20).length;
+  const fb=m.querySelector("#tfb");
+  if(n===3){fb.className="chip ok";fb.innerHTML=L("✓ Three parts done","✓ 三段齐了");S.task=true;save();renderNav()}
+  else{fb.className="chip mid";fb.innerHTML=L("Written "+n+"/3 parts — each must be complete","写了 "+n+"/3 段——每段要写完整才交")}
+ };
+}
+
+
+/* 语言 / 主题 */
+function setLang(l){document.body.className=document.body.className.replace(/\blang-\w+\b/g,"");document.body.classList.add("lang-"+l);try{localStorage.setItem("bnu8_lang2",l)}catch(e){}document.querySelectorAll("#langseg button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l))}
+document.querySelectorAll("#langseg button").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);render()});
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("bnu8_theme",t)}catch(e){}document.querySelectorAll("#themseg button").forEach(b=>b.classList.toggle("on",b.dataset.theme===t))}
+document.querySelectorAll("#themseg button").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+try{const l=localStorage.getItem("bnu8_lang2")||"en",t=localStorage.getItem("bnu8_theme")||"light";setLang(l);setTheme(t)}catch(e){}
+render();
+</script>
+</body>
+</html>
