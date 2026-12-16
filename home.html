@@ -123,6 +123,17 @@ body.lang-mix .zh{display:block;font-size:.9em;margin-top:2px}
 body.lang-zh .en{display:block;font-size:.88em;color:var(--kw-muted);margin-top:3px}
 body.lang-zh .zh{display:block;font-size:1em;color:var(--kw-ink);margin-top:0}
 .kw-seg .en,.kw-seg .zh{display:inline;font-size:inherit;margin:0;color:inherit}
+/* 按钮/徽章/课时等紧凑控件：只显示当前语言一种，颜色强制继承控件本身，杜绝深字压深底 */
+.kw-btn .en,.kw-btn .zh,.kw-backup button .en,.kw-backup button .zh,
+.kw-badge .en,.kw-badge .zh,.kw-periods .en,.kw-periods .zh,.kw-no small .en,.kw-no small .zh{
+  display:none;font-size:inherit!important;color:inherit!important;margin:0!important;line-height:inherit!important}
+body.lang-en .kw-btn .en,body.lang-en .kw-backup button .en,body.lang-en .kw-badge .en,body.lang-en .kw-periods .en,body.lang-en .kw-no small .en,
+body.lang-mix .kw-btn .en,body.lang-mix .kw-backup button .en,body.lang-mix .kw-badge .en,body.lang-mix .kw-periods .en,body.lang-mix .kw-no small .en,
+body.lang-zh .kw-btn .zh,body.lang-zh .kw-backup button .zh,body.lang-zh .kw-badge .zh,body.lang-zh .kw-periods .zh,body.lang-zh .kw-no small .zh{display:inline!important}
+/* 每种语言下，紧凑控件里另一种语言必须隐藏（压过全局 .en/.zh 的 display:block） */
+body.lang-en .kw-btn .zh,body.lang-en .kw-backup button .zh,body.lang-en .kw-badge .zh,body.lang-en .kw-periods .zh,body.lang-en .kw-no small .zh,
+body.lang-mix .kw-btn .zh,body.lang-mix .kw-backup button .zh,body.lang-mix .kw-badge .zh,body.lang-mix .kw-periods .zh,body.lang-mix .kw-no small .zh,
+body.lang-zh .kw-btn .en,body.lang-zh .kw-backup button .en,body.lang-zh .kw-badge .en,body.lang-zh .kw-periods .en,body.lang-zh .kw-no small .en{display:none!important}
 </style>
 </head>
 <body>
@@ -287,7 +298,7 @@ function setLang(l){try{localStorage.setItem(LKEY,l);}catch(e){}applyLang();}
 function applyLang(){
   const l=getLang();
   document.body.className=document.body.className.replace(/\s*lang-(en|mix|zh)\b/g,'');
-  if(l!=='en')document.body.classList.add('lang-'+l);
+  document.body.classList.add('lang-'+l);
   document.querySelectorAll('.kw-seg button[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
 }
 applyLang();
