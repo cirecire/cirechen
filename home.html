@@ -1,493 +1,347 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>My learning map · Grade 8 Mathematics</title>
+<title>八年级下册数学 · 北师大版 · My learning map</title>
 <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('bnu8_theme')||'auto');}catch(e){}</script>
 <link rel="stylesheet" href="theme.css">
 <style>
 :root{
-  --accent:#4F46E5; --accent-press:#3730A3; --accent-soft:#eef2ff;
-  --bg:#f7f8fb; --card:#ffffff; --line:#e6e8f0; --ink:#111827; --muted:#5b6472;
-  --ok:#15803d; --err:#b91c1c; --warn:#b45309;
-  --r:16px; --r-sm:10px;
-  --shadow:0 6px 22px rgba(17,24,39,.07),0 1px 3px rgba(17,24,39,.05);
+  --accent:#4F46E5; --accent-press:#3730A3; --tint:#eef2ff;
+  --bg:#f7f8fb; --card:#fff; --line:#e3e6ef; --ink:#111827; --muted:#4b5563;
+  --ok:#15803d; --ok-bg:#dcfce7; --err:#b91c1c; --warn:#92400e; --warn-bg:#fef3c7;
+  --r:14px; --shadow:0 4px 16px rgba(17,24,39,.06);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html[data-theme="dark"]{
-  --accent:#8A99FF; --accent-press:#CFC3FF; --accent-soft:#1e2749;
-  --bg:#0e1421; --card:#1a2333; --line:#2e3a4f; --ink:#e8ebf2; --muted:#9aa6b8;
-  --ok:#4ade80; --err:#f87171; --warn:#fbbf24;
-  --shadow:0 6px 22px rgba(0,0,0,.30),0 1px 3px rgba(0,0,0,.25);
+  --accent:#a5b4fc; --accent-press:#c7d2fe; --tint:#232c4a;
+  --bg:#0e1421; --card:#1a2333; --line:#2e3a4f; --ink:#f1f3f8; --muted:#c2cbd9;
+  --ok:#86efac; --ok-bg:#14532d; --err:#fca5a5; --warn:#fcd34d; --warn-bg:#78350f;
+  --shadow:0 4px 16px rgba(0,0,0,.3);
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --accent:#8A99FF; --accent-press:#CFC3FF; --accent-soft:#1e2749;
-    --bg:#0e1421; --card:#1a2333; --line:#2e3a4f; --ink:#e8ebf2; --muted:#9aa6b8;
-    --ok:#4ade80; --err:#f87171; --warn:#fbbf24;
-    --shadow:0 6px 22px rgba(0,0,0,.30),0 1px 3px rgba(0,0,0,.25);
-  }
-}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px 60px}
-a{color:var(--accent);text-decoration:none}
-button{font-family:inherit;cursor:pointer;border-radius:var(--r-sm);font-size:14px}
-
-/* ---------- slim top bar ---------- */
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 14px;flex-wrap:wrap}
-.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
-.brand .b1{font-size:19px;font-weight:800;letter-spacing:-.01em}
-.brand .b2{font-size:12px;color:var(--muted);font-weight:600}
-.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
-.seg button{background:transparent;color:var(--muted);border:none;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit;border-radius:999px;white-space:nowrap}
-.seg button.on{background:var(--accent);color:#fff;font-weight:600}
-.seg.ico button{padding:7px 11px;font-size:14px}
-
-/* ---------- hero ---------- */
-.hero{padding:34px 0 30px;border-bottom:1px solid var(--line)}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-.hero h1{font-size:clamp(34px,5.5vw,52px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
-.hero .lead{font-size:18px;line-height:1.7;color:var(--ink);max-width:760px}
-.hero .lead .zh{color:var(--muted)}
-.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;padding:13px 24px;border-radius:11px;border:1px solid transparent;cursor:pointer;font-family:inherit}
-.btn-primary{background:var(--accent);color:#fff}
-html[data-theme="dark"] .btn-primary{color:#0e1421}
-.btn-primary:hover{background:var(--accent-press)}
-.btn-outline{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
-.btn-outline:hover{background:var(--accent-soft)}
-.hero-meta{font-size:13px;color:var(--muted);margin-top:18px;display:flex;flex-wrap:wrap;gap:14px}
-.hero-meta b{color:var(--ink)}
-
-/* progress strip under hero */
-.progress-strip{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
-.pct{font-size:40px;font-weight:800;color:var(--accent);line-height:1;letter-spacing:-.03em;min-width:76px}
-.pmeta{flex:1;min-width:180px}
-.pbar-big{height:10px;background:var(--accent-soft);border-radius:6px;overflow:hidden;margin-bottom:9px}
-.big-prog div{height:100%;background:var(--accent);border-radius:6px;transition:width .4s}
-.lvbar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:var(--line);margin-bottom:7px}
-.lvlegend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
-.cont-wrap{margin-left:auto;text-align:right}
-.cont-wrap button{white-space:nowrap}
-.cont-lbl{display:block;font-size:12px;color:var(--muted);margin-top:6px}
-
-/* generic */
-.wrap{max-width:1120px;margin:0 auto;padding:20px 24px 60px}
-button{font-family:inherit;border:none;cursor:pointer;border-radius:9px;padding:11px 18px;font-size:15px;background:var(--accent);color:#fff;font-weight:600;transition:transform .15s,box-shadow .15s}
-button:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
-button:active{transform:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --accent:#a5b4fc; --accent-press:#c7d2fe; --tint:#232c4a;
+  --bg:#0e1421; --card:#1a2333; --line:#2e3a4f; --ink:#f1f3f8; --muted:#c2cbd9;
+  --ok:#86efac; --ok-bg:#14532d; --err:#fca5a5; --warn:#fcd34d; --warn-bg:#78350f;
+  --shadow:0 4px 16px rgba(0,0,0,.3);
+}}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px 70px}
+button{font-family:inherit;font-size:15px;font-weight:600;padding:11px 20px;border:none;border-radius:9px;background:var(--accent);color:#fff;cursor:pointer}
 html[data-theme="dark"] button{color:#0e1421}
 button.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
 html[data-theme="dark"] button.ghost{color:var(--accent)}
-button.sm{padding:8px 13px;font-size:13px}
-a{color:var(--accent)}
-h2{font-size:22px;font-weight:800;color:var(--ink);margin:34px 0 14px;letter-spacing:-.01em}
-h2 small{font-size:13px;color:var(--muted);font-weight:400;margin-left:8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;box-shadow:var(--shadow)}
+button:hover{filter:brightness(.95)}
+a{color:var(--accent);text-decoration:none}
 
-/* top nav */
-.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:4px}
-.brand{font-size:15px;font-weight:700;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:7px}
-.brand .dot{width:11px;height:11px;border-radius:3px;background:var(--accent)}
-.nav-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.langseg,.themseg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
-.langseg button,.themseg button{background:transparent;color:var(--muted);border:none;padding:7px 13px;font-size:13px;border-radius:999px;font-weight:600}
-.langseg button.on,.themseg button.on{background:var(--accent);color:#fff}
-html[data-theme="dark"] .langseg button.on,html[data-theme="dark"] .themseg button.on{color:#0e1421}
-html[data-theme="dark"] .langseg button:not(.on),html[data-theme="dark"] .themseg button:not(.on){color:var(--muted)!important}
-html[data-theme="dark"] button.ghost,html[data-theme="dark"] button{color:#0e1421}
-html[data-theme="dark"] button.ghost{color:var(--accent)!important}
-.themseg button{padding:7px 10px}
+/* ---------- top bar ---------- */
+.topnav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+.brand .mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+html[data-theme="dark"] .brand .mark{color:#0e1421}
+.brand .txt{font-size:17px;font-weight:800;line-height:1.25}
+.brand .txt small{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
+.seg button{background:transparent;color:var(--muted);font-size:14px;padding:8px 14px;border-radius:999px}
+.seg button.on{background:var(--accent);color:#fff;font-weight:700}
+html[data-theme="dark"] .seg button:not(.on){color:var(--muted)!important}
+html[data-theme="dark"] .seg button.on{color:#0e1421!important}
+.nav-right{display:flex;gap:9px;flex-wrap:wrap}
 
-/* sample / start-here band */
-.spotlight{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:26px}
-@media(max-width:820px){.spotlight{grid-template-columns:1fr}}
-.spot-main{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:var(--r);padding:24px 26px;box-shadow:var(--shadow)}
-.spot-main .kick{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:9px}
-.spot-main h3{font-size:21px;color:var(--ink);margin-bottom:9px;line-height:1.3}
-.spot-main p{font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px}
-.spot-links{display:flex;gap:10px;flex-wrap:wrap}
-.spot-aside{background:var(--accent-soft);border-radius:var(--r);padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
-.spot-aside .n{font-size:30px;font-weight:800;color:var(--accent);line-height:1}
-.spot-aside .t{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.6}
+/* ---------- hero ---------- */
+.hero{padding:16px 0 30px;border-bottom:1px solid var(--line)}
+.book{display:inline-block;font-size:18px;font-weight:700;color:var(--accent);background:var(--tint);border-radius:8px;padding:6px 14px;margin-bottom:18px}
+html[data-theme="dark"] .book{color:#c7d2fe}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.2;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.hero .lead{font-size:18px;line-height:1.75;color:var(--ink);max-width:720px}
+.hero .lead .zh{display:block;color:var(--muted);font-size:17px;margin-top:6px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.hero-actions button{font-size:17px;padding:14px 26px}
 
-/* welcome / how-to */
-.howto{margin-top:26px}
-.howto-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:12px}
-.howto-head h3{font-size:19px;color:var(--ink)}
-.howto-head p{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.6;max-width:820px}
-.howto-close{background:transparent;color:var(--muted);font-size:14px;padding:6px 10px;border:1px solid var(--line)}
-.howto-close:hover{color:var(--ink)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:760px){.steps{grid-template-columns:1fr}}
-.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
-.step-no{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;margin-bottom:12px}
-html[data-theme="dark"] .step-no{color:#0e1421}
-.step-t{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:5px}
-.step-d{font-size:14px;color:var(--muted);line-height:1.55}
+/* ---------- progress ---------- */
+.overall{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin:24px 0 8px;box-shadow:var(--shadow)}
+.overall .big{font-size:34px;font-weight:800;color:var(--accent);line-height:1}
+.overall .col{flex:1;min-width:200px}
+.overall .track{height:10px;background:var(--tint);border-radius:6px;overflow:hidden}
+.overall .track div{height:100%;background:var(--accent);border-radius:6px;transition:width .4s}
+.overall .cap{font-size:14px;color:var(--muted);margin-top:8px}
 
-/* chapters */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
-@media(min-width:1000px){
-  .grid>.ch:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;align-items:stretch}
-  .grid>.ch:last-child:nth-child(3n+1) .top{width:240px;flex:none;border-bottom:none;border-right:1px solid var(--line);flex-direction:column;justify-content:center}
-  .grid>.ch:last-child:nth-child(3n+1) .top .no{text-align:left;margin-top:8px}
-  .grid>.ch:last-child:nth-child(3n+1) .body{width:100%}
+/* ---------- section title ---------- */
+h2{font-size:24px;font-weight:800;margin:38px 0 6px;letter-spacing:-.01em}
+h2 .sub{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:4px}
+
+/* ---------- chapter list (linear, numbered) ---------- */
+.chapters{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.ch{display:flex;gap:20px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.ch .num{flex:none;width:62px;height:62px;border-radius:14px;background:var(--tint);color:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
+html[data-theme="dark"] .ch .num{color:#c7d2fe}
+.ch .num b{font-size:28px;letter-spacing:-.02em}
+.ch .num small{font-size:11px;font-weight:700;margin-top:3px;opacity:.85}
+.ch .main{flex:1;min-width:0}
+.ch .ttl{font-size:21px;font-weight:800;line-height:1.35}
+.ch .ttl .en{display:block}
+.ch .ttl .zh{display:block;color:var(--accent);font-size:19px;margin-top:2px}
+html[data-theme="dark"] .ch .ttl .zh{color:#c7d2fe}
+.ch .booktag{font-size:15px;color:var(--muted);margin:6px 0 12px}
+.ch .booktag .ver{display:block;font-size:16px;font-weight:700;color:var(--accent)}
+html[data-theme="dark"] .ch .booktag .ver{color:#c7d2fe}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tp{font-size:14px;padding:5px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.tp.done{background:var(--ok-bg);color:var(--ok);font-weight:600;border-color:transparent}
+.ch .side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:10px;min-width:150px}
+.badge{font-size:14px;font-weight:700;padding:5px 12px;border-radius:8px;background:var(--ok-bg);color:var(--ok)}
+.badge.soon{background:var(--tint);color:var(--accent)}
+html[data-theme="dark"] .badge.soon{color:#c7d2fe}
+.ch .side button{font-size:14px;padding:10px 16px;white-space:nowrap}
+.ch .side .links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ch .side .links button{font-size:13px;padding:8px 11px}
+
+@media(max-width:720px){
+  .ch{flex-wrap:wrap;gap:14px}
+  .ch .side{width:100%;align-items:flex-start}
+  .ch .side .links{justify-content:flex-start}
 }
-.ch{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
-.ch:hover{transform:translateY(-3px)}
-.ch .top{padding:16px 18px;border-bottom:1px solid var(--line);background:var(--card)!important;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.ch .top .t{font-size:17px;font-weight:800;color:var(--ink)!important;line-height:1.3}
-.ch .top .no{font-size:12px;color:var(--muted)!important;text-align:right;line-height:1.45;white-space:nowrap}
-.ch .body{padding:16px 18px;flex:1;display:flex;flex-direction:column}
-.pbar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:10px}
-.pbar div{height:100%;background:var(--accent);border-radius:4px;transition:width .4s}
-.ch-meta{font-size:13px;color:var(--muted);margin-bottom:12px}
-.klist{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.kp{font-size:12px;padding:3px 9px;border-radius:8px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
-.kp.l1{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
-.kp.l2{background:#fef3c7;border-color:#fcd34d;color:#92400e}
-.kp.l3{background:#dcfce7;border-color:#86efac;color:#166534}
-.kp.l4{background:#bbf7d0;border-color:#22c55e;color:#14532d;font-weight:600}
-.kp.l4::before{content:"✓ "}
-html[data-theme="dark"] .kp.l1,html[data-theme="dark"] .kp.l2,html[data-theme="dark"] .kp.l3,html[data-theme="dark"] .kp.l4{color:#0e1421}
-.mrow{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
-.badge{font-size:12px;padding:3px 10px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-weight:600}
-.badge.ok{background:#dcfce7;color:#166534}
-.badge.warn{background:#fef3c7;color:#92400e}
-html[data-theme="dark"] .badge.ok,html[data-theme="dark"] .badge.warn{color:#0e1421}
-.btns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 
-/* secondary band */
-.secondary{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
-@media(max-width:860px){.secondary{grid-template-columns:1fr}}
-.sec-card h3{font-size:17px;color:var(--ink);margin-bottom:14px}
+/* ---------- lower band ---------- */
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:38px}
+@media(max-width:820px){.lower{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow)}
+.card h3{font-size:18px;font-weight:800;margin-bottom:14px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px}
-.stat .v{font-size:23px;font-weight:800;color:var(--accent)}
-.stat .l{font-size:12px;color:var(--muted);margin-top:2px}
-details.parents{margin-top:16px}
-details.parents summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--ink);padding:8px 0}
-.parents p{font-size:14px;color:var(--muted);line-height:1.65;margin:10px 0}
-.parents .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;align-items:center}
-.parents input[type=file]{font-size:13px;max-width:210px}
-.note{font-size:13px;color:var(--muted);margin-top:8px}
-.ut-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{font-size:12px;color:var(--muted);font-weight:600}
-td b{color:var(--ink)}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:12px}
+.stat .v{font-size:22px;font-weight:800;color:var(--accent)}
+.stat .l{font-size:13px;color:var(--muted);margin-top:2px}
+details.parents{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 22px}
+details.parents summary{cursor:pointer;font-size:17px;font-weight:700;color:var(--ink)}
+details.parents p{font-size:15px;color:var(--muted);line-height:1.7;margin:12px 0}
+details.parents .toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+details.parents input[type=file]{font-size:14px;max-width:200px}
+#msg{font-size:14px;color:var(--muted);margin-top:10px}
+footer{text-align:center;font-size:14px;color:var(--muted);margin-top:46px;line-height:1.9}
 
-/* language tiers */
-.zh{display:none}
-body.lang-en .zh{display:none}
-body.lang-mix .zh{display:inline;font-size:.8em;margin-left:6px;color:var(--muted)}
-body.lang-zh .en{display:inline;font-size:.78em;margin-left:6px;color:var(--muted)}
-body.lang-zh .zh{display:inline}
-body.lang-mix .howto p .zh,body.lang-mix .spot-main p .zh,body.lang-mix .step-d .zh,
-body.lang-zh .step-d .en,body.lang-zh .howto p .en{display:block;margin:3px 0 0;font-size:.86em}
-header,header *{color:#fff}
-
-.show-guide{background:transparent;color:var(--accent);font-size:13px;text-decoration:underline;padding:0;margin-left:12px;font-weight:500;border:none}
-footer{text-align:center;font-size:12px;color:var(--muted);margin-top:44px;line-height:1.8}
+/* ---------- language tiers: ALWAYS on separate lines ---------- */
+.en{display:block}
+.zh{display:none;color:var(--muted)}
+body.lang-mix .zh{display:block;font-size:.88em;margin-top:3px}
+body.lang-zh .zh{display:block;font-size:1em;color:var(--ink);margin-top:0}
+body.lang-zh .en{display:block;font-size:.85em;color:var(--muted);margin-top:4px}
+/* language selector labels stay compact */
+.seg .en,.seg .zh{display:inline;font-size:inherit;margin:0;color:inherit}
 </style>
 </head>
 <body>
 <div class="wrap">
 
 <nav class="topnav">
-  <a class="brand" href="index.html"><span class="dot"></span><span class="en">My learning map</span><span class="zh">我的学习地图</span></a>
+  <a class="brand" href="index.html">
+    <span class="mark">数</span>
+    <span class="txt"><span class="en">Grade 8 Mathematics</span><span class="zh">八年级数学</span><small>北师大版 · 八年级下册 · BNU Edition</small></span>
+  </a>
   <div class="nav-right">
-    <span class="langseg" title="显示语言 · Language">
+    <span class="seg" title="Language">
       <button data-lang="en" onclick="setLang('en')">English</button>
       <button data-lang="mix" onclick="setLang('mix')">中英</button>
       <button data-lang="zh" onclick="setLang('zh')">中文</button>
     </span>
-    <span class="themseg ico" title="日间 / 夜间 / 自动">
-      <button data-theme="light" onclick="setTheme('light')" title="Day">☀</button>
-      <button data-theme="dark" onclick="setTheme('dark')" title="Night">☾</button>
-      <button data-theme="auto" onclick="setTheme('auto')" title="Auto">◐</button>
+    <span class="seg" title="Theme">
+      <button data-theme="light" onclick="setTheme('light')">☀ 日间</button>
+      <button data-theme="dark" onclick="setTheme('dark')">☾ 夜间</button>
+      <button data-theme="auto" onclick="setTheme('auto')">◐ 自动</button>
     </span>
   </div>
 </nav>
 
 <section class="hero">
-  <div class="eyebrow"><span class="en">Mathematics · Grade 8 · BNU edition</span><span class="zh">数学 · 八年级 · 北师大版</span></div>
-  <h1 id="heroTitle"><span class="en">Learn it in English.<br>Know it in Chinese.</span><span class="zh">用英文学，<br>用中文想明白。</span></h1>
+  <span class="book">北师大版 · 数学 · 八年级下册 · BNU Grade 8, Volume 2</span>
+  <h1><span class="en">Learn it in English.<br>Know it in Chinese.</span><span class="zh">用英文学，<br>用中文想明白。</span></h1>
   <p class="lead">
-    <span class="en">Follow your school textbook chapter by chapter. Each point is one short English video plus bilingual practice — you keep the Chinese logic you already have while getting used to the English. Ten to fifteen minutes a day is enough.</span>
-    <span class="zh">跟着学校课本一章一章走。每个知识点是一段英文短视频加双语练习——用英文学，但不丢你已经懂的中文逻辑。每天十几分钟就够。</span>
+    <span class="en">This site follows the BNU Grade 8 Volume 2 textbook, chapter by chapter. Each topic pairs a short English Khan Academy video with bilingual practice — you learn in English without losing the Chinese logic you already have.</span>
+    <span class="zh">本网站按北师大版八年级下册课本的章节顺序走。每个知识点配一段可汗学院英文短视频和中英双语练习——用英文学，但不丢掉你已经熟悉的中文逻辑。</span>
   </p>
   <div class="hero-actions">
-    <button class="btn btn-primary" id="heroStart"><span class="en">▶ Start learning</span><span class="zh">▶ 开始学习</span></button>
-    <button class="btn btn-outline" id="cont"><span class="en">▶ Continue where I left off</span><span class="zh">▶ 接着上次继续</span></button>
-  </div>
-  <div class="hero-meta">
-    <span><b id="metaCh">7</b> <span class="en">chapters</span><span class="zh">章</span></span>
-    <span><b id="metaT">33</b> <span class="en">topics</span><span class="zh">知识点</span></span>
-    <span><b>196</b> <span class="en">Khan Academy videos</span><span class="zh">可汗学院视频</span></span>
+    <button id="startBtn"><span class="en">▶ Start with Chapter 1</span><span class="zh">▶ 从第一章开始</span></button>
+    <button class="ghost" id="contBtn"><span class="en">▶ Continue where I left off</span><span class="zh">▶ 接着上次继续</span></button>
   </div>
 </section>
 
-<div class="progress-strip">
-  <div class="pct" id="ovPct">0%</div>
-  <div class="pmeta">
-    <div class="pbar-big"><div id="ovBar" style="width:0%"></div></div>
-    <div class="lvbar" id="lvBar"></div>
-    <div class="lvlegend" id="lvLegend"></div>
-  </div>
-  <div class="cont-wrap">
-    <button class="btn btn-outline sm" id="quickStart"><span class="en">Pick a chapter →</span><span class="zh">选一章 →</span></button>
-    <span class="cont-lbl" id="contLbl"></span>
+<div class="overall">
+  <div class="big" id="pct">0%</div>
+  <div class="col">
+    <div class="track"><div id="bar" style="width:0%"></div></div>
+    <div class="cap"><span class="en">Overall progress · chapters 1–2 are ready to study</span><span class="zh">总进度 · 第一、二章已可学习</span></div>
   </div>
 </div>
 
-<div class="spotlight">
-  <div class="spot-main">
-    <div class="kick"><span class="en">Start here · finished sample units</span><span class="zh">从这里开始 · 做好的样板单元</span></div>
-    <h3><span class="en">Triangles — watch and practise on the same page</span><span class="zh">三角形——看视频和做题都在同一页</span></h3>
-    <p>
-      <span class="en">Isosceles triangles and right triangles. Short Khan Academy videos in English, with bilingual practice right underneath — no jumping between websites.</span>
-      <span class="zh">等腰三角形和直角三角形。可汗学院的英文短视频，下面紧接着双语练习——不用在两个网站之间来回跳。</span>
-    </p>
-    <div class="spot-links">
-      <button onclick="location.href='sample-isosceles.html'"><span class="en">Isosceles triangles →</span><span class="zh">等腰三角形 →</span></button>
-      <button class="ghost" onclick="location.href='sample-right-triangle.html'"><span class="en">Right triangles →</span><span class="zh">直角三角形 →</span></button>
-    </div>
-  </div>
-  <div class="spot-aside">
-    <div class="n">2</div>
-    <div class="t"><span class="en">complete units you can use today, while the full textbook map is being built.</span><span class="zh">现在就能用的完整单元；全书地图正在建设中。</span></div>
-  </div>
-</div>
+<h2><span class="en">Chapters</span><span class="zh">章节目录</span>
+  <span class="sub"><span class="en">BNU Grade 8, Volume 2 — six chapters, in textbook order</span><span class="zh">北师大版 八年级下册 —— 六章，按课本顺序排列</span></span>
+</h2>
+<div class="chapters" id="chs"></div>
 
-<div class="howto" id="welcome">
-  <div class="howto-head">
-    <div>
-      <h3 id="welcomeHi"><span class="en">How it works</span><span class="zh">这个网站怎么用</span></h3>
-      <p id="welcomeLead">
-        <span class="en">Three steps. The numbers are labels, not buttons.</span>
-        <span class="zh">三步。数字只是序号，不是按钮。</span>
-      </p>
-    </div>
-    <button class="howto-close" id="welcomeClose" title="Hide">✕ <span class="en">Hide</span><span class="zh">收起</span></button>
-  </div>
-  <div class="steps">
-    <div class="step"><div class="step-no">1</div><div class="step-t"><span class="en">Pick a chapter</span><span class="zh">选一章</span></div><div class="step-d"><span class="en">New here? Start with Chapter 1.</span><span class="zh">第一次来？从第 1 章开始。</span></div></div>
-    <div class="step"><div class="step-no">2</div><div class="step-t"><span class="en">Watch &amp; practise</span><span class="zh">看视频、练一练</span></div><div class="step-d"><span class="en">A short video, then a few questions. Get five right in a row and you've got it.</span><span class="zh">先看一小段视频，再做几道题。连对五题就算学会。</span></div></div>
-    <div class="step"><div class="step-no">3</div><div class="step-t"><span class="en">Self-test</span><span class="zh">章末自测</span></div><div class="step-d"><span class="en">Each chapter ends with a self-test — see what stuck, no pressure.</span><span class="zh">每章末尾有自测，看看哪里没掌握，不记分。</span></div></div>
-  </div>
-</div>
-
-<h2><span class="en">Chapters</span><span class="zh">章节</span> <small><span class="en">each card shows how far you've got</span><span class="zh">每张卡片显示你学到了哪</span></small></h2>
-<div class="grid" id="chs"></div>
-
-<div class="secondary">
-  <div class="card sec-card">
+<div class="lower">
+  <div class="card">
     <h3><span class="en">At a glance</span><span class="zh">数据一览</span></h3>
     <div class="stats" id="stats"></div>
   </div>
-  <div class="card sec-card">
-    <h3><span class="en">Level-up challenges</span><span class="zh">闯关挑战</span></h3>
-    <div class="ut-scroll">
-      <table id="ut">
-        <thead><tr><th><span class="en">Challenge</span><span class="zh">挑战</span></th><th><span class="en">Q</span><span class="zh">题数</span></th><th><span class="en">Status</span><span class="zh">状态</span></th><th></th></tr></thead>
-        <tbody></tbody>
-      </table>
+  <div class="card">
+    <h3><span class="en">How it works</span><span class="zh">这个网站怎么用</span></h3>
+    <p style="font-size:16px;line-height:1.8">
+      <span class="en">1 · Pick a chapter. 2. Watch a short video and do a few questions. 3. Get five right in a row and the topic is marked mastered.</span>
+      <span class="zh">1 · 选一章。2. 看一小段视频，做几道题。3. 连对五题，这个知识点就算掌握。</span>
     </div>
-    <div style="margin-top:12px"><button class="ghost sm" onclick="location.href='unittests.html'"><span class="en">All challenges →</span><span class="zh">全部闯关 →</span></button></div>
   </div>
 </div>
 
-<details class="parents card" style="margin-top:16px;box-shadow:none">
+<details class="parents">
   <summary>🛠 <span class="en">Parent tools — progress backup</span><span class="zh">家长工具——进度备份</span></summary>
-  <p>
-    <span class="en">Progress is saved in this browser on this computer. Switching devices or clearing browser data loses it — so every now and then click Export and keep the file on your own computer or cloud drive. Import brings it back on a new device. Otherwise, leave it alone.</span>
-    <span class="zh">进度存在这台电脑的浏览器里。换设备或清浏览器数据就没了——所以隔一阵点一次「导出」，把文件存到自己电脑或网盘。换设备时用「导入」恢复。平常不用动它。</span>
-  </p>
+  <p><span class="en">Progress is saved in this browser on this computer. Export a backup now and then; import it on a new device. Otherwise leave this alone.</span><span class="zh">进度存在这台电脑的浏览器里。隔一阵导出备份一次，换设备时导入。平常不用动它。</span></p>
   <div class="toolbar">
-    <button class="ghost sm" id="exp"><span class="en">⬇ Export (JSON)</span><span class="zh">⬇ 导出进度</span></button>
+    <button class="ghost" id="exp"><span class="en">⬇ Export</span><span class="zh">⬇ 导出进度</span></button>
     <input type="file" id="imp" accept="application/json">
-    <button class="ghost sm" id="impBtn"><span class="en">⬆ Import</span><span class="zh">⬆ 导入</span></button>
-    <button class="ghost sm" id="clr" style="color:var(--err)"><span class="en">Clear all</span><span class="zh">清除全部进度</span></button>
+    <button class="ghost" id="impBtn"><span class="en">⬆ Import</span><span class="zh">⬆ 导入</span></button>
+    <button class="ghost" id="clr" style="color:var(--err)"><span class="en">Clear all</span><span class="zh">清除全部进度</span></button>
   </div>
-  <div class="note" id="msg" style="display:none"></div>
+  <div id="msg" style="display:none"></div>
 </details>
 
 <footer>
   <span class="en">Video content from Khan Academy · CC BY-NC-SA · For personal study only</span>
   <span class="zh">视频内容来自 Khan Academy · CC BY-NC-SA · 本站仅作个人学习用</span>
 </footer>
-
 </div>
 
 <script>
+/* 北师大版 八年级下册 六章 — 依据教材目录 PDF 核实 */
 const CH=[
- {k:'ch01',cn:'Pythagorean Theorem',cz:'勾股定理',p:4,
-  L:[['k1','Exploring the theorem'],['k2','Is it a right triangle?'],['k3','Applications'],['k4','Strategy: reflect']],v:13},
- {k:'ch02',cn:'Real Numbers',cz:'实数',p:11,
-  L:[['k1','Irrational numbers'],['k2','Square roots'],['k3','Cube roots'],['k4','Estimating roots'],['k5','Using a calculator'],['k6','The real numbers'],['k7','Radicals'],['ext','Optional extra · Scientific notation']],v:34},
- {k:'ch03',cn:'Position & Coordinates',cz:'位置与坐标',p:5,
-  L:[['k1','Locating points'],['k2','The coordinate plane'],['k3','Reflections and coordinates'],['ext','Optional extra · Translations, rotations, dilations']],v:13},
- {k:'ch04',cn:'Linear Functions',cz:'一次函数',p:7,
-  L:[['k1','What is a function?'],['k2','Linear and proportional functions'],['k3','Graphs: slope and intercept'],['k5','Finding the line'],['k4','Applications']],v:56},
- {k:'ch05',cn:'Systems of Equations',cz:'二元一次方程组',p:9,
-  L:[['k1','What is a system?'],['k2','Substitution'],['k3','Elimination'],['k4','Word problems'],['k5','Systems and graphs'],['k6','Find the intersection'],['ext','Three equations']],v:36},
- {k:'ch06',cn:'Data Analysis',cz:'数据分析',p:6,
-  L:[['k1','Mean / median / mode'],['k4','Reading charts'],['k2','Variance and spread'],['k3','Box plots']],v:29},
- {k:'ch07',cn:'Proofs with Parallel Lines',cz:'平行线证明',p:7,
-  L:[['k1','Why prove?'],['k2','Writing a proof'],['k3','Parallel lines: the tests'],['k4','Parallel lines: what follows'],['k5','Triangle angle sum']],v:15},
+ {k:'ch01',no:'01',cn:'Proofs about Triangles',cz:'三角形的证明',p:4,
+  L:[['Isosceles triangles','等腰三角形'],['Right triangles','直角三角形'],['Perpendicular bisector','线段的垂直平分线'],['Angle bisector','角平分线']],
+  ready:true,
+  links:[['sample-isosceles.html','等腰三角形'],['sample-right-triangle.html','直角三角形'],['sample-perp-bisector.html','垂直平分线'],['sample-angle-bisector.html','角平分线']]},
+ {k:'ch02',no:'02',cn:'Linear Inequalities and Systems',cz:'一元一次不等式与不等式组',p:7,
+  L:[['Inequalities','不等关系'],['Basic properties','不等式的基本性质'],['Solution sets','不等式的解集'],['Linear inequalities','一元一次不等式'],['Inequalities & functions','不等式与一次函数'],['Inequality systems','一元一次不等式组']],
+  ready:true,
+  links:[['sample-ineq-properties.html','不等式性质'],['sample-linear-inequality.html','一元一次不等式'],['sample-ineq-function.html','不等式与一次函数'],['sample-ineq-system.html','不等式组']]},
+ {k:'ch03',cn:'Translation and Rotation',cz:'图形的平移与旋转',p:5,
+  L:[['Translation','图形的平移'],['Rotation','图形的旋转'],['Central symmetry','中心对称'],['Pattern design','简单的图案设计']],ready:false},
+ {k:'ch04',cn:'Factorisation',cz:'因式分解',p:3,
+  L:[['Factorisation','因式分解'],['Common factor','提公因式法'],['Formulae','公式法']],ready:false},
+ {k:'ch05',cn:'Fractions and Fractional Equations',cz:'分式与分式方程',p:4,
+  L:[['Fractions','认识分式'],['Multiply & divide','分式的乘除法'],['Add & subtract','分式的加减法'],['Fractional equations','分式方程']],ready:false},
+ {k:'ch06',cn:'Parallelograms',cz:'平行四边形',p:4,
+  L:[['Parallelogram properties','平行四边形的性质'],['Parallelogram tests','平行四边形的判定'],['Midline of a triangle','三角形的中位线'],['Polygon angles','多边形的内角和与外角和']],ready:false},
 ];
 
-const UNITS=[
- {id:'u1',n:'Level 1',cn:'Real numbers and radicals',ch:['ch01','ch02'],q:10},
- {id:'u2',n:'Level 2',cn:'Linear functions and systems',ch:['ch04','ch05'],q:10},
- {id:'u3',n:'Level 3',cn:'Geometry and coordinates',ch:['ch03','ch07'],q:10},
- {id:'u4',n:'Level 4',cn:'Data Analysis',ch:['ch06'],q:10},
- {id:'fin',n:'Final challenge',cn:'All seven chapters mixed',ch:['ch01','ch02','ch03','ch04','ch05','ch06','ch07'],q:12},
-];
-
-const LVN=['Not started','Getting started','On the way','Almost there','Mastered'];
-const LVN_ZH=['没开始','刚起步','进行中','快掌握','已掌握'];
-const LVC=['#cbd5e1','#fb923c','#facc15','#4ade80','#15803d'];
-
-function loadState(c){
-  try{const raw=localStorage.getItem('bnu8_'+c.k+'_state');if(raw){const o=JSON.parse(raw);return {lv:o.lv||Array(c.L.length).fill(0),vw:o.vw||0,ok:o.ok||0,tot:o.tot||0,test:o.test||null,pct:o.pct||0};}}catch(e){}
-  return {lv:Array(c.L.length).fill(0),vw:0,ok:0,tot:0,test:null,pct:0};
+/* progress from the two ready chapters */
+function load(k){try{const raw=localStorage.getItem('bnu8_'+k+'_state');if(raw)return JSON.parse(raw);}catch(e){}return null;}
+const readyKeys=['ch01','ch02'];
+function doneCount(k){
+  const s=load(k);
+  if(!s||!s.lv)return 0;
+  return s.lv.filter(x=>x===4).length;
 }
-const ST=CH.map(loadState);
-const all=ST.flatMap(s=>s.lv);
-const chNo=c=>String(CH.indexOf(c)+1).padStart(2,'0');
-
-/* progress */
+const totalTopics=8;
 (function(){
- const done=all.filter(x=>x===4).length;
- document.getElementById('ovPct').textContent=Math.round(done/all.length*100)+'%';
- const vw=ST.reduce((a,s)=>a+s.vw,0);
- const ok=ST.reduce((a,s)=>a+s.ok,0),tot=ST.reduce((a,s)=>a+s.tot,0);
- const tests=ST.filter(s=>s.test&&s.test.ok/s.test.tot>=0.7).length;
- document.getElementById('ovBar').style.width=Math.round(done/all.length*100)+'%';
- const cnt=[0,0,0,0,0];all.forEach(x=>cnt[x]++);
- document.getElementById('lvBar').innerHTML=cnt.map((n,i)=>n?`<div style="width:${n/all.length*100}%;background:${LVC[i]}"></div>`:'').join('');
- document.getElementById('lvLegend').innerHTML=cnt.map((n,i)=>n?`<span><b style="color:${LVC[i]}">■</b> <span class="en">${LVN[i]}</span><span class="zh">${LVN_ZH[i]}</span> <b>${n}</b></span>`:'').join('');
- document.getElementById('stats').innerHTML=`
-  <div class="stat"><div class="v">${done}/${all.length}</div><div class="l"><span class="en">topics mastered</span><span class="zh">已掌握知识点</span></div></div>
-  <div class="stat"><div class="v">${vw}</div><div class="l"><span class="en">videos watched</span><span class="zh">已看视频</span></div></div>
-  <div class="stat"><div class="v">${tot?Math.round(ok/tot*100)+'%':'—'}</div><div class="l"><span class="en">practice accuracy (${ok}/${tot})</span><span class="zh">练习正确率（${ok}/${tot}）</span></div></div>
-  <div class="stat"><div class="v">${tests}/7</div><div class="l"><span class="en">chapter tests passed</span><span class="zh">已通过章末测</span></div></div>`;
- const last=localStorage.getItem('bnu8_last');
- const lc=CH.find(c=>c.k===last);
- document.getElementById('contLbl').innerHTML=lc?('<span class="en">Last: Chapter '+chNo(lc)+' · '+lc.cn+'</span><span class="zh">上次：第 '+chNo(lc)+' 章 · '+lc.cz+'</span>'):'<span class="en">Pick any chapter to start</span><span class="zh">选任意一章开始</span>';
- function goLast(){location.href=(lc?lc.k:'ch01')+'.html';}
- document.getElementById('cont').onclick=goLast;
- document.getElementById('heroStart').onclick=goLast;
- document.getElementById('quickStart').onclick=()=>{document.getElementById('chs').scrollIntoView({behavior:'smooth'});};
+  let done=0;
+  ['ch01','ch02'].forEach(k=>{const s=load(k);if(s&&s.lv)done+=s.lv.filter(x=>x===4).length;});
+  const p=Math.round(done/totalTopics*100);
+  document.getElementById('pct').textContent=p+'%';
+  document.getElementById('bar').style.width=p+'%';
+  const st=document.getElementById('stats');
+  st.innerHTML=`
+   <div class="stat"><div class="v">6</div><div class="l"><span class="en">chapters (Vol. 2)</span><span class="zh">册内章节数</span></div></div>
+   <div class="stat"><div class="v">2 / 6</div><div class="l"><span class="en">chapters ready</span><span class="zh">已可做章节</span></div></div>
+   <div class="stat"><div class="v">${done}/${totalTopics}</div><div class="l"><span class="en">topics mastered</span><span class="zh">已掌握知识点</span></div></div>
+   <div class="stat"><div class="v">${p}%</div><div class="l"><span class="en">overall progress</span><span class="zh">总进度</span></div></div>`;
 })();
 
-/* chapters */
-function go(k,isTest){location.href=k+'.html'+(isTest?'?go=test':'');}
+/* chapter list */
 document.getElementById('chs').innerHTML=CH.map((c,i)=>{
- const s=ST[i],pct=Math.round(s.pct*100);
- const kps=c.L.map(([id,name],j)=>`<span class="kp l${s.lv[j]}">${name}</span>`).join('');
- const t=s.test?`<span class="badge ${s.test.ok/s.test.tot>=0.7?'ok':'warn'}"><span class="en">test ${s.test.ok}/${s.test.tot}</span><span class="zh">自测 ${s.test.ok}/${s.test.tot}</span></span>`:'<span class="badge"><span class="en">Not tested yet</span><span class="zh">还没自测</span></span>';
- const m=s.lv.filter(x=>x===4).length;
- return `<div class="ch">
-  <div class="top"><div class="t"><span class="en">${c.cn}</span><span class="zh">${c.cz}</span></div><div class="no"><span class="en">Chapter ${chNo(c)}</span><span class="zh">第 ${chNo(c)} 章</span><br>${m}/${c.L.length} <span class="en">topics</span><span class="zh">知识点</span></div></div>
-  <div class="body">
-   <div class="pbar"><div style="width:${pct}%"></div></div>
-   <div class="ch-meta">${pct}% · <span class="en">video ${s.vw}/${c.v} · practice ${s.tot?s.ok+'/'+s.tot:'—'}</span><span class="zh">视频 ${s.vw}/${c.v} · 练习 ${s.tot?s.ok+'/'+s.tot:'—'}</span></div>
-   <div class="klist">${kps}</div>
-   <div class="mrow"><span>${t}</span><span>${c.p} <span class="en">periods</span><span class="zh">课时</span></span></div>
-   <div class="btns">
-    <button class="sm" onclick="go('${c.k}')"><span class="en">Go in →</span><span class="zh">进去 →</span></button>
-    <button class="ghost sm" onclick="go('${c.k}',1)"><span class="en">Chapter test →</span><span class="zh">章末自测 →</span></button>
+  const n=String(i+1).padStart(2,'0');
+  const s=load(c.k),lv=s&&s.lv? s.lv:[];
+  const topics=c.L.map((t,j)=>`<span class="tp ${lv[j]===4?'done':''}"><span class="en">${t[0]}</span><span class="zh">${t[1]}</span></span>`).join('');
+  const book=`<div class="booktag"><span class="ver">北师大版 · 八年级下册 · 第${i+1}章（共6章）</span><span class="en">BNU Grade 8 Volume 2 · ${c.p} periods</span></div>`;
+  let side;
+  if(c.ready){
+    const btns=c.links.map(l=>`<button class="ghost" onclick="location.href='${l[0]}'">${l[1]} →</button>`).join('');
+    side=`<span class="badge"><span class="en">Ready to study</span><span class="zh">可学习</span></span><div class="links">${btns}</div>`;
+  }else{
+    side=`<span class="badge soon"><span class="en">Being built</span><span class="zh">建设中</span></span>`;
+  }
+  return `<div class="ch">
+   <div class="num"><b>${n}</b><small><span class="en">CH</span><span class="zh">第</span></small></div>
+   <div class="main">
+    <div class="ttl"><span class="en">${c.cn}</span><span class="zh">${c.cz}</span></div>
+    ${book}
+    <div class="topics">${topics}</div>
    </div>
-  </div>
- </div>`;
+   <div class="side">${side}</div>
+  </div>`;
 }).join('');
 
-/* challenges table */
+/* start / continue */
 (function(){
- const key='bnu8_unit_state';let us={};try{us=JSON.parse(localStorage.getItem(key)||'{}');}catch(e){}
- document.querySelector('#ut tbody').innerHTML=UNITS.map(u=>{
-  const r=us[u.id],ok=r&&r.ok===u.q;
-  return `<tr><td><b>${u.n}</b><br><span style="font-size:12px;color:var(--muted)">${u.cn}</span></td>
-   <td>${u.q}</td><td><span class="badge ${ok?'ok':''}">${ok?('<span class="en">passed</span><span class="zh">已通过</span>'):('<span class="en">not passed</span><span class="zh">未通过</span>')}</span></td>
-   <td><button class="ghost sm" onclick="location.href='unittests.html?u=${u.id}'">→</button></td></tr>`;
- }).join('');
+  const last=localStorage.getItem('bnu8_last');
+  const label=document.getElementById('contBtn');
+  if(last){
+    label.innerHTML='<span class="en">▶ Continue</span><span class="zh">▶ 继续学习</span>';
+    label.onclick=()=>{location.href=last+'.html';};
+  }else{
+    label.onclick=()=>{document.getElementById('chs').scrollIntoView({behavior:'smooth'});};
+  }
+  document.getElementById('startBtn').onclick=()=>{
+    location.href='sample-isosceles.html';
+  };
 })();
 
 /* parent tools */
 const msg=document.getElementById('msg');
-function say(t,c){msg.style.display='block';msg.textContent=t;msg.style.borderColor=c||'var(--warn)';}
+function say(t){msg.style.display='block';msg.textContent=t;}
 document.getElementById('exp').onclick=()=>{
- const data={_v:1,_t:new Date().toISOString()};
- CH.forEach(c=>data['bnu8_'+c.k+'_state']=localStorage.getItem('bnu8_'+c.k+'_state'));
- ['bnu8_unit_state','bnu8_wrong','bnu8_last'].forEach(k=>data[k]=localStorage.getItem(k));
- const b=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(b);
- a.download='bnu8_progress_'+new Date().toISOString().slice(0,10)+'.json';a.click();
- say('Exported','var(--ok)');
+  const d={_v:1,_t:new Date().toISOString()};
+  ['ch01','ch02'].forEach(k=>d['bnu8_'+k+'_state']=localStorage.getItem('bnu8_'+k+'_state'));
+  ['bnu8_last','bnu8_lang','bnu8_theme'].forEach(k=>d[k]=localStorage.getItem(k));
+  const b=new Blob([JSON.stringify(d,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);
+  a.download='bnu8_progress_'+new Date().toISOString().slice(0,10)+'.json';a.click();
+  say('Exported / 已导出');
 };
 document.getElementById('impBtn').onclick=()=>{
- const f=document.getElementById('imp').files[0];
- if(!f){say('Choose a JSON file first','var(--err)');return;}
- const r=new FileReader();
- r.onload=()=>{try{const d=JSON.parse(r.result);Object.keys(d).forEach(k=>{if(k.indexOf('_')===0)return;if(d[k])localStorage.setItem(k,d[k]);});say('Imported, reloading','var(--ok)');setTimeout(()=>location.reload(),900);}catch(e){say('Could not read the file: '+e.message,'var(--err)');}};
- r.readAsText(f);
+  const f=document.getElementById('imp').files[0];
+  if(!f){say('Choose a JSON file / 请先选文件');return;}
+  const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);Object.keys(d).forEach(k=>{if(k[0]==='_')return;if(d[k])localStorage.setItem(k,d[k]);});say('Imported, reloading / 已导入，正在刷新');setTimeout(()=>location.reload(),900);}catch(e){say('Could not read the file / 文件读取失败');}};
+  r.readAsText(f);
 };
 document.getElementById('clr').onclick=()=>{
- if(!confirm('Clear all progress? Export a backup first, then confirm.'))return;
- CH.forEach(c=>localStorage.removeItem('bnu8_'+c.k+'_state'));
- ['bnu8_unit_state','bnu8_wrong','bnu8_last','bnu8_guide_dismissed'].forEach(k=>localStorage.removeItem(k));
- say('Cleared','var(--ok)');setTimeout(()=>location.reload(),800);
+  if(!confirm('Clear all progress? / 确定清除全部进度？'))return;
+  ['ch01','ch02'].forEach(k=>localStorage.removeItem('bnu8_'+k+'_state'));
+  ['bnu8_last'].forEach(k=>localStorage.removeItem(k));
+  say('Cleared / 已清除');setTimeout(()=>location.reload(),800);
 };
 
-/* welcome guide */
-(function(){
- const WKEY='bnu8_guide_dismissed';
- const el=document.getElementById('welcome');
- if(!el)return;
- function dismiss(){localStorage.setItem(WKEY,'1');el.style.display='none';addShowLink();}
- document.getElementById('welcomeClose').onclick=dismiss;
- function addShowLink(){
-  const h=document.getElementById('heroTitle');
-  if(h&&!document.getElementById('showGuideBtn')){
-   const a=document.createElement('button');a.id='showGuideBtn';a.className='show-guide';
-   a.textContent='Show guide';
-   a.onclick=()=>{el.style.display='block';a.remove();localStorage.removeItem(WKEY);};
-   h.appendChild(a);
-  }
- }
- if(localStorage.getItem(WKEY)==='1'){el.style.display='none';addShowLink();}
-})();
-
-/* language */
+/* language: separate lines, never inline */
 const LKEY='bnu8_lang';
 function getLang(){return localStorage.getItem(LKEY)||'en';}
 function setLang(l){localStorage.setItem(LKEY,l);applyLang();}
 function applyLang(){
- const l=getLang();
- document.body.className=(' '+document.body.className+' ').replace(/\s+lang-(en|mix|zh)\b/g,' ').trim();
- if(l==='mix'||l==='zh')document.body.classList.add('lang-'+l);
- document.querySelectorAll('.langseg button').forEach(b=>{b.classList.toggle('on',b.dataset.lang===l);});
+  const l=getLang();
+  document.body.className=document.body.className.replace(/\s*lang-(en|mix|zh)\b/g,'');
+  if(l!=='en')document.body.classList.add('lang-'+l);
+  document.querySelectorAll('.seg button[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
 }
 applyLang();
 
 /* theme */
-var TKEY='bnu8_theme';
+const TKEY='bnu8_theme';
 function getTheme(){try{return localStorage.getItem(TKEY)||'auto';}catch(e){return 'auto';}}
 function setTheme(t){try{localStorage.setItem(TKEY,t);}catch(e){}applyTheme();}
 function applyTheme(){
- var t=getTheme();
- document.documentElement.setAttribute('data-theme',t);
- var bs=document.querySelectorAll('.themseg button');
- for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',bs[i].getAttribute('data-theme')===t);}
+  const t=getTheme();
+  document.documentElement.setAttribute('data-theme',t);
+  document.querySelectorAll('.seg button[data-theme]').forEach(b=>b.classList.toggle('on',b.dataset.theme===t));
 }
 applyTheme();
-try{var mq=window.matchMedia('(prefers-color-scheme: dark)');if(mq&&mq.addEventListener){mq.addEventListener('change',function(){if(getTheme()==='auto')applyTheme();});}}catch(e){}
+try{const mq=window.matchMedia('(prefers-color-scheme:dark)');if(mq&&mq.addEventListener)mq.addEventListener('change',()=>{if(getTheme()==='auto')applyTheme();});}catch(e){}
 </script>
 </body>
 </html>
