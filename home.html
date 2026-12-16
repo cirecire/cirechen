@@ -1,333 +1,294 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>八年级下册数学 · 北师大版 · My learning map</title>
-<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('bnu8_theme')||'auto');}catch(e){}</script>
+<title>Grade 8 Mathematics · BNU Volume 2 · Course Home</title>
+<script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('bnu8_theme')||'auto')}catch(e){}</script>
 <link rel="stylesheet" href="theme.css">
 <style>
 :root{
-  --accent:#4F46E5; --accent-press:#3730A3; --tint:#eef2ff;
-  --bg:#f7f8fb; --card:#fff; --line:#e3e6ef; --ink:#111827; --muted:#4b5563;
-  --ok:#15803d; --ok-bg:#dcfce7; --err:#b91c1c; --warn:#92400e; --warn-bg:#fef3c7;
-  --r:14px; --shadow:0 4px 16px rgba(17,24,39,.06);
+  --kw-accent:#4F46E5; --kw-accent-soft:#eef2ff; --kw-accent-ink:#3730a3;
+  --kw-bg:#ffffff; --kw-card:#ffffff; --kw-line:#e6e8ef;
+  --kw-ink:#141824; --kw-muted:#5b6472;
+  --kw-ok:#15803d; --kw-ok-bg:#dcfce7;
+  --kw-shadow:0 1px 2px rgba(20,24,36,.04),0 8px 24px rgba(20,24,36,.05);
 }
-*{box-sizing:border-box;margin:0;padding:0}
 html[data-theme="dark"]{
-  --accent:#a5b4fc; --accent-press:#c7d2fe; --tint:#232c4a;
-  --bg:#0e1421; --card:#1a2333; --line:#2e3a4f; --ink:#f1f3f8; --muted:#c2cbd9;
-  --ok:#86efac; --ok-bg:#14532d; --err:#fca5a5; --warn:#fcd34d; --warn-bg:#78350f;
-  --shadow:0 4px 16px rgba(0,0,0,.3);
+  --kw-accent:#a5b4fc; --kw-accent-soft:#232c4a; --kw-accent-ink:#c7d2fe;
+  --kw-bg:#0d1420; --kw-card:#182233; --kw-line:#2b364a;
+  --kw-ink:#f2f5fa; --kw-muted:#aab6c9;
+  --kw-ok:#86efac; --kw-ok-bg:#14532d;
+  --kw-shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.28);
 }
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --accent:#a5b4fc; --accent-press:#c7d2fe; --tint:#232c4a;
-  --bg:#0e1421; --card:#1a2333; --line:#2e3a4f; --ink:#f1f3f8; --muted:#c2cbd9;
-  --ok:#86efac; --ok-bg:#14532d; --err:#fca5a5; --warn:#fcd34d; --warn-bg:#78350f;
-  --shadow:0 4px 16px rgba(0,0,0,.3);
+  --kw-accent:#a5b4fc; --kw-accent-soft:#232c4a; --kw-accent-ink:#c7d2fe;
+  --kw-bg:#0d1420; --kw-card:#182233; --kw-line:#2b364a;
+  --kw-ink:#f2f5fa; --kw-muted:#aab6c9;
+  --kw-ok:#86efac; --kw-ok-bg:#14532d;
+  --kw-shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.28);
 }}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased}
-.wrap{max-width:980px;margin:0 auto;padding:0 22px 70px}
-button{font-family:inherit;font-size:15px;font-weight:600;padding:11px 20px;border:none;border-radius:9px;background:var(--accent);color:#fff;cursor:pointer}
-html[data-theme="dark"] button{color:#0e1421}
-button.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
-html[data-theme="dark"] button.ghost{color:var(--accent)}
-button:hover{filter:brightness(.95)}
-a{color:var(--accent);text-decoration:none}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;background:var(--kw-bg);color:var(--kw-ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+.kw-wrap{max-width:1120px;margin:0 auto;padding:0 28px 60px}
+a{color:var(--kw-accent);text-decoration:none}
+button{font-family:inherit}
 
-/* ---------- top bar ---------- */
-.topnav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
-.brand .mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
-html[data-theme="dark"] .brand .mark{color:#0e1421}
-.brand .txt{font-size:17px;font-weight:800;line-height:1.25}
-.brand .txt small{display:block;font-size:14px;color:var(--muted);font-weight:600}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
-.seg button{background:transparent;color:var(--muted);font-size:14px;padding:8px 14px;border-radius:999px}
-.seg button.on{background:var(--accent);color:#fff;font-weight:700}
-html[data-theme="dark"] .seg button:not(.on){color:var(--muted)!important}
-html[data-theme="dark"] .seg button.on{color:#0e1421!important}
-.nav-right{display:flex;gap:9px;flex-wrap:wrap}
+/* ---------- thin top bar ---------- */
+.kw-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 0;flex-wrap:wrap;border-bottom:1px solid var(--kw-line)}
+.kw-brand{display:flex;align-items:center;gap:12px;color:var(--kw-ink);text-decoration:none}
+.kw-mark{width:40px;height:40px;border-radius:11px;background:var(--kw-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;flex:none}
+html[data-theme="dark"] .kw-mark{color:#0d1420}
+.kw-brand-txt{font-size:18px;font-weight:800;line-height:1.25}
+.kw-brand-txt small{display:block;font-size:14px;color:var(--kw-muted);font-weight:600;margin-top:2px}
+.kw-right{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kw-seg{display:inline-flex;background:var(--kw-card);border:1px solid var(--kw-line);border-radius:999px;padding:3px}
+.kw-seg button{background:transparent;color:var(--kw-muted);font-size:14px;font-weight:600;padding:7px 14px;border:none;border-radius:999px;cursor:pointer}
+.kw-seg button.on{background:var(--kw-accent);color:#fff;font-weight:700}
+html[data-theme="dark"] .kw-seg button.on{color:#0d1420}
+html[data-theme="dark"] .kw-seg button:not(.on){color:var(--kw-muted)!important}
 
-/* ---------- hero ---------- */
-.hero{padding:16px 0 30px;border-bottom:1px solid var(--line)}
-.book{display:inline-block;font-size:18px;font-weight:700;color:var(--accent);background:var(--tint);border-radius:8px;padding:6px 14px;margin-bottom:18px}
-html[data-theme="dark"] .book{color:#c7d2fe}
-.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.2;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
-.hero .lead{font-size:18px;line-height:1.75;color:var(--ink);max-width:720px}
-.hero .lead .zh{display:block;color:var(--muted);font-size:17px;margin-top:6px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.hero-actions button{font-size:17px;padding:14px 26px}
+/* ---------- course head ---------- */
+.kw-head{padding:44px 0 38px;border-bottom:1px solid var(--kw-line)}
+.kw-eyebrow{display:inline-block;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--kw-accent-ink);background:var(--kw-accent-soft);border-radius:8px;padding:7px 14px;margin-bottom:20px}
+html[data-theme="dark"] .kw-eyebrow{color:var(--kw-accent-ink)}
+.kw-head h1{color:var(--kw-ink);font-size:clamp(34px,5.4vw,52px);line-height:1.14;font-weight:800;letter-spacing:-.025em;margin-bottom:6px}
+.kw-head h1 .zh{color:var(--kw-accent-ink)}
+html[data-theme="dark"] .kw-head h1 .zh{color:var(--kw-accent-ink)}
+.kw-head .desc{font-size:18px;line-height:1.75;color:var(--kw-muted);max-width:730px;margin-top:14px}
+.kw-head .desc .zh{color:var(--kw-muted)}
+.kw-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+body .kw-btn{font-size:16px;font-weight:700;padding:13px 26px;border:none;border-radius:11px;background:var(--kw-accent);color:#fff;cursor:pointer}
+html[data-theme="dark"] .kw-btn{color:#0d1420}
+body .kw-btn.ghost{background:transparent;color:var(--kw-accent);border:1.5px solid var(--kw-accent)}
+html[data-theme="dark"] .kw-btn.ghost{color:var(--kw-accent)}
+.kw-btn:hover{filter:brightness(.96)}
 
-/* ---------- progress ---------- */
-.overall{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin:24px 0 8px;box-shadow:var(--shadow)}
-.overall .big{font-size:34px;font-weight:800;color:var(--accent);line-height:1}
-.overall .col{flex:1;min-width:200px}
-.overall .track{height:10px;background:var(--tint);border-radius:6px;overflow:hidden}
-.overall .track div{height:100%;background:var(--accent);border-radius:6px;transition:width .4s}
-.overall .cap{font-size:14px;color:var(--muted);margin-top:8px}
+/* ---------- section bar ---------- */
+.kw-secbar{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:36px 0 18px;flex-wrap:wrap}
+.kw-secbar h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+.kw-secbar .count{font-size:15px;color:var(--kw-muted);font-weight:600}
 
-/* ---------- section title ---------- */
-h2{font-size:24px;font-weight:800;margin:38px 0 6px;letter-spacing:-.01em}
-h2 .sub{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:4px}
+/* ---------- course wall: unit cards ---------- */
+.kw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:960px){.kw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.kw-grid{grid-template-columns:1fr}}
+.kw-card{background:var(--kw-card);border:1px solid var(--kw-line);border-radius:18px;padding:22px 22px 20px;box-shadow:var(--kw-shadow);display:flex;flex-direction:column;transition:transform .16s ease,box-shadow .16s ease}
+.kw-card:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(20,24,36,.1)}
+html[data-theme="dark"] .kw-card:hover{box-shadow:0 14px 36px rgba(0,0,0,.4)}
+.kw-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.kw-no{display:flex;align-items:center;gap:10px}
+.kw-no b{font-size:42px;font-weight:800;line-height:1;letter-spacing:-.03em;color:var(--kw-accent-ink)}
+html[data-theme="dark"] .kw-no b{color:var(--kw-accent-ink)}
+.kw-no small{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--kw-muted);text-transform:uppercase;line-height:1.3}
+.kw-ring{position:relative;width:54px;height:54px;flex:none}
+.kw-ring svg{width:54px;height:54px;transform:rotate(-90deg)}
+.kw-ring .track{fill:none;stroke:var(--kw-accent-soft);stroke-width:6}
+.kw-ring .arc{fill:none;stroke:var(--kw-accent);stroke-width:6;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.kw-ring .pct{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--kw-accent-ink)}
+html[data-theme="dark"] .kw-ring .pct{color:var(--kw-accent-ink)}
+.kw-title{font-size:22px;font-weight:800;line-height:1.3;letter-spacing:-.01em;min-height:58px}
+.kw-title .en{display:block}
+.kw-title .zh{display:block;font-size:19px;color:var(--kw-accent-ink);margin-top:2px}
+html[data-theme="dark"] .kw-title .zh{color:var(--kw-accent-ink)}
+.kw-book{font-size:15px;font-weight:700;color:var(--kw-muted);margin:12px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--kw-line)}
+.kw-lessons{list-style:none;display:flex;flex-direction:column;gap:2px;flex:1}
+.kw-lessons li a{display:flex;flex-direction:column;gap:1px;padding:8px 10px;border-radius:9px;color:var(--kw-ink);transition:background .14s}
+.kw-lessons li a:hover{background:var(--kw-accent-soft)}
+.kw-lessons li a.locked{color:var(--kw-muted);cursor:default}
+.kw-lessons li a.locked:hover{background:transparent}
+.kw-lessons .le{font-size:15px;font-weight:600;line-height:1.35}
+.kw-lessons .lz{font-size:13px;color:var(--kw-muted);line-height:1.35}
+.kw-lessons .arrow{color:var(--kw-accent);font-weight:800}
+.kw-card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--kw-line)}
+.kw-badge{font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--kw-ok-bg);color:var(--kw-ok)}
+.kw-badge.soon{background:var(--kw-accent-soft);color:var(--kw-accent-ink)}
+html[data-theme="dark"] .kw-badge.soon{color:var(--kw-accent-ink)}
+.kw-periods{font-size:13px;color:var(--kw-muted);font-weight:600}
 
-/* ---------- chapter list (linear, numbered) ---------- */
-.chapters{display:flex;flex-direction:column;gap:14px;margin-top:18px}
-.ch{display:flex;gap:20px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
-.ch .num{flex:none;width:62px;height:62px;border-radius:14px;background:var(--tint);color:var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
-html[data-theme="dark"] .ch .num{color:#c7d2fe}
-.ch .num b{font-size:28px;letter-spacing:-.02em}
-.ch .num small{font-size:11px;font-weight:700;margin-top:3px;opacity:.85}
-.ch .main{flex:1;min-width:0}
-.ch .ttl{font-size:21px;font-weight:800;line-height:1.35}
-.ch .ttl .en{display:block}
-.ch .ttl .zh{display:block;color:var(--accent);font-size:19px;margin-top:2px}
-html[data-theme="dark"] .ch .ttl .zh{color:#c7d2fe}
-.ch .booktag{font-size:15px;color:var(--muted);margin:6px 0 12px}
-.ch .booktag .ver{display:block;font-size:16px;font-weight:700;color:var(--accent)}
-html[data-theme="dark"] .ch .booktag .ver{color:#c7d2fe}
-.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.tp{font-size:14px;padding:5px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
-.tp.done{background:var(--ok-bg);color:var(--ok);font-weight:600;border-color:transparent}
-.ch .side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:10px;min-width:150px}
-.badge{font-size:14px;font-weight:700;padding:5px 12px;border-radius:8px;background:var(--ok-bg);color:var(--ok)}
-.badge.soon{background:var(--tint);color:var(--accent)}
-html[data-theme="dark"] .badge.soon{color:#c7d2fe}
-.ch .side button{font-size:14px;padding:10px 16px;white-space:nowrap}
-.ch .side .links{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.ch .side .links button{font-size:13px;padding:8px 11px}
+/* ---------- footer ---------- */
+.kw-foot{margin-top:44px;padding-top:22px;border-top:1px solid var(--kw-line);text-align:center;color:var(--kw-muted);font-size:14px;line-height:1.9}
+.kw-backup{margin:0 auto 20px;max-width:640px;text-align:left;background:var(--kw-card);border:1px solid var(--kw-line);border-radius:12px;padding:12px 18px}
+.kw-backup summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--kw-muted)}
+.kw-backup .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.kw-backup button{font-size:13px;font-weight:700;padding:8px 14px;border:1.5px solid var(--kw-accent);border-radius:9px;background:transparent;color:var(--kw-accent);cursor:pointer}
+html[data-theme="dark"] .kw-backup button{color:var(--kw-accent)}
+.kw-backup input[type=file]{font-size:13px;max-width:210px;color:var(--kw-muted)}
+#kwmsg{font-size:13px;color:var(--kw-muted);margin-top:8px}
 
-@media(max-width:720px){
-  .ch{flex-wrap:wrap;gap:14px}
-  .ch .side{width:100%;align-items:flex-start}
-  .ch .side .links{justify-content:flex-start}
-}
-
-/* ---------- lower band ---------- */
-.lower{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:38px}
-@media(max-width:820px){.lower{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow)}
-.card h3{font-size:18px;font-weight:800;margin-bottom:14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:12px}
-.stat .v{font-size:22px;font-weight:800;color:var(--accent)}
-.stat .l{font-size:13px;color:var(--muted);margin-top:2px}
-details.parents{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 22px}
-details.parents summary{cursor:pointer;font-size:17px;font-weight:700;color:var(--ink)}
-details.parents p{font-size:15px;color:var(--muted);line-height:1.7;margin:12px 0}
-details.parents .toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-details.parents input[type=file]{font-size:14px;max-width:200px}
-#msg{font-size:14px;color:var(--muted);margin-top:10px}
-footer{text-align:center;font-size:14px;color:var(--muted);margin-top:46px;line-height:1.9}
-
-/* ---------- language tiers: ALWAYS on separate lines ---------- */
+/* ---------- language layers: separate lines ---------- */
 .en{display:block}
-.zh{display:none;color:var(--muted)}
-body.lang-mix .zh{display:block;font-size:.88em;margin-top:3px}
-body.lang-zh .zh{display:block;font-size:1em;color:var(--ink);margin-top:0}
-body.lang-zh .en{display:block;font-size:.85em;color:var(--muted);margin-top:4px}
-/* language selector labels stay compact */
-.seg .en,.seg .zh{display:inline;font-size:inherit;margin:0;color:inherit}
+.zh{display:none}
+body.lang-mix .zh{display:block;font-size:.9em;margin-top:2px}
+body.lang-zh .en{display:block;font-size:.88em;color:var(--kw-muted);margin-top:3px}
+body.lang-zh .zh{display:block;font-size:1em;color:var(--kw-ink);margin-top:0}
+.kw-seg .en,.kw-seg .zh{display:inline;font-size:inherit;margin:0;color:inherit}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="kw-wrap">
 
-<nav class="topnav">
-  <a class="brand" href="index.html">
-    <span class="mark">数</span>
-    <span class="txt"><span class="en">Grade 8 Mathematics</span><span class="zh">八年级数学</span><small>北师大版 · 八年级下册 · BNU Edition</small></span>
+<nav class="kw-nav">
+  <a class="kw-brand" href="index.html">
+    <span class="kw-mark">数</span>
+    <span class="kw-brand-txt">
+      <span class="en">Grade 8 Mathematics</span><span class="zh">八年级数学</span>
+      <small>北师大版 · 八年级下册 · BNU Edition</small>
+    </span>
   </a>
-  <div class="nav-right">
-    <span class="seg" title="Language">
+  <div class="kw-right">
+    <span class="kw-seg" title="Language">
       <button data-lang="en" onclick="setLang('en')">English</button>
       <button data-lang="mix" onclick="setLang('mix')">中英</button>
       <button data-lang="zh" onclick="setLang('zh')">中文</button>
     </span>
-    <span class="seg" title="Theme">
-      <button data-theme="light" onclick="setTheme('light')">☀ 日间</button>
-      <button data-theme="dark" onclick="setTheme('dark')">☾ 夜间</button>
-      <button data-theme="auto" onclick="setTheme('auto')">◐ 自动</button>
+    <span class="kw-seg" title="Theme">
+      <button data-theme="light" onclick="setTheme('light')">☀</button>
+      <button data-theme="dark" onclick="setTheme('dark')">☾</button>
+      <button data-theme="auto" onclick="setTheme('auto')">◐</button>
     </span>
   </div>
 </nav>
 
-<section class="hero">
-  <span class="book">北师大版 · 数学 · 八年级下册 · BNU Grade 8, Volume 2</span>
-  <h1><span class="en">Learn it in English.<br>Know it in Chinese.</span><span class="zh">用英文学，<br>用中文想明白。</span></h1>
-  <p class="lead">
-    <span class="en">This site follows the BNU Grade 8 Volume 2 textbook, chapter by chapter. Each topic pairs a short English Khan Academy video with bilingual practice — you learn in English without losing the Chinese logic you already have.</span>
-    <span class="zh">本网站按北师大版八年级下册课本的章节顺序走。每个知识点配一段可汗学院英文短视频和中英双语练习——用英文学，但不丢掉你已经熟悉的中文逻辑。</span>
+<div class="kw-head">
+  <span class="kw-eyebrow">北师大版 · 数学 · 八年级下册 &nbsp;|&nbsp; BNU Grade 8 · Volume 2</span>
+  <h1>
+    <span class="en">Learn it in English.<br>Know it in Chinese.</span>
+    <span class="zh">用英文学，<br>用中文想明白。</span>
+  </h1>
+  <p class="desc">
+    <span class="en">Six chapters, in textbook order. Each point pairs a short English video with bilingual practice — pick a chapter below and start.</span>
+    <span class="zh">六章，按课本顺序走。每个知识点配一段英文短视频和中英双语练习——从下面选一章开始。</span>
   </p>
-  <div class="hero-actions">
-    <button id="startBtn"><span class="en">▶ Start with Chapter 1</span><span class="zh">▶ 从第一章开始</span></button>
-    <button class="ghost" id="contBtn"><span class="en">▶ Continue where I left off</span><span class="zh">▶ 接着上次继续</span></button>
-  </div>
-</section>
-
-<div class="overall">
-  <div class="big" id="pct">0%</div>
-  <div class="col">
-    <div class="track"><div id="bar" style="width:0%"></div></div>
-    <div class="cap"><span class="en">Overall progress · chapters 1–2 are ready to study</span><span class="zh">总进度 · 第一、二章已可学习</span></div>
+  <div class="kw-cta">
+    <button class="kw-btn" id="kwStart"><span class="en">▶ Start Chapter 1</span><span class="zh">▶ 从第一章开始</span></button>
+    <button class="kw-btn ghost" id="kwContinue"><span class="en">Continue learning →</span><span class="zh">继续学习 →</span></button>
   </div>
 </div>
 
-<h2><span class="en">Chapters</span><span class="zh">章节目录</span>
-  <span class="sub"><span class="en">BNU Grade 8, Volume 2 — six chapters, in textbook order</span><span class="zh">北师大版 八年级下册 —— 六章，按课本顺序排列</span></span>
-</h2>
-<div class="chapters" id="chs"></div>
+<div class="kw-secbar">
+  <h2><span class="en">Course contents</span><span class="zh">课程内容</span></h2>
+  <span class="count"><span class="en">6 units · 2 ready to study</span><span class="zh">6 个单元 · 2 个已可学习</span></span>
+</div>
+<div class="kw-grid" id="kwGrid"></div>
 
-<div class="lower">
-  <div class="card">
-    <h3><span class="en">At a glance</span><span class="zh">数据一览</span></h3>
-    <div class="stats" id="stats"></div>
-  </div>
-  <div class="card">
-    <h3><span class="en">How it works</span><span class="zh">这个网站怎么用</span></h3>
-    <p style="font-size:16px;line-height:1.8">
-      <span class="en">1 · Pick a chapter. 2. Watch a short video and do a few questions. 3. Get five right in a row and the topic is marked mastered.</span>
-      <span class="zh">1 · 选一章。2. 看一小段视频，做几道题。3. 连对五题，这个知识点就算掌握。</span>
+<footer class="kw-foot">
+  <details class="kw-backup">
+    <summary>🛠 <span class="en">Progress backup (export / import)</span><span class="zh">进度备份（导出 / 导入）</span></summary>
+    <div class="row">
+      <button id="kwExp"><span class="en">⬇ Export</span><span class="zh">⬇ 导出</span></button>
+      <input type="file" id="kwImp" accept="application/json">
+      <button id="kwImpBtn"><span class="en">⬆ Import</span><span class="zh">⬆ 导入</span></button>
+      <button id="kwClr"><span class="en">Clear all</span><span class="zh">清除进度</span></button>
     </div>
+    <div id="kwmsg"></div>
+  </details>
+  <div>
+    <span class="en">Videos: Khan Academy · CC BY-NC-SA · For personal study only</span>
+    <span class="zh">视频来自 Khan Academy · CC BY-NC-SA · 仅作个人学习用</span>
   </div>
-</div>
-
-<details class="parents">
-  <summary>🛠 <span class="en">Parent tools — progress backup</span><span class="zh">家长工具——进度备份</span></summary>
-  <p><span class="en">Progress is saved in this browser on this computer. Export a backup now and then; import it on a new device. Otherwise leave this alone.</span><span class="zh">进度存在这台电脑的浏览器里。隔一阵导出备份一次，换设备时导入。平常不用动它。</span></p>
-  <div class="toolbar">
-    <button class="ghost" id="exp"><span class="en">⬇ Export</span><span class="zh">⬇ 导出进度</span></button>
-    <input type="file" id="imp" accept="application/json">
-    <button class="ghost" id="impBtn"><span class="en">⬆ Import</span><span class="zh">⬆ 导入</span></button>
-    <button class="ghost" id="clr" style="color:var(--err)"><span class="en">Clear all</span><span class="zh">清除全部进度</span></button>
-  </div>
-  <div id="msg" style="display:none"></div>
-</details>
-
-<footer>
-  <span class="en">Video content from Khan Academy · CC BY-NC-SA · For personal study only</span>
-  <span class="zh">视频内容来自 Khan Academy · CC BY-NC-SA · 本站仅作个人学习用</span>
 </footer>
 </div>
 
 <script>
-/* 北师大版 八年级下册 六章 — 依据教材目录 PDF 核实 */
+/* 北师大版 八年级下册 · 六章 — 依据教材 PDF 目录核实 */
 const CH=[
- {k:'ch01',no:'01',cn:'Proofs about Triangles',cz:'三角形的证明',p:4,
-  L:[['Isosceles triangles','等腰三角形'],['Right triangles','直角三角形'],['Perpendicular bisector','线段的垂直平分线'],['Angle bisector','角平分线']],
-  ready:true,
-  links:[['sample-isosceles.html','等腰三角形'],['sample-right-triangle.html','直角三角形'],['sample-perp-bisector.html','垂直平分线'],['sample-angle-bisector.html','角平分线']]},
- {k:'ch02',no:'02',cn:'Linear Inequalities and Systems',cz:'一元一次不等式与不等式组',p:7,
-  L:[['Inequalities','不等关系'],['Basic properties','不等式的基本性质'],['Solution sets','不等式的解集'],['Linear inequalities','一元一次不等式'],['Inequalities & functions','不等式与一次函数'],['Inequality systems','一元一次不等式组']],
-  ready:true,
-  links:[['sample-ineq-properties.html','不等式性质'],['sample-linear-inequality.html','一元一次不等式'],['sample-ineq-function.html','不等式与一次函数'],['sample-ineq-system.html','不等式组']]},
- {k:'ch03',cn:'Translation and Rotation',cz:'图形的平移与旋转',p:5,
-  L:[['Translation','图形的平移'],['Rotation','图形的旋转'],['Central symmetry','中心对称'],['Pattern design','简单的图案设计']],ready:false},
- {k:'ch04',cn:'Factorisation',cz:'因式分解',p:3,
-  L:[['Factorisation','因式分解'],['Common factor','提公因式法'],['Formulae','公式法']],ready:false},
- {k:'ch05',cn:'Fractions and Fractional Equations',cz:'分式与分式方程',p:4,
-  L:[['Fractions','认识分式'],['Multiply & divide','分式的乘除法'],['Add & subtract','分式的加减法'],['Fractional equations','分式方程']],ready:false},
- {k:'ch06',cn:'Parallelograms',cz:'平行四边形',p:4,
-  L:[['Parallelogram properties','平行四边形的性质'],['Parallelogram tests','平行四边形的判定'],['Midline of a triangle','三角形的中位线'],['Polygon angles','多边形的内角和与外角和']],ready:false},
+ {k:'ch01',no:'01',en:'Proofs about Triangles',zh:'三角形的证明',periods:4,ready:true,
+  L:[
+   ['Isosceles triangles','等腰三角形','sample-isosceles.html'],
+   ['Right triangles','直角三角形','sample-right-triangle.html'],
+   ['Perpendicular bisector','线段的垂直平分线','sample-perp-bisector.html'],
+   ['Angle bisector','角平分线','sample-angle-bisector.html'],
+   ['Triangle angle sum','三角形内角和','sample-angle-sum.html']
+  ]},
+ {k:'ch02',no:'02',en:'Linear Inequalities & Systems',zh:'一元一次不等式与不等式组',periods:7,ready:true,
+  L:[
+   ['Inequalities & properties','不等关系与不等式性质','sample-ineq-properties.html'],
+   ['Linear inequalities','一元一次不等式','sample-linear-inequality.html'],
+   ['Inequalities & functions','不等式与一次函数','sample-ineq-function.html'],
+   ['Inequality systems','一元一次不等式组','sample-ineq-system.html']
+  ]},
+ {k:'ch03',no:'03',en:'Translation & Rotation',zh:'图形的平移与旋转',periods:5,ready:false,
+  L:[['Translation','图形的平移'],['Rotation','图形的旋转'],['Central symmetry','中心对称'],['Pattern design','简单的图案设计']]},
+ {k:'ch04',no:'04',en:'Factorisation',zh:'因式分解',periods:3,ready:false,
+  L:[['Factorisation','因式分解'],['Common factor','提公因式法'],['Formulae','公式法']]},
+ {k:'ch05',no:'05',en:'Fractions & Fractional Equations',zh:'分式与分式方程',periods:4,ready:false,
+  L:[['Fractions','认识分式'],['Multiply & divide','分式的乘除法'],['Add & subtract','分式的加减法'],['Fractional equations','分式方程']]},
+ {k:'ch06',no:'06',en:'Parallelograms',zh:'平行四边形',periods:4,ready:false,
+  L:[['Parallelogram properties','平行四边形的性质'],['Parallelogram tests','平行四边形的判定'],['Triangle midline','三角形的中位线'],['Polygon angles','多边形内角和与外角和']]},
 ];
 
-/* progress from the two ready chapters */
-function load(k){try{const raw=localStorage.getItem('bnu8_'+k+'_state');if(raw)return JSON.parse(raw);}catch(e){}return null;}
-const readyKeys=['ch01','ch02'];
-function doneCount(k){
-  const s=load(k);
-  if(!s||!s.lv)return 0;
-  return s.lv.filter(x=>x===4).length;
+function load(k){try{const r=localStorage.getItem('bnu8_'+k+'_state');if(r)return JSON.parse(r);}catch(e){}return null;}
+const C=2*Math.PI*23; /* ring circumference, r=23 */
+function ring(k,total){
+  const s=load(k);let done=0;
+  if(s&&s.lv)done=s.lv.filter(x=>x===4).length;
+  if(done>total)done=total;
+  const pct=total?Math.round(done/total*100):0;
+  return {done,total,pct,off:C*(1-pct/100)};
 }
-const totalTopics=8;
-(function(){
-  let done=0;
-  ['ch01','ch02'].forEach(k=>{const s=load(k);if(s&&s.lv)done+=s.lv.filter(x=>x===4).length;});
-  const p=Math.round(done/totalTopics*100);
-  document.getElementById('pct').textContent=p+'%';
-  document.getElementById('bar').style.width=p+'%';
-  const st=document.getElementById('stats');
-  st.innerHTML=`
-   <div class="stat"><div class="v">6</div><div class="l"><span class="en">chapters (Vol. 2)</span><span class="zh">册内章节数</span></div></div>
-   <div class="stat"><div class="v">2 / 6</div><div class="l"><span class="en">chapters ready</span><span class="zh">已可做章节</span></div></div>
-   <div class="stat"><div class="v">${done}/${totalTopics}</div><div class="l"><span class="en">topics mastered</span><span class="zh">已掌握知识点</span></div></div>
-   <div class="stat"><div class="v">${p}%</div><div class="l"><span class="en">overall progress</span><span class="zh">总进度</span></div></div>`;
-})();
 
-/* chapter list */
-document.getElementById('chs').innerHTML=CH.map((c,i)=>{
-  const n=String(i+1).padStart(2,'0');
-  const s=load(c.k),lv=s&&s.lv? s.lv:[];
-  const topics=c.L.map((t,j)=>`<span class="tp ${lv[j]===4?'done':''}"><span class="en">${t[0]}</span><span class="zh">${t[1]}</span></span>`).join('');
-  const book=`<div class="booktag"><span class="ver">北师大版 · 八年级下册 · 第${i+1}章（共6章）</span><span class="en">BNU Grade 8 Volume 2 · ${c.p} periods</span></div>`;
-  let side;
-  if(c.ready){
-    const btns=c.links.map(l=>`<button class="ghost" onclick="location.href='${l[0]}'">${l[1]} →</button>`).join('');
-    side=`<span class="badge"><span class="en">Ready to study</span><span class="zh">可学习</span></span><div class="links">${btns}</div>`;
-  }else{
-    side=`<span class="badge soon"><span class="en">Being built</span><span class="zh">建设中</span></span>`;
-  }
-  return `<div class="ch">
-   <div class="num"><b>${n}</b><small><span class="en">CH</span><span class="zh">第</span></small></div>
-   <div class="main">
-    <div class="ttl"><span class="en">${c.cn}</span><span class="zh">${c.cz}</span></div>
-    ${book}
-    <div class="topics">${topics}</div>
+document.getElementById('kwGrid').innerHTML=CH.map((c,i)=>{
+  const r=ring(c.k,c.L.length);
+  const rows=c.L.map(t=>{
+    if(c.ready&&t[2])return `<li><a href="${t[2]}"><span class="le">${t[0]} <span class="arrow">→</span></span><span class="lz">${t[1]}</span></a></li>`;
+    return `<li><a class="locked"><span class="le">${t[0]}</span><span class="lz">${t[1]}</span></a></li>`;
+  }).join('');
+  const badge=c.ready
+    ? `<span class="kw-badge"><span class="en">Ready</span><span class="zh">可学习</span></span>`
+    : `<span class="kw-badge soon"><span class="en">Coming soon</span><span class="zh">建设中</span></span>`;
+  return `<article class="kw-card">
+   <div class="kw-card-top">
+     <div class="kw-no"><b>${c.no}</b><small><span class="en">UNIT</span><span class="zh">第 ${i+1} 章</span></small></div>
+     <div class="kw-ring">
+       <svg viewBox="0 0 54 54"><circle class="track" cx="27" cy="27" r="23"/><circle class="arc" cx="27" cy="27" r="23" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${r.off.toFixed(1)}"/></svg>
+       <div class="pct">${r.pct}%</div>
+     </div>
    </div>
-   <div class="side">${side}</div>
-  </div>`;
+   <div class="kw-title"><span class="en">${c.en}</span><span class="zh">${c.zh}</span></div>
+   <div class="kw-book">北师大版 · 八年级下册 · 第 ${i+1} 章（共 6 章）</div>
+   <ul class="kw-lessons">${rows}</ul>
+   <div class="kw-card-foot">${badge}<span class="kw-periods"><span class="en">${c.periods} periods</span><span class="zh">${c.periods} 课时</span></span></div>
+  </article>`;
 }).join('');
 
 /* start / continue */
+document.getElementById('kwStart').onclick=()=>{location.href='sample-isosceles.html';};
 (function(){
+  const b=document.getElementById('kwContinue');
   const last=localStorage.getItem('bnu8_last');
-  const label=document.getElementById('contBtn');
-  if(last){
-    label.innerHTML='<span class="en">▶ Continue</span><span class="zh">▶ 继续学习</span>';
-    label.onclick=()=>{location.href=last+'.html';};
-  }else{
-    label.onclick=()=>{document.getElementById('chs').scrollIntoView({behavior:'smooth'});};
-  }
-  document.getElementById('startBtn').onclick=()=>{
-    location.href='sample-isosceles.html';
-  };
+  b.onclick=()=>{location.href=(last&&/^sample-[\w-]+\.html$/.test(last))?last:'sample-isosceles.html';};
 })();
 
-/* parent tools */
-const msg=document.getElementById('msg');
-function say(t){msg.style.display='block';msg.textContent=t;}
-document.getElementById('exp').onclick=()=>{
+/* progress backup */
+const m=document.getElementById('kwmsg');
+function say(t){m.style.display='block';m.textContent=t;}
+document.getElementById('kwExp').onclick=()=>{
   const d={_v:1,_t:new Date().toISOString()};
   ['ch01','ch02'].forEach(k=>d['bnu8_'+k+'_state']=localStorage.getItem('bnu8_'+k+'_state'));
   ['bnu8_last','bnu8_lang','bnu8_theme'].forEach(k=>d[k]=localStorage.getItem(k));
-  const b=new Blob([JSON.stringify(d,null,1)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);
-  a.download='bnu8_progress_'+new Date().toISOString().slice(0,10)+'.json';a.click();
-  say('Exported / 已导出');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'}));
+  a.download='bnu8_progress_'+new Date().toISOString().slice(0,10)+'.json';a.click();say('Exported / 已导出');
 };
-document.getElementById('impBtn').onclick=()=>{
-  const f=document.getElementById('imp').files[0];
-  if(!f){say('Choose a JSON file / 请先选文件');return;}
-  const r=new FileReader();
-  r.onload=()=>{try{const d=JSON.parse(r.result);Object.keys(d).forEach(k=>{if(k[0]==='_')return;if(d[k])localStorage.setItem(k,d[k]);});say('Imported, reloading / 已导入，正在刷新');setTimeout(()=>location.reload(),900);}catch(e){say('Could not read the file / 文件读取失败');}};
-  r.readAsText(f);
+document.getElementById('kwImpBtn').onclick=()=>{
+  const f=document.getElementById('kwImp').files[0];if(!f){say('Choose a JSON file / 请先选文件');return;}
+  const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);Object.keys(d).forEach(k=>{if(k[0]!=='_'&&d[k])localStorage.setItem(k,d[k]);});say('Imported, reloading / 已导入，正在刷新');setTimeout(()=>location.reload(),900);}catch(e){say('Could not read / 读取失败');}};r.readAsText(f);
 };
-document.getElementById('clr').onclick=()=>{
+document.getElementById('kwClr').onclick=()=>{
   if(!confirm('Clear all progress? / 确定清除全部进度？'))return;
   ['ch01','ch02'].forEach(k=>localStorage.removeItem('bnu8_'+k+'_state'));
-  ['bnu8_last'].forEach(k=>localStorage.removeItem(k));
-  say('Cleared / 已清除');setTimeout(()=>location.reload(),800);
+  localStorage.removeItem('bnu8_last');say('Cleared / 已清除');setTimeout(()=>location.reload(),800);
 };
 
-/* language: separate lines, never inline */
+/* language */
 const LKEY='bnu8_lang';
-function getLang(){return localStorage.getItem(LKEY)||'en';}
-function setLang(l){localStorage.setItem(LKEY,l);applyLang();}
+function getLang(){try{return localStorage.getItem(LKEY)||'en';}catch(e){return 'en';}}
+function setLang(l){try{localStorage.setItem(LKEY,l);}catch(e){}applyLang();}
 function applyLang(){
   const l=getLang();
   document.body.className=document.body.className.replace(/\s*lang-(en|mix|zh)\b/g,'');
   if(l!=='en')document.body.classList.add('lang-'+l);
-  document.querySelectorAll('.seg button[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  document.querySelectorAll('.kw-seg button[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
 }
 applyLang();
 
@@ -336,9 +297,8 @@ const TKEY='bnu8_theme';
 function getTheme(){try{return localStorage.getItem(TKEY)||'auto';}catch(e){return 'auto';}}
 function setTheme(t){try{localStorage.setItem(TKEY,t);}catch(e){}applyTheme();}
 function applyTheme(){
-  const t=getTheme();
-  document.documentElement.setAttribute('data-theme',t);
-  document.querySelectorAll('.seg button[data-theme]').forEach(b=>b.classList.toggle('on',b.dataset.theme===t));
+  const t=getTheme();document.documentElement.setAttribute('data-theme',t);
+  document.querySelectorAll('.kw-seg button[data-theme]').forEach(b=>b.classList.toggle('on',b.dataset.theme===t));
 }
 applyTheme();
 try{const mq=window.matchMedia('(prefers-color-scheme:dark)');if(mq&&mq.addEventListener)mq.addEventListener('change',()=>{if(getTheme()==='auto')applyTheme();});}catch(e){}
