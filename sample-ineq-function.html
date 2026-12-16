@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>2.3 一元一次不等式与一次函数 · Inequalities & functions</title>
+<style>
+/* 鲜艳活力版：可汗的秩序与大圆角 + GTA6 日落暖色/霓虹青紫的多点点缀。给初高中生，抓眼但不做成夜店。 */
+:root{
+ --page:#F5F7FE;--card:#FFFFFF;--soft:#EDF2FF;
+ --ink:#1A1F36;--ink2:#59637E;--ink3:#8A94AD;
+ --accent:#2F6BFF;--accent-deep:#3730A3;--accent-soft:#E7EEFF;
+ --g1:#4F46E5;--g2:#2563EB;--g3:#0EA5E9;              /* 标题蓝紫渐变 */
+ --orange:#FF6A3D;--pink:#F5328B;--purple:#7C3AED;--teal:#0BB5A6;--gold:#F5A800; /* 多巴胺点缀 */
+ --line:#E3E9F6;--line2:#CCD5EA;
+ --ok:#0E9F6E;--err:#E5342B;--warn:#C97A00;
+ --shadow:0 6px 24px rgba(49,46,129,.08);
+}
+[data-theme=dark]{
+ --page:#12102A;--card:#1C1A38;--soft:#26224A;
+ --ink:#F5F3FF;--ink2:#BCB6DB;--ink3:#8D87B5;
+ --accent:#8A99FF;--accent-deep:#CFC3FF;--accent-soft:#2A2560;
+ --g1:#A78BFA;--g2:#7C8BFF;--g3:#38D9F0;
+ --orange:#FF9A6C;--pink:#FF6BA6;--purple:#B79BFF;--teal:#4DE5D4;--gold:#FFD166;
+ --line:#322E58;--line2:#45406E;
+ --ok:#5FE0AE;--err:#FF8A79;--warn:#FFD166;
+ --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--page);color:var(--ink);line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:36px 32px 80px;display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--card);border-radius:20px;padding:24px 30px;box-shadow:var(--shadow);flex-wrap:wrap}
+.h-t{font-size:26px;font-weight:700;letter-spacing:.2px;line-height:1.3;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-t .en{-webkit-text-fill-color:var(--ink3)}
+.h-s{font-size:14px;color:var(--ink2);margin-top:6px}
+.controls{display:flex;gap:12px;flex-wrap:wrap}
+.segment{display:flex;gap:3px;background:var(--soft);border-radius:999px;padding:4px}
+.segment button{font-family:inherit;font-size:13.5px;border:none;background:transparent;color:var(--ink2);padding:7px 15px;cursor:pointer;border-radius:999px;transition:background .15s,color .15s}
+.segment button.on{background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;font-weight:700}
+nav{background:var(--card);border-radius:20px;padding:14px 12px;box-shadow:var(--shadow);position:sticky;top:20px}
+.nav-h{font-size:11.5px;color:var(--ink3);letter-spacing:1.2px;text-transform:uppercase;margin:6px 14px 10px}
+.nav-i{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;font-size:14.5px;color:var(--ink2);cursor:pointer;margin-bottom:2px;transition:background .15s,color .15s}
+.nav-i:hover{background:var(--soft);color:var(--ink)}
+.nav-i .n{font-size:13px;color:var(--ink3);min-width:16px;font-variant-numeric:tabular-nums;font-weight:700}
+.nav-i.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.nav-i.on .n{color:var(--accent)}
+main{background:var(--card);border-radius:20px;padding:38px 42px 46px;box-shadow:var(--shadow);min-height:70vh}
+.sec-id{font-size:13px;color:#C81E6D;font-weight:700;letter-spacing:.6px;margin-bottom:12px}
+h2{font-size:30px;font-weight:700;line-height:1.35;margin:0 0 18px;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2 .en{-webkit-text-fill-color:var(--ink2)}
+h3{font-size:18px;font-weight:700;margin:30px 0 12px;color:var(--ink)}
+p{font-size:17px;line-height:1.8;margin:14px 0}
+.lead{font-size:17px;color:var(--ink2);margin-bottom:20px;line-height:1.8}
+.step{display:inline-block;font-size:13.5px;color:#fff;font-weight:700;letter-spacing:.3px;background:linear-gradient(100deg,var(--g1),var(--g2));padding:7px 16px;border-radius:999px;margin-bottom:16px}
+.box{margin:20px 0}
+.note{margin:18px 0;padding:16px 20px;background:var(--soft);border-radius:16px;font-size:16px;line-height:1.8;color:var(--ink2)}
+.src{font-size:13px;color:var(--ink3);padding-top:12px;margin-top:16px;border-top:1px solid var(--line)}
+.en{display:none}
+body.lang-en .en{display:inline}
+body.lang-en .zh{display:none}
+body.lang-mix .en{display:block;color:var(--ink2);font-size:.9em;line-height:1.65}
+body.lang-mix .zh{display:block}
+body.lang-mix h2 .zh,body.lang-mix h3 .zh{margin-top:2px}
+body.lang-mix .h-t .en,body.lang-mix .h-s .en,body.lang-mix button .en,body.lang-mix button .zh,
+body.lang-mix .chip .en,body.lang-mix .chip .zh,body.lang-mix .step .en,body.lang-mix .step .zh{display:inline}
+body.lang-mix .h-t .en,body.lang-mix .h-s .en{margin-left:.5em;font-size:.72em}
+body.lang-mix button .en,body.lang-mix button .zh,body.lang-mix .chip .en,body.lang-mix .chip .zh{margin-left:.4em}
+body.lang-mix .step .en{color:#fff;margin:0 .35em}
+body.lang-mix .step .en:after{content:" · "}
+.vid{margin:14px 0;background:var(--soft);border-radius:16px;padding:16px 18px}
+.vid-h{padding:0 0 10px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vid-h .title{font-weight:700;color:var(--ink);font-size:16px}
+.vid-h .meta{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.tag{font-size:12px;padding:4px 11px;border-radius:999px;background:var(--card);color:var(--ink2);font-weight:600}
+.tag.base{color:#fff;background:#6D28D9}
+.tag.core{color:#fff;background:#0B7A70}
+.ytwrap{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden}
+.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+button.act{font-family:inherit;font-size:14px;cursor:pointer;border:none;border-radius:999px;padding:11px 22px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;font-weight:700;transition:filter .15s,transform .1s}
+button.act:hover{filter:brightness(1.12)}
+button.act:active{transform:translateY(1px)}
+button.sec{font-family:inherit;font-size:13.5px;cursor:pointer;border:1.5px solid var(--line2);background:var(--card);color:var(--accent);border-radius:999px;padding:9px 17px;font-weight:600}
+button.sec:hover{border-color:var(--accent);background:var(--accent-soft)}
+.inv{margin:20px 0;padding:22px 24px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
+.inv .lbl{font-size:13px;color:var(--purple);font-weight:700;margin-bottom:10px}
+.rule{counter-reset:r}
+.rule .ri{position:relative;padding:12px 0 12px 44px;font-size:17px;line-height:1.8;border-bottom:1px solid var(--line)}
+.rule .ri:before{counter-increment:r;content:counter(r);position:absolute;left:0;top:12px;width:28px;height:28px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;margin:18px 0;border-radius:16px;overflow:hidden;background:var(--soft)}
+.tbl th,.tbl td{border:none;border-bottom:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top;line-height:1.7}
+.tbl th{font-weight:700;font-size:13.5px;color:var(--ink2);background:var(--soft)}
+.chip{display:inline-block;font-size:12.5px;padding:3px 12px;border-radius:999px;background:var(--soft);color:var(--ink2);margin-left:6px;font-weight:600}
+.chip.ok{color:var(--ok)}.chip.mid{color:var(--warn)}.chip.no{color:var(--err)}
+.qrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+input[type=text],textarea{font-family:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=text]{width:100px}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{width:100%;min-height:90px;resize:vertical;line-height:1.7}
+.qcard{margin:18px 0;padding:20px 22px;background:var(--soft);border-radius:16px}
+.qt{font-size:16.5px;margin-bottom:12px;line-height:1.75}
+.fb{margin-top:12px;font-size:14.5px;padding:10px 14px;border-radius:12px;display:none;line-height:1.7}
+.fb.show{display:block}.fb.ok{background:var(--soft);color:var(--ok)}.fb.err{background:var(--soft);color:var(--err)}.fb.hint{background:var(--soft);color:var(--warn)}
+.solo{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.solo .lv{font-size:13.5px;color:var(--pink);font-weight:700;min-width:22px}
+.task{margin:22px 0;padding:24px 26px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
+.gp{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:15.5px;padding:7px 0;line-height:1.75}
+.gp b{color:var(--purple);font-weight:700}
+.quiz{margin:18px 0;padding:18px 20px;background:var(--soft);border-radius:16px}
+.quiz-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.quiz-h b{font-size:15px;color:var(--purple)}
+.quiz .qcard{background:var(--card);margin:12px 0}
+.quiz button.sec[data-pick]:disabled{cursor:default;opacity:.55}
+.quiz button.sec.ansok{border-color:var(--ok);color:var(--ok);opacity:1;font-weight:700}
+.qscore{margin-top:10px;font-size:14px;color:var(--ink2);font-weight:600}
+.srcbar{max-width:1200px;margin:0 auto;padding:0 32px 30px;font-size:12px;color:var(--ink3);text-align:center;line-height:1.7}
+.srcbar a{color:var(--accent);text-decoration:none}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+@media(max-width:820px){.wrap{grid-template-columns:1fr;gap:14px;padding:18px 16px 50px}nav{position:static}main{padding:24px 20px 32px}h2{font-size:25px}.h-t{font-size:22px}header{padding:18px 20px}}
+</style>
+</head>
+<body class="lang-en">
+<div class="wrap">
+<header>
+ <div>
+  <div class="h-t"><span class="en">Ch.1 · Proofs about triangles</span><span class="zh">第 1 章 · 三角形的证明</span></div>
+  <div class="h-s"><span class="en">2.3 Inequalities & functions · BNUE G8B p63–p66</span><span class="zh">2.3 一元一次不等式与一次函数 · 北师大版八下 p63–p66</span></div>
+ </div>
+ <div class="controls">
+  <div class="segment" id="langseg">
+   <button data-lang="en" class="on">EN</button><button data-lang="mix">双语</button><button data-lang="zh">中</button>
+  </div>
+  <div class="segment" id="themseg">
+   <button data-theme="auto">自动</button><button data-theme="light">亮</button><button data-theme="dark">暗</button>
+  </div>
+ </div>
+</header>
+
+<nav>
+ <div class="nav-h"><span class="en">HOW THIS SECTION FLOWS</span><span class="zh">这一节怎么走</span></div>
+ <div id="nav"></div>
+</nav>
+
+<main id="main"></main>
+</div>
+<div class="srcbar">
+ <span class="zh">视频来自 Khan Academy，题目依其思路改编。所有 Khan Academy 内容均可在 <a href="https://www.khanacademy.org" target="_blank" rel="noopener">khanacademy.org</a> 免费观看 · 署名 CC BY-NC-SA 4.0</span>
+ <span class="en">Videos from Khan Academy; practice adapted from its exercises. All Khan Academy content is available for free at <a href="https://www.khanacademy.org" target="_blank" rel="noopener">www.khanacademy.org</a> · CC BY-NC-SA 4.0</span>
+</div>
+
+<script>
+
+/* ===== 已校验视频库：全部 oembed 确认为 Khan Academy 官方频道 ===== */
+const YT={
+ graphs_linear:"rgvysb9emcQ",      /* Graphs of linear equations (8th grade) */
+ interpret_graph:"YyjpeoxdUXc",    /* Interpreting a graph exercise example */
+ intercepts:"6m642-2D3V4",         /* Graphing using x- and y-intercepts */
+ graph_lin_ex:"AAmVITyDXbc",       /* Graphing linear functions example 1 */
+ trend_line:"mfX_yUvwJho",         /* Interpreting a trend line */
+ graph_ineq:"unSBFwK881s",         /* Introduction to graphing inequalities */
+ check_sol:"YBYu5aZPLeg"           /* Graphing inequalities and checking solutions */
+};
+const VIDEO={
+ base:[
+  {id:"graphs_linear",t:"Graphs of linear equations",zh:"一次函数的图像",c:"base",why:L("The book starts from y=2x−5's graph. First, get comfortable reading a straight-line graph.","课本从 y=2x−5 的图像开始。先熟悉怎么读一条直线。")},
+  {id:"intercepts",t:"Graphing using x- and y-intercepts",zh:"用截距画直线",c:"base",why:L("The point where the line crosses the x-axis is where y=0 — that's the key point in the book's questions.","直线与 x 轴交点是 y=0 的地方——这正是课本问题的关键点。")}
+ ],
+ read:[
+  {id:"interpret_graph",t:"Interpreting a graph exercise",zh:"读图练习",c:"core",why:L("The book asks: for which x is y>0, y<0, y>1? That's reading the graph's height at each x.","课本问：x 取哪些值时 y>0、y<0、y>1？这就是读图在每个 x 处的高度。")},
+  {id:"graph_ineq",t:"Introduction to graphing inequalities",zh:"图像与不等式",c:"ext",why:L("Above the line, below the line — a picture of an inequality. Keep it in the background for next section.","线的上方、下方——不等式的图像。给下一节留个背景。")}
+ ],
+ use:[
+  {id:"graph_lin_ex",t:"Graphing linear functions example",zh:"一次函数图像例题",c:"core",why:L("A worked example of building and reading a linear graph — like the book's running-race problem.","一道完整的画图和读图例题——像课本的赛跑题。")},
+  {id:"trend_line",t:"Interpreting a trend line",zh:"读趋势线",c:"ext",why:L("Reading meaning off a line — who's ahead, when things cross. The same skill as the race question.","从直线读出含义——谁领先、何时追上。和赛跑题是同一个本事。")},
+  {id:"check_sol",t:"Graphing inequalities and checking solutions",zh:"验证解是否满足不等式",c:"ext",why:L("After reading the graph, check a point. The algebra answer and the picture should agree.","读完图再代点验证。代数答案和图应该对得上。")}
+ ]
+};
+const Q={
+ base:[
+  {q:"For y = 2x − 5, what is y when x = 2.5?","qz":"对 y = 2x − 5，x=2.5 时 y 是多少？",o:[{e:"0",z:"0"},{e:"2.5",z:"2.5"},{e:"5",z:"5"},{e:"−5",z:"−5"}],a:0,whye:"2(2.5)−5 = 5−5 = 0. This is the x-intercept — the point A(2.5, 0) in the book.",why:"2×2.5−5=5−5=0。这就是 x 轴交点——课本里的 A(2.5, 0)。"}
+ ],
+ read:[
+  {q:"On the graph of y = 2x − 5, for which x is y > 0?","qz":"在 y=2x−5 的图像上，x 取哪些值时 y>0？",o:[{e:"x > 2.5",z:"x > 2.5"},{e:"x < 2.5",z:"x < 2.5"},{e:"x > 0",z:"x > 0"},{e:"x > 5",z:"x > 5"}],a:0,whye:"y>0 means the graph is ABOVE the x-axis, which happens to the right of the intercept x=2.5.",why:"y>0 表示图像在 x 轴上方，发生在交点 x=2.5 的右边。"},
+  {q:"For y = 2x − 5, 'y < 0' corresponds to which inequality solved?","qz":"对 y=2x−5，『y<0』相当于解哪个不等式？",o:[{e:"2x − 5 < 0",z:"2x − 5 < 0"},{e:"2x − 5 > 0",z:"2x − 5 > 0"},{e:"2x > 5",z:"2x > 5"},{e:"2x − 5 = 0",z:"2x − 5 = 0"}],a:0,whye:"y is the expression 2x−5, so y<0 is exactly 2x−5<0.",why:"y 就是表达式 2x−5，所以 y<0 就是 2x−5<0。"}
+ ],
+ use:[
+  {q:"A runner starts 9 m ahead and runs 3 m/s; another starts at 0 and runs 4 m/s. After t seconds, whose distance is larger when 9+3t < 4t?","qz":"弟弟领先 9 米、每秒 3 米；哥哥每秒 4 米。什么时候 9+3t < 4t 成立（弟弟落后）？",o:[{e:"t > 9",z:"t > 9"},{e:"t < 9",z:"t < 9"},{e:"t > 3",z:"t > 3"},{e:"t < 3",z:"t < 3"}],a:0,whye:"9+3t<4t → 9<t → t>9. After 9 seconds the older brother is ahead.",why:"9+3t<4t → 9<t → t>9。9 秒后哥哥领先。"}
+ ]
+};
+const WHY={
+ base:L("The book puts an inequality and a line graph side by side. y=2x−5 is both a function and, when you ask 'when is y>0', an inequality. Same object, two questions.","课本把不等式和一次函数图像摆在一起。y=2x−5 既是函数，当你问『y 什么时候>0』时又成了不等式。同一个东西，两种问法。"),
+ read:L("'y>0' means the graph is above the x-axis. 'y>1' means above the horizontal line y=1. Read the height, then read across to the x-values. That's the whole skill.","『y>0』就是图像在 x 轴上方；『y>1』是在 y=1 这条水平线上方。读出高度，再横着读出对应的 x。本事就这么大。"),
+ use:L("The race problem turns a story into two functions, then a question into an inequality. Draw both lines, find where they cross — the crossing point is where the lead changes.","赛跑题把故事变成两个函数，再把问题变成不等式。画出两条线，找到交点——交点就是领先权换手的地方。")};
+
+const SECTIONS=[
+ {id:"two_views",n:"0",t:"一个式子，两种问法",et:"One expression, two questions"},
+ {id:"read",n:"1",t:"从图像读出不等式",et:"Read the inequality off the graph"},
+ {id:"diag",n:"2",t:"图上看对了吗",et:"Reading it right"},
+ {id:"race",n:"3",t:"赛跑题：把故事画成图",et:"The race problem"},
+ {id:"video",n:"4",t:"英文视频",et:"Watch in English"},
+ {id:"solo",n:"5",t:"试试你能写到哪一步",et:"How far can you go"},
+ {id:"task",n:"6",t:"讲给学弟听",et:"Teach a younger student"}
+];
+
+const ALLQ={};
+function quizBlock(list,key){
+ list.forEach((q,i)=>ALLQ[key+"_"+i]=q);
+ return '<div class="quiz"><div class="quiz-h"><b>'+L("Check yourself","马上练")+'</b>'+
+  '<span style="font-size:12px;color:var(--ink3)">'+L("Adapted from Khan Academy exercises","题目改编自 Khan Academy 练习")+'</span></div>'+
+  list.map((q,i)=>{
+   const k=key+"_"+i,ans=S["q_"+k];
+   const opts=q.o.map((o,j)=>'<button class="sec'+(ans!==undefined&&j===q.a?" ansok":"")+'" data-q="'+k+'" data-pick="'+j+'"'+(ans!==undefined?" disabled":"")+'>'+String.fromCharCode(65+j)+'. '+L(o.e,o.z)+'</button>').join('');
+   const fb=ans!==undefined?quizFb(q,ans):'';
+   return '<div class="qcard"><div class="qt">'+(i+1)+'. '+L(q.q,q.qz)+'</div><div class="qrow">'+opts+'</div><div class="fb'+(ans!==undefined?(' show '+(ans===q.a?'ok':'err')):'')+'" id="qf_'+k+'">'+fb+'</div></div>';
+  }).join('')+'</div>';
+}
+function quizFb(q,pick){
+ const ok=pick===q.a;
+ return '<span class="chip '+(ok?'ok':'no')+'">'+(ok?'✓ '+L("Correct","对了"):'✗ '+L("Answer: ","答案：")+String.fromCharCode(65+q.a))+'</span> '+L(q.whye,q.why);
+}
+function bindQuiz(root){
+ root.querySelectorAll("[data-q]").forEach(b=>{
+  const k=b.dataset.q;
+  if(S["q_"+k]!==undefined)return;
+  b.onclick=()=>{
+   const pick=+b.dataset.pick,q=ALLQ[k];
+   S["q_"+k]=pick;save();
+   const row=b.closest(".qcard");
+   row.querySelectorAll("[data-q]").forEach(x=>{x.disabled=true;if(+x.dataset.pick===q.a)x.classList.add("ansok")});
+   const fb=row.querySelector(".fb");
+   fb.className="fb show "+(pick===q.a?"ok":"err");
+   fb.innerHTML=quizFb(q,pick);
+  };
+ });
+}
+
+const KEY="bnu8_sample_ineq3";
+let S=(function(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function L(a,b){return '<span class="en">'+a+'</span><span class="zh">'+b+'</span>'}
+function PH(en,zh){return document.body.classList.contains('lang-en')?en:zh}
+
+function renderNav(){
+ document.getElementById("nav").innerHTML=SECTIONS.map(s=>
+  '<div class="nav-i '+(cur===s.id?'on':'')+'" data-go="'+s.id+'"><span><span class="n">'+s.n+'</span> '+L(s.et,s.t)+'</span>'+(S[s.id]?'<span class="chip ok">✓</span>':'')+'</div>'
+ ).join("");
+ document.querySelectorAll("#nav [data-go]").forEach(b=>b.onclick=()=>{cur=b.dataset.go;render()});
+}
+
+function videoBlock(list){
+ return list.map(v=>{
+  const wat=S["v_"+v.id];
+  const why=v.why?'<div class="src">'+v.why+'</div>':'';
+  return '<div class="vid"><div class="vid-h"><span class="title">'+L(v.t,v.zh)+'</span><span class="meta"><span class="tag '+v.c+'">'+({base:L("Start here","先看"),core:L("Textbook","课本"),ext:L("Extra","加餐")}[v.c])+'</span>'+(wat?'<span class="chip ok">✓ '+L("Seen","已看")+'</span>':'')+'<button class="sec" data-v="'+v.id+'">'+(wat?L("Replay","重播"):L("▶ Play","▶ 播放"))+'</button></span></div>'+
+   '<div id="box_'+v.id+'" style="display:'+(wat?'block':'none')+'">'+(wat?iframe(v.id):'')+why+'</div></div>';
+ }).join("");
+}
+function iframe(id){return '<div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/'+YT[id]+'?rel=0&playsinline=1" title="Khan Academy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'}
+function bindVideos(root){
+ root.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{
+  const id=b.dataset.v,box=root.querySelector("#box_"+id);
+  if(box.style.display==="none"){box.style.display="block";box.insertAdjacentHTML("afterbegin",iframe(id));S["v_"+id]=true;save();b.innerHTML=L("Replay","重播");}
+  else{box.style.display="none";box.querySelector(".ytwrap")?.remove();}
+ });
+}
+
+/* 视频组间的"说出来"钩子：只记录动作，不评判内容 */
+function sayHook(key,promptEn,promptZh,extra){
+ const done=S["say_"+key];
+ return '<div class="note blue" style="margin-top:10px"><b>'+L("Say it in your own words","用你自己的话说一遍")+'</b><br>'+
+  L(promptEn,promptZh)+
+  '<textarea data-sayta="'+key+'" placeholder="'+PH("Write a sentence in your own words…","写一句你自己的话…")+'" style="margin-top:8px;min-height:52px"></textarea>'+
+  '<div class="qrow" style="margin-top:6px"><button class="sec" data-saybtn="'+key+'">'+L("Said it","说完了")+'</button>'+
+  '<span class="sayhint" style="font-size:12px;color:var(--muted)"></span>'+
+  (done?'<span class="chip ok">✓ '+L("Saved","已记下")+'</span>':'')+
+  (extra||'')+'</div></div>';
+}
+function bindSay(root){
+ root.querySelectorAll("[data-saybtn]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.saybtn,ta=root.querySelector('[data-sayta="'+k+'"]'),hint=b.parentElement.querySelector(".sayhint");
+  if(!ta||ta.value.trim().length<4){if(hint)hint.innerHTML=L("Write a sentence first","先写一句再说完");return}
+  S["say_"+k]=true;save();
+  if(hint)hint.innerHTML="";
+  b.parentElement.insertAdjacentHTML("beforeend",'<span class="chip ok">✓ '+L("Saved","已记下")+'</span>');
+  b.disabled=true;
+ });
+ root.querySelectorAll("[data-jumpdiag]").forEach(b=>b.onclick=()=>{
+  cur="diag";render();
+  setTimeout(()=>{const c=document.querySelectorAll("#dlist .qcard")[4];if(c){c.scrollIntoView({block:"center"});c.style.outline="2px solid var(--blue)"}},60);
+ });
+}
+
+
+
+function render(){
+ renderNav();
+ const m=document.getElementById("main");
+ if(cur==="two_views"){renderTwoViews(m)}
+ else if(cur==="read"){renderRead(m)}
+ else if(cur==="diag"){renderDiag(m)}
+ else if(cur==="race"){renderRace(m)}
+ else if(cur==="video"){renderVideo(m)}
+ else if(cur==="solo"){renderSolo(m)}
+ else if(cur==="task"){renderTask(m)}
+}
+let cur="two_views";
+
+
+/* 0 · 一个式子两种问法 */
+function renderTwoViews(m){
+ m.innerHTML='<div class="sec-id">STEP 0</div><h2>'+L("One expression, two questions","一个式子，两种问法")+'</h2>'+
+ '<p class="lead">'+L("Take y = 2x − 5. Ask 'what is y when x=2.5' — that's a function question. Ask 'when is y>0' — now it's an inequality.","拿 y=2x−5。问『x=2.5 时 y 是多少』——这是函数问题。问『y 什么时候>0』——这就成了不等式。")+'</p>'+
+ '<div class="step">'+L("Same object","同一个对象")+'</div>'+
+ '<div class="rule">'+
+  '<div class="ri">'+L("As a function: give me x, I'll tell you y. One x → one y.","作为函数：给我 x，我告诉你 y。一个 x 对应一个 y。")+'</div>'+
+  '<div class="ri">'+L("As an inequality: tell me for which x the value is positive/negative/bigger than 1. A whole set of x.","作为不等式：告诉我哪些 x 让值是正/负/大于 1。一整段 x。")+'</div>'+
+  '<div class="ri">'+L("The book p63 asks all four at once: y=0, y>0, y<0, y>1. One graph answers all.","课本 p63 一次问四个：y=0、y>0、y<0、y>1。一张图全回答。")+'</div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("The key point","关键点")+'</b><br>'+L("The graph crosses the x-axis at A(2.5, 0). At that x, y=0. To the right, y>0; to the left, y<0. The intercept splits the x-axis into two answers.","图像在 A(2.5, 0) 穿过 x 轴。那个 x 处 y=0；右边 y>0；左边 y<0。交点把 x 轴切成两段答案。")+'</div>'+
+ '<h3>'+L("Watch these","先看这几段")+'</h3>'+videoBlock(VIDEO.base)+
+ quizBlock(Q.base,"base")+
+ sayHook("twoviews","Explain how one line can answer both 'what is y' and 'when is y>0'.","讲清同一条直线怎么能同时回答『y 是多少』和『y 何时>0』。")+
+ '<div class="note">'+L("Next: read those answers straight off the picture.","下一步：直接从图上把这些答案读出来。")+'</div>';
+ bindVideos(m);bindSay(m);bindQuiz(m);
+}
+/* 1 · 读图 */
+function renderRead(m){
+ m.innerHTML='<div class="sec-id">STEP 1</div><h2>'+L("Read the inequality off the graph","从图像读出不等式")+'</h2>'+
+ '<p class="lead">'+L("For y=2x−5: above the axis means y>0, below means y<0. The picture IS the answer.","对 y=2x−5：轴上方表示 y>0，下方表示 y<0。图本身就是答案。")+'</p>'+
+ '<div class="step">'+L("The four book questions","课本的四个问题")+'</div>'+
+ '<div class="rule">'+
+  '<div class="ri">'+L("y = 0 → where the line meets the x-axis → x = 2.5 (the single point A).","y=0 → 直线与 x 轴交点 → x=2.5（那一个点 A）。")+'</div>'+
+  '<div class="ri">'+L("y > 0 → where the line is ABOVE the x-axis → x > 2.5 (to the right).","y>0 → 直线在 x 轴上方 → x>2.5（右边）。")+'</div>'+
+  '<div class="ri">'+L("y < 0 → where the line is BELOW the axis → x < 2.5 (to the left).","y<0 → 直线在 x 轴下方 → x<2.5（左边）。")+'</div>'+
+  '<div class="ri">'+L("y > 1 → above the horizontal line y=1 → solve 2x−5>1 → x>3.","y>1 → 在水平线 y=1 上方 → 解 2x−5>1 → x>3。")+'</div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("Two ways, one answer","两条路，一个答案")+'</b><br>'+L("You can read x>2.5 off the picture, or solve 2x−5>0 with algebra. They must agree — and checking they agree is a good habit.","你可以从图读出 x>2.5，也可以用代数解 2x−5>0。两者必须对得上——对一下是好习惯。")+'</div>'+
+ '<h3>'+L("Try it","试一下")+'</h3>'+
+ '<p>'+L("The book asks about y=−2x−5: when is y<0, and when is y<1? This line SLOPES DOWN, so be careful which side is which.","课本问 y=−2x−5：什么时候 y<0、什么时候 y<1？这条线是往下走的，小心哪边是哪边。")+'</p>'+
+ '<div class="note">'+L("Solve it to check: −2x−5<0 → −2x<5 → x>−2.5 (flip!). The downward line makes the picture match the flipped sign.","解出来验一下：−2x−5<0 → −2x<5 → x>−2.5（翻号！）。往下走的直线正好和翻号对上。")+'</div>';
+}
+/* 2 · 诊断 */
+const DIAG=[
+ {s:L("For y=2x−5, y>0 means x>2.5","对 y=2x−5，y>0 表示 x>2.5"),k:"ok",why:L("The line is above the axis to the right of the intercept 2.5.","交点 2.5 右边直线在轴上方。"),mis:L("Mixing up left and right, or forgetting to find the intercept first.","左右搞反，或忘了先找交点。")},
+ {s:L("y=2x−5 crosses the x-axis at x=5","y=2x−5 与 x 轴交于 x=5"),k:"no",why:L("Set y=0: 2x−5=0 → x=2.5. Not 5 — the −5 is the y-intercept, not the x-intercept.","令 y=0：2x−5=0 → x=2.5。不是 5——−5 是 y 轴截距，不是 x 轴截距。"),mis:L("Confusing the y-intercept (−5) with the x-intercept (2.5).","把 y 轴截距 −5 当成了 x 轴截距 2.5。")},
+ {s:L("'y<0' on the graph means the line is below the x-axis","图上『y<0』表示直线在 x 轴下方"),k:"ok",why:L("y is the height. Negative height = below the axis.","y 是高度。高度为负=在轴下方。"),mis:L("Reversing above and below.","把上下搞反。")},
+ {s:L("Reading a graph and solving the inequality can give different answers — that's normal","读图和解不等式答案可以不一样——这正常"),k:"no",why:L("They are the SAME question in two forms. If they differ, one is wrong — check.","这是同一个问题的两种形式。不一样就说明有一个错了——去查。"),mis:L("★ Treating a mismatch as acceptable instead of a signal to check.","★ 把对不上当成正常，而不当成要查的信号。")},
+ {s:L("In the race problem, the crossing point of the two lines is when the lead changes","赛跑题里两条线的交点就是领先权换手的时刻"),k:"ok",why:L("Equal distance at the crossing — before and after, the order flips.","交点处两人路程相等——前后顺序就换了。"),mis:L("Not connecting the graph's crossing with the story's 'catch up'.","没把图的交点和故事里的『追上』连起来。")}
+];
+function renderDiag(m){
+ m.innerHTML='<div class="sec-id">STEP 2</div><h2>'+L("Reading it right","图上看对了吗？")+'</h2>'+
+ '<p class="lead">'+L("Judge each claim. Remember: y is the height; the x-intercept is where y=0.","逐条判断。记住：y 是高度；x 轴交点是 y=0 的地方。")+'</p>'+
+ '<div class="step">'+L("5 quick calls","5 句话，马上选")+'</div><div id="dlist"></div><div id="dres"></div>';
+ const dl=m.querySelector("#dlist");
+ DIAG.forEach((d,i)=>{
+  const row=document.createElement("div");row.className="qcard";
+  row.innerHTML='<div class="qt">'+(i+1)+'. '+d.s+'</div><div class="qrow">'+
+   '<button class="sec" data-k="ok">'+L("Correct","对")+'</button><button class="sec" data-k="mid">'+L("Looks so","看着对")+'</button><button class="sec" data-k="no">'+L("Wrong","错")+'</button></div><div class="fb" id="df'+i+'"></div>';
+  dl.appendChild(row);
+  const fb=row.querySelector("#df"+i);
+  row.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+   const pick=b.dataset.k,ok=pick===d.k;
+   fb.className="fb show "+(ok?"ok":"err");
+   fb.innerHTML=(ok?'✓ ':'✗ ')+d.why+(ok?'':'<br>'+d.mis);
+   S["d"+i]=pick;save();
+  });
+ });
+ const done=DIAG.map((d,i)=>S["d"+i]===d.k?1:0).reduce((a,b)=>a+b,0);
+ m.querySelector("#dres").innerHTML='<div class="note '+(done<DIAG.length?'blue':'')+'"><b>'+done+' / '+DIAG.length+'</b> '+
+  (S.d1==="ok"?L("For #2: −5 is where the line meets the Y-axis; 2.5 is where it meets the X-axis.","第 2 条：−5 是直线与 y 轴交点；2.5 才是与 x 轴交点。"):L("Keep #2 in mind: two different intercepts.","第 2 条留个心眼：两个截距不是一回事。"))+'</div>';
+}
+/* 3 · 赛跑题 */
+function renderRace(m){
+ m.innerHTML='<div class="sec-id">STEP 3</div><h2>'+L("The race problem","赛跑题：把故事画成图")+'</h2>'+
+ '<p class="lead">'+L("The book p63: a younger brother gets a 9 m head start and runs 3 m/s; the older runs 4 m/s. When does each lead?","课本 p63：弟弟先跑 9 米、每秒 3 米；哥哥每秒 4 米。什么时候谁领先？")+'</p>'+
+ '<div class="step">'+L("Story → functions → inequality","故事→函数→不等式")+'</div>'+
+ '<div class="rule">'+
+  '<div class="ri">'+L("Distance functions: younger y₁ = 3t + 9; older y₂ = 4t. Each is a straight line.","路程函数：弟弟 y₁=3t+9；哥哥 y₂=4t。各是一条直线。")+'</div>'+
+  '<div class="ri">'+L("Who's ahead = whose y is bigger. 'Older ahead' means y₂ > y₁, i.e. 4t > 3t + 9.","谁领先=谁的 y 大。『哥哥领先』就是 y₂>y₁，即 4t>3t+9。")+'</div>'+
+  '<div class="ri">'+L("Solve: 4t > 3t+9 → t > 9. After 9 seconds the older brother is ahead.","解：4t>3t+9 → t>9。9 秒后哥哥领先。")+'</div>'+
+  '<div class="ri">'+L("On the graph: the two lines cross at t=9. Before that the blue line is higher; after, the other one.","图上：两条线在 t=9 处相交。之前蓝线高，之后另一条高。")+'</div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("Three questions, one picture","三个问题，一张图")+'</b><br>'+L("The book also asks: who first passes 20 m, who first passes 100 m? Each is just comparing y with a horizontal line — read where each runner's line reaches that height.","课本还问：谁先跑过 20 米、100 米？每个都是把 y 和一条水平线比——看谁的线先到那个高度。")+'</div>'+
+ '<h3>'+L("Watch these","先看这几段")+'</h3>'+videoBlock(VIDEO.base)+
+ '<div class="note">'+L("The next section takes the graph idea further: two inequalities at once — an inequality 方程组.","下一节把这个图像想法往前推：两个不等式同时成立——不等式组。")+'</div>';
+}
+/* 4 · 视频 */
+function renderVideo(m){
+ m.innerHTML='<div class="sec-id">STEP 4</div><h2>'+L("Watch it in English","听英文再过一遍")+'</h2>'+
+ '<p class="lead">'+L("Three groups: read a line graph, the graph-inequality connection, and the race in picture form.","三组：读直线图、图像与不等式、把赛跑画成图。")+'</p>'+
+ '<div class="step">'+L("Part 1 · read a line graph","第一组 · 读直线图")+'</div>'+videoBlock(VIDEO.read)+
+ quizBlock(Q.read,"read")+
+ sayHook("vread","Explain how to tell from a graph where y>0 and where y<0.","讲清怎么从图上看出 y>0 和 y<0 的范围。",'<button class="sec" data-jumprace>'+L("Back to the race","回赛跑题")+'</button>')+
+ '<div class="step">'+L("Part 2 · the race in a picture","第二组 · 赛跑的图")+'</div>'+videoBlock(VIDEO.use.slice(0,2))+
+ '<div class="step">'+L("Part 3 · check it","第三组 · 验证")+'</div>'+videoBlock(VIDEO.use.slice(2))+
+ quizBlock(Q.use,"use")+
+ '<p class="src">'+L("In the order of section 3, p63–p66.","按课本第 3 节顺序，p63–p66。")+'</p>';
+ const b=m.querySelector("[data-jumprace]");if(b)b.onclick=()=>{cur="race";render()};
+ bindVideos(m);bindSay(m);bindQuiz(m);
+}
+/* 5 · SOLO */
+const SOLO_Q=[
+ {lv:"U",q:L("For y=2x−5, at what x is y=0?","对 y=2x−5，x 取多少时 y=0？"),ph:L("Just the value","只写数值")},
+ {lv:"M",q:L("For y=2x−5, write the x-range for y>0 and for y<0.","对 y=2x−5，写出 y>0 和 y<0 时 x 的范围。"),ph:L("Two ranges","两段范围")},
+ {lv:"R",q:L("For y=−2x−5, find when y<0 and when y<1. Solve algebraically AND explain what each answer looks like on the graph.","对 y=−2x−5，求 y<0 和 y<1 时 x 的范围。用代数解，并说明每个答案在图上长什么样。"),ph:L("Solve + describe the picture","解 + 描述图像")},
+ {lv:"EA",q:L("Explain why the crossing point of two runners' distance lines is the moment the lead changes.","讲清为什么两个路程线的交点就是领先权换手的时刻。"),ph:L("Answer in your own words","用你自己的话回答")}
+];
+function renderSolo(m){
+ m.innerHTML='<div class="sec-id">STEP 5</div><h2>'+L("How far can you go","看看你能写到哪一步")+'</h2>'+
+ '<p class="lead">'+L("Write as much as you can. Getting it into words is the whole point.","能写多少写多少，写下来才算数。")+'</p>';
+ SOLO_Q.forEach((s,i)=>{
+  const wrap=document.createElement("div");wrap.className="qcard";
+  const lbl={U:L("Just the value","只写数值"),M:L("Two ranges","两段范围"),R:L("Solve and describe","解并描述"),EA:L("Explain the crossing","解释交点")}[s.lv];
+  wrap.innerHTML='<div class="solo" style="border:none;padding:0 0 8px"><span class="lv '+s.lv.toLowerCase()+'">'+s.lv+'</span><b>'+lbl+'</b></div><div class="qt">'+s.q+'</div><textarea id="sq'+i+'" placeholder="'+s.ph+'"></textarea><div class="fb" id="sf'+i+'"></div>';
+  m.appendChild(wrap);
+ });
+ const btn=document.createElement("button");btn.className="act";btn.innerHTML=L("Check my answer","看结果");btn.style.marginTop="10px";m.appendChild(btn);
+ const note=document.createElement("div");note.className="note";note.style.marginTop="12px";m.appendChild(note);
+ btn.onclick=()=>{
+  let lv=0;
+  SOLO_Q.forEach((s,i)=>{const v=m.querySelector("#sq"+i).value;if(v.trim().length>=8){lv=i+1;const fb=m.querySelector("#sf"+i);fb.className="fb show ok";fb.innerHTML=L("✓ Written","✓ 写出来了")}});
+  const names=[L("Nothing down yet","还没落笔"),L("Value found","写了数值"),L("Two ranges","写了两段范围"),L("Solved and described","解了并描述"),L("Crossing explained","解释了交点")];
+  note.innerHTML='<b>'+L("You got to","你到了")+' '+names[lv]+'</b> · '+L("Next step","下一步")+'：'+
+   (lv<3?L("Add a why after each answer","试着把每个答案后面的「为什么」写出来。"):lv===3?L("Answer the last question: what the crossing means","试着回答最后一问：交点意味着什么。"):L("You connect algebra and pictures now","你已经能把代数和图连起来了。"));
+  S.solo=lv;save();renderNav();
+ };
+}
+/* 6 · 表现性任务 */
+function renderTask(m){
+ m.innerHTML='<div class="sec-id">STEP 6</div><h2>'+L("Teach a younger student","讲给学弟听")+'</h2>'+
+ '<div class="task">'+
+ '<div class="gp"><b>'+L("Who's asking","谁在问")+'</b><div>'+L("A Year-7 student: 'My friend says you can see the answer to an inequality on the graph, I say you have to solve it. Who's right?'","七年级学弟：『朋友说不等式的答案能从图上看出来，我说必须解。谁对？』")+'</div></div>'+
+ '<div class="gp"><b>'+L("Your job","你要干嘛")+'</b><div>'+L("Convince him, don't overpower him.","说服他，不是压他。")+'</div></div>'+
+ '<div class="gp"><b>'+L("Write three parts","写三段")+'</b><div>'+L("① Show how to read x>2.5 off y=2x−5's graph; ② get the same answer by algebra; ③ answer them: are the two methods rivals or the same thing?","① 演示怎么从 y=2x−5 的图读出 x>2.5；② 用代数得到同一个答案；③ 回答他们：这两种方法是对立的还是一回事？")+'</div></div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("One thing to keep","记住这一句")+'</b><br>'+L("The graph and the algebra answer the same question in two languages. If they disagree, something's wrong.","图和代数是同一种问题的两种语言。对不上，就是哪里错了。")+'</div>'+
+ '<h3>'+L("Write your three parts","写这三段")+'</h3>'+
+ '<textarea id="t1" style="min-height:70px" placeholder="'+L("① Read it off the graph","① 从图读出")+'"></textarea>'+
+ '<textarea id="t2" style="min-height:70px;margin-top:8px" placeholder="'+L("② Solve it with algebra","② 用代数解")+'"></textarea>'+
+ '<textarea id="t3" style="min-height:70px;margin-top:8px" placeholder="'+L("③ Two methods, one answer","③ 两种方法，一个答案")+'"></textarea>'+
+ '<div class="qrow" style="margin-top:10px"><button class="act" id="tsub">'+L("Done","写完了")+'</button><span id="tfb" class="chip"></span></div>'+
+ '<div class="foot">'+L("Keep p63–p66 open. Rewatch any video whenever you need.","课本 p63–p66 摊开放着。卡住了就回去看重播。")+'</div>';
+ m.querySelector("#tsub").onclick=()=>{
+  const a=[m.querySelector("#t1").value,m.querySelector("#t2").value,m.querySelector("#t3").value];
+  const n=a.filter(x=>x.trim().length>=20).length;
+  const fb=m.querySelector("#tfb");
+  if(n===3){fb.className="chip ok";fb.innerHTML=L("✓ Three parts done","✓ 三段齐了");S.task=true;save();renderNav()}
+  else{fb.className="chip mid";fb.innerHTML=L("Written "+n+"/3 parts — each must be complete","写了 "+n+"/3 段——每段要写完整才交")}
+ };
+}
+
+
+/* 语言 / 主题 */
+function setLang(l){document.body.className=document.body.className.replace(/\blang-\w+\b/g,"");document.body.classList.add("lang-"+l);try{localStorage.setItem("bnu8_lang2",l)}catch(e){}document.querySelectorAll("#langseg button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l))}
+document.querySelectorAll("#langseg button").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);render()});
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("bnu8_theme",t)}catch(e){}document.querySelectorAll("#themseg button").forEach(b=>b.classList.toggle("on",b.dataset.theme===t))}
+document.querySelectorAll("#themseg button").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+try{const l=localStorage.getItem("bnu8_lang2")||"en",t=localStorage.getItem("bnu8_theme")||"light";setLang(l);setTheme(t)}catch(e){}
+render();
+</script>
+</body>
+</html>
