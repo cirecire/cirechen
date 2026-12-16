@@ -135,13 +135,43 @@ body.lang-en .kw-btn .zh,body.lang-en .kw-backup button .zh,body.lang-en .kw-bad
 body.lang-mix .kw-btn .zh,body.lang-mix .kw-backup button .zh,body.lang-mix .kw-badge .zh,body.lang-mix .kw-periods .zh,body.lang-mix .kw-no small .zh,
 body.lang-zh .kw-btn .en,body.lang-zh .kw-backup button .en,body.lang-zh .kw-badge .en,body.lang-zh .kw-periods .en,body.lang-zh .kw-no small .en{display:none!important}
 </style>
+
+<style data-patch="anticlash">
+/* === 全站撞色兜底 === 彩色/深色底控件内，双语文案继承控件文字色 === */
+.tag .en,.tag .zh,.chip .en,.chip .zh,.step .en,.step .zh,
+button .en,button .zh,a .en,a .zh,
+.kw-btn .en,.kw-btn .zh,.kw-badge .en,.kw-badge .zh,.kw-periods .en,.kw-periods .zh,
+.kw-no small .en,.kw-no small .zh,.lv .en,.lv .zh,
+.badge .en,.badge .zh,[data-pick] .en,[data-pick] .zh,.opt .en,.opt .zh,
+.chip.ok .en,.chip.ok .zh,.chip.no .en,.chip.no .zh,.chip.mid .en,.chip.mid .zh{
+  color:inherit!important;-webkit-text-fill-color:inherit!important;
+  font-size:inherit!important;line-height:inherit!important;
+  margin:0!important;padding:0!important;letter-spacing:inherit!important
+}
+</style>
+
+
+<style data-patch="wallalign">
+/* === 卡片视觉对齐 === 标题区统一高度，去掉 min-height 造成的高高低低 === */
+.kw-grid{align-items:stretch}
+.kw-card{height:100%}
+.kw-title{height:62px;min-height:62px;max-height:62px;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-start;gap:1px}
+.kw-title .en,.kw-title .zh{display:block;line-height:1.26;font-size:17px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.kw-book{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:22px;line-height:22px}
+.kw-lessons{flex:1 1 auto;align-content:start;align-self:stretch}
+.kw-lessons li{min-height:46px}
+.kw-card-foot{margin-top:auto;align-self:stretch}
+</style>
+
 </head>
 <body>
 <div class="kw-wrap">
 <nav class="kw-nav">
   <a class="kw-brand" href="home.html"><span class="kw-mark">数</span><span class="kw-brand-txt"><span class="en">Grade 8 Mathematics</span><span class="zh">八年级数学</span><small>北师大版 · 八年级上册 · BNU Edition</small></span></a>
   <div class="kw-right">
-    <span class="kw-seg"><button data-lang="en" onclick="setLang('en')">English</button><button data-lang="mix" onclick="setLang('mix')">中英</button><button data-lang="zh" onclick="setLang('zh')">中文</button></span>
+    <span class="kw-seg"><button data-lang="en" onclick="setLang('en')">English</button><button data-lang="mix" onclick="setLang('mix')">中英</button></span>
     <span class="kw-seg"><button data-theme="light" onclick="setTheme('light')">☀</button><button data-theme="dark" onclick="setTheme('dark')">☾</button><button data-theme="auto" onclick="setTheme('auto')">◐</button></span>
   </div>
 </nav>
@@ -209,7 +239,7 @@ body.lang-zh .kw-btn .en,body.lang-zh .kw-backup button .en,body.lang-zh .kw-bad
 </div>
 <script>
 const LKEY='bnu8_lang';
-function getLang(){try{return localStorage.getItem(LKEY)||'en';}catch(e){return 'en';}}
+function getLang(){try{return (function(v){return v==="zh"?"mix":(v||'en')})(localStorage.getItem(LKEY));}catch(e){return 'en';}}
 function setLang(l){try{localStorage.setItem(LKEY,l);}catch(e){}applyLang();}
 function applyLang(){const l=getLang();document.body.className=document.body.className.replace(/\s*lang-(en|mix|zh)\b/g,'');document.body.classList.add('lang-'+l);document.querySelectorAll('.kw-seg button[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));}
 applyLang();
