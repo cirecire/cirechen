@@ -105,6 +105,15 @@ textarea{width:100%;min-height:90px;resize:vertical;line-height:1.7}
 .task{margin:22px 0;padding:24px 26px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
 .gp{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:15.5px;padding:7px 0;line-height:1.75}
 .gp b{color:var(--purple);font-weight:700}
+.quiz{margin:18px 0;padding:18px 20px;background:var(--soft);border-radius:16px}
+.quiz-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.quiz-h b{font-size:15px;color:var(--purple)}
+.quiz .qcard{background:var(--card);margin:12px 0}
+.quiz button.sec[data-pick]:disabled{cursor:default;opacity:.55}
+.quiz button.sec.ansok{border-color:var(--ok);color:var(--ok);opacity:1;font-weight:700}
+.qscore{margin-top:10px;font-size:14px;color:var(--ink2);font-weight:600}
+.srcbar{max-width:1200px;margin:0 auto;padding:0 32px 30px;font-size:12px;color:var(--ink3);text-align:center;line-height:1.7}
+.srcbar a{color:var(--accent);text-decoration:none}
 .foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
 @media(max-width:820px){.wrap{grid-template-columns:1fr;gap:14px;padding:18px 16px 50px}nav{position:static}main{padding:24px 20px 32px}h2{font-size:25px}.h-t{font-size:22px}header{padding:18px 20px}}
 </style>
@@ -132,6 +141,10 @@ textarea{width:100%;min-height:90px;resize:vertical;line-height:1.7}
 </nav>
 
 <main id="main"></main>
+</div>
+<div class="srcbar">
+ <span class="zh">视频来自 Khan Academy，题目依其思路改编。所有 Khan Academy 内容均可在 <a href="https://www.khanacademy.org" target="_blank" rel="noopener">khanacademy.org</a> 免费观看 · 署名 CC BY-NC-SA 4.0</span>
+ <span class="en">Videos from Khan Academy; practice adapted from its exercises. All Khan Academy content is available for free at <a href="https://www.khanacademy.org" target="_blank" rel="noopener">www.khanacademy.org</a> · CC BY-NC-SA 4.0</span>
 </div>
 
 <script>
@@ -172,6 +185,53 @@ const VIDEO={
   {id:"prove_cong",t:"Proving triangle congruence",zh:"证明三角形全等",c:"ext",why:L("A full proof, written out.","完整书写证明的示范。")}
  ]
 };
+/* ===== 站内即时练习：参考可汗对应技能题型改编，视频看完就做，不跳转 ===== */
+const Q={
+ base:[
+  {q:"Which motion does NOT change a shape's size or form?",qz:"下面哪种运动不会改变图形的形状和大小？",o:[{e:"Stretching",z:"拉伸"},{e:"A rigid motion (slide, turn, flip)",z:"刚性运动（平移、旋转、翻折）"},{e:"Scaling up",z:"放大"},{e:"Shearing",z:"剪切"}],a:1,whye:"Only rigid motions keep a shape congruent — you can slide, turn or flip it, never stretch it.",why:"只有刚性运动保持全等：能平移、旋转、翻折，不能拉伸。"},
+  {q:"Two triangles look the same size in the drawing. Are they congruent?",qz:"图上两个三角形看起来一样大，它们全等吗？",o:[{e:"Yes, they look equal",z:"是，看着相等"},{e:"No — looks aren't proof; you need a rigid motion or a criterion",z:"不一定——看着相等不算，要能用运动重合或用判定"},{e:"Yes, if the drawing is neat",z:"是，只要图画得工整"},{e:"They can never be congruent",z:"它们永远不可能全等"}],a:1,whye:"Congruence is a guarantee, not an impression. Exactly the mistake section 1 hunts down.",why:"全等是保证，不是印象。这正是第 1 节要抓的错误。"}
+ ],
+ sss:[
+  {q:"AB=DE, BC=EF, AC=DF. Which criterion proves △ABC≅△DEF?",qz:"AB=DE、BC=EF、AC=DF，用哪条判定 △ABC≅△DEF？",o:[{e:"SSS",z:"SSS"},{e:"SAS",z:"SAS"},{e:"ASA",z:"ASA"},{e:"AAS",z:"AAS"}],a:0,whye:"Three pairs of equal sides — Side-Side-Side.",why:"三组边对应相等——边边边。"},
+  {q:"AB=DE, ∠B=∠E, BC=EF. Which criterion?",qz:"AB=DE、∠B=∠E、BC=EF，用哪条判定？",o:[{e:"SSS",z:"SSS"},{e:"SAS",z:"SAS"},{e:"ASA",z:"ASA"},{e:"HL",z:"HL"}],a:1,whye:"Two sides and the angle between them — Side-Angle-Side.",why:"两边和它们的夹角——边角边。"},
+  {q:"The book proves ∠B=∠C using AB=AC, BD=CD and AD=AD. What is AD?",qz:"课本用 AB=AC、BD=CD、AD=AD 证 ∠B=∠C。AD 是什么？",o:[{e:"A given length",z:"已知长度"},{e:"The hypotenuse",z:"斜边"},{e:"A common side shared by both triangles",z:"两个三角形共用的公共边"},{e:"A parallel line",z:"平行线"}],a:2,whye:"AD is the shared side — that's the third pair of equal sides the proof quietly uses.",why:"AD 是公共边，悄悄提供了第三组相等的边。"}
+ ],
+ iso:[
+  {q:"In △ABC, AB=AC and ∠B=70°. Find ∠C.",qz:"△ABC 中 AB=AC，∠B=70°，求 ∠C。",o:[{e:"70°",z:"70°"},{e:"110°",z:"110°"},{e:"40°",z:"40°"},{e:"55°",z:"55°"}],a:0,whye:"Equal sides give equal base angles, so ∠C=∠B=70°.",why:"等边对等角，所以 ∠C=∠B=70°。"},
+  {q:"One angle of an equilateral triangle is 60°. What are the other two?",qz:"等边三角形一个角是 60°，另外两个角是多少？",o:[{e:"60° and 60°",z:"60° 和 60°"},{e:"60° and 120°",z:"60° 和 120°"},{e:"30° and 90°",z:"30° 和 90°"},{e:"It depends",z:"不确定"}],a:0,whye:"All three angles of an equilateral triangle are 60° — it's the most symmetric isosceles triangle.",why:"等边三角形三个角都是 60°——它是最对称的等腰三角形。"}
+ ]
+};
+const ALLQ={};
+function quizBlock(list,key){
+ list.forEach((q,i)=>ALLQ[key+"_"+i]=q);
+ return '<div class="quiz"><div class="quiz-h"><b>'+L("Check yourself","马上练")+'</b>'+
+  '<span style="font-size:12px;color:var(--ink3)">'+L("Adapted from Khan Academy exercises","题目改编自 Khan Academy 练习")+'</span></div>'+
+  list.map((q,i)=>{
+   const k=key+"_"+i,ans=S["q_"+k];
+   const opts=q.o.map((o,j)=>'<button class="sec'+(ans!==undefined&&j===q.a?" ansok":"")+'" data-q="'+k+'" data-pick="'+j+'"'+(ans!==undefined?" disabled":"")+'>'+String.fromCharCode(65+j)+'. '+L(o.e,o.z)+'</button>').join('');
+   const fb=ans!==undefined?quizFb(q,ans):'';
+   return '<div class="qcard"><div class="qt">'+(i+1)+'. '+L(q.q,q.qz)+'</div><div class="qrow">'+opts+'</div><div class="fb'+(ans!==undefined?(' show '+(ans===q.a?'ok':'err')):'')+'" id="qf_'+k+'">'+fb+'</div></div>';
+  }).join('')+'</div>';
+}
+function quizFb(q,pick){
+ const ok=pick===q.a;
+ return '<span class="chip '+(ok?'ok':'no')+'">'+(ok?'✓ '+L("Correct","对了"):'✗ '+L("Answer: ","答案：")+String.fromCharCode(65+q.a))+'</span> '+L(q.whye,q.why);
+}
+function bindQuiz(root){
+ root.querySelectorAll("[data-q]").forEach(b=>{
+  const k=b.dataset.q;
+  if(S["q_"+k]!==undefined)return;
+  b.onclick=()=>{
+   const pick=+b.dataset.pick,q=ALLQ[k];
+   S["q_"+k]=pick;save();
+   const row=b.closest(".qcard");
+   row.querySelectorAll("[data-q]").forEach(x=>{x.disabled=true;if(+x.dataset.pick===q.a)x.classList.add("ansok")});
+   const fb=row.querySelector(".fb");
+   fb.className="fb show "+(pick===q.a?"ok":"err");
+   fb.innerHTML=quizFb(q,pick);
+  };
+ });
+}
 const WHY={base:L("Before you open the book, settle one thing: what does 'congruent' really mean? These clips use sliding, turning and flipping to show it. Then come back to the book.","翻开课本之前，先弄清一件事：到底什么叫『两个三角形全等』。下面几段用平移、旋转和翻折把它讲清楚。看完再回课本。"),
  sss:L("Your book says on p10: AB=AC, BD=CD, AD=AD, so △ABD≌△ACD. But have you asked — once all three sides are fixed, why is the shape fixed too? These clips explain that.","课本 p10 写着：因为 AB=AC、BD=CD、AD=AD，所以 △ABD≌△ACD。你可能没想过——三条边都定了，三角形的形状为什么就唯一？下面几段讲这件事。"),
  iso:L("The English version of this section. Watch the first group; if you have energy, watch the second.","课本这一节的英文版。先看前一组，有余力再看后一组。")};
@@ -263,9 +323,10 @@ function renderWhy(m){
  '<div class="box blue"><p>'+WHY.base+'</p></div>'+
  '<div class="note blue"><b>'+L("Remember this one","记住这一句")+'</b><br>'+L("Congruence means: one shape can be moved onto another by sliding, turning or flipping — without stretching it.","全等＝把一个图形平移、旋转或翻折之后，能和另一个完全重合；中间不许拉伸。")+'</div>'+
  '<h3>'+L("Watch these","先看这几段")+'</h3>'+videoBlock(VIDEO.base)+
+ quizBlock(Q.base,"base")+
  sayHook("base","What does congruence mean? Say it in your own words, without using the word itself.","全等到底是什么意思？不用这个词，说一遍。")+
  '<div class="note">'+L("Done? Next up: some claims you can prove, and some that only look true. Can you tell them apart?","看完回来。下面有几句话，有的能证明，有的只是看着像。分得清吗？")+'</div>';
- bindVideos(m);bindSay(m);
+ bindVideos(m);bindSay(m);bindQuiz(m);
 }
 /* 1 · 三栏诊断 */
 const DIAG=[
@@ -344,11 +405,13 @@ function renderVideo(m){
  m.innerHTML='<div class="sec-id">STEP 4</div><h2>'+L("Watch it in English","听英文再过一遍")+'</h2>'+
  '<p class="lead">'+L("First group: why congruence works. Second group: your textbook section in English.","上面一组讲全等为什么成立；下面一组是课本这一节的英文版。")+'</p>'+
  '<div class="step">'+L("Part 1 · why it works","第一组 · 它为什么成立")+'</div>'+videoBlock(VIDEO.sss)+
+ quizBlock(Q.sss,"sss")+
  sayHook("sss","Your book uses SSS on p10 but never says why. Now — can you explain why it works?","课本 p10 直接甩出 SSS，没解释。现在你能讲清它凭什么成立吗？")+
  '<div class="step">'+L("Part 2 · your book in English","第二组 · 课本这一节的英文版")+'</div>'+videoBlock(VIDEO.iso)+
+ quizBlock(Q.iso,"iso")+
  sayHook("iso","One of the five judgments asks you to trust a picture. Go back and judge that one again.","前面五条判断里有一条是『看图就当结论』。回去把那条重判一次。",'<button class="sec" data-jumpdiag>'+L("Go re-judge","回去重判")+'</button>')+
  '<p class="src">'+L("In the order of section 1.1, p10–p11.","按课本 1.1 的顺序排，p10–p11。")+'</p>';
- bindVideos(m);bindSay(m);
+ bindVideos(m);bindSay(m);bindQuiz(m);
 }
 /* 5 · SOLO 开放题 */
 const SOLO_Q=[
