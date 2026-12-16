@@ -179,7 +179,7 @@ body.lang-zh .kw-btn .en,body.lang-zh .kw-backup button .en,body.lang-zh .kw-bad
 
 <div class="kw-secbar">
   <h2><span class="en">Course contents</span><span class="zh">课程内容</span></h2>
-  <span class="count"><span class="en">6 units · 2 ready to study</span><span class="zh">6 个单元 · 2 个已可学习</span></span>
+  <span class="count"><span class="en">6 units · all ready to study</span><span class="zh">6 个单元 · 全部已可学习</span></span>
 </div>
 <div class="kw-grid" id="kwGrid"></div>
 
@@ -219,14 +219,14 @@ const CH=[
    ['Inequalities & functions','不等式与一次函数','sample-ineq-function.html'],
    ['Inequality systems','一元一次不等式组','sample-ineq-system.html']
   ]},
- {k:'ch03',no:'03',en:'Translation & Rotation',zh:'图形的平移与旋转',periods:5,ready:false,
-  L:[['Translation','图形的平移'],['Rotation','图形的旋转'],['Central symmetry','中心对称'],['Pattern design','简单的图案设计']]},
- {k:'ch04',no:'04',en:'Factorisation',zh:'因式分解',periods:3,ready:false,
-  L:[['Factorisation','因式分解'],['Common factor','提公因式法'],['Formulae','公式法']]},
- {k:'ch05',no:'05',en:'Fractions & Fractional Equations',zh:'分式与分式方程',periods:4,ready:false,
-  L:[['Fractions','认识分式'],['Multiply & divide','分式的乘除法'],['Add & subtract','分式的加减法'],['Fractional equations','分式方程']]},
- {k:'ch06',no:'06',en:'Parallelograms',zh:'平行四边形',periods:4,ready:false,
-  L:[['Parallelogram properties','平行四边形的性质'],['Parallelogram tests','平行四边形的判定'],['Triangle midline','三角形的中位线'],['Polygon angles','多边形内角和与外角和']]},
+ {k:'ch03',no:'03',en:'Translation & Rotation',zh:'图形的平移与旋转',periods:5,ready:true,
+  L:[['Translation','图形的平移','sample-translation.html'],['Rotation','图形的旋转','sample-rotation.html'],['Central symmetry','中心对称','sample-central-symmetry.html'],['Pattern design','简单的图案设计','sample-pattern.html']]},
+ {k:'ch04',no:'04',en:'Factorisation',zh:'因式分解',periods:3,ready:true,
+  L:[['Factorisation','因式分解','sample-factorisation.html'],['Common factor','提公因式法','sample-common-factor.html'],['Formulae','公式法','sample-formulae.html']]},
+ {k:'ch05',no:'05',en:'Fractions & Fractional Equations',zh:'分式与分式方程',periods:4,ready:true,
+  L:[['Fractions','认识分式','sample-fractions.html'],['Multiply & divide','分式的乘除法','sample-fraction-muldiv.html'],['Add & subtract','分式的加减法','sample-fraction-addsub.html'],['Fractional equations','分式方程','sample-fraction-eq.html']]},
+ {k:'ch06',no:'06',en:'Parallelograms',zh:'平行四边形',periods:4,ready:true,
+  L:[['Parallelogram properties','平行四边形的性质','sample-parallelogram-props.html'],['Parallelogram tests','平行四边形的判定','sample-parallelogram-tests.html'],['Triangle midline','三角形的中位线','sample-midline.html'],['Polygon angles','多边形内角和与外角和','sample-polygon-angles.html']]},
 ];
 
 function load(k){try{const r=localStorage.getItem('bnu8_'+k+'_state');if(r)return JSON.parse(r);}catch(e){}return null;}
