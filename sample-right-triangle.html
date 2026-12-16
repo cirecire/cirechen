@@ -105,6 +105,15 @@ textarea{width:100%;min-height:90px;resize:vertical;line-height:1.7}
 .task{margin:22px 0;padding:24px 26px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
 .gp{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:15.5px;padding:7px 0;line-height:1.75}
 .gp b{color:var(--purple);font-weight:700}
+.quiz{margin:18px 0;padding:18px 20px;background:var(--soft);border-radius:16px}
+.quiz-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.quiz-h b{font-size:15px;color:var(--purple)}
+.quiz .qcard{background:var(--card);margin:12px 0}
+.quiz button.sec[data-pick]:disabled{cursor:default;opacity:.55}
+.quiz button.sec.ansok{border-color:var(--ok);color:var(--ok);opacity:1;font-weight:700}
+.qscore{margin-top:10px;font-size:14px;color:var(--ink2);font-weight:600}
+.srcbar{max-width:1200px;margin:0 auto;padding:0 32px 30px;font-size:12px;color:var(--ink3);text-align:center;line-height:1.7}
+.srcbar a{color:var(--accent);text-decoration:none}
 .foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
 @media(max-width:820px){.wrap{grid-template-columns:1fr;gap:14px;padding:18px 16px 50px}nav{position:static}main{padding:24px 20px 32px}h2{font-size:25px}.h-t{font-size:22px}header{padding:18px 20px}}
 </style>
@@ -132,6 +141,10 @@ textarea{width:100%;min-height:90px;resize:vertical;line-height:1.7}
 </nav>
 
 <main id="main"></main>
+</div>
+<div class="srcbar">
+ <span class="zh">视频来自 Khan Academy，题目依其思路改编。所有 Khan Academy 内容均可在 <a href="https://www.khanacademy.org" target="_blank" rel="noopener">khanacademy.org</a> 免费观看 · 署名 CC BY-NC-SA 4.0</span>
+ <span class="en">Videos from Khan Academy; practice adapted from its exercises. All Khan Academy content is available for free at <a href="https://www.khanacademy.org" target="_blank" rel="noopener">www.khanacademy.org</a> · CC BY-NC-SA 4.0</span>
 </div>
 
 <script>
@@ -174,6 +187,56 @@ const VIDEO={
   {id:"rt_4545",t:"45-45-90 triangle side ratios",zh:"45-45-90 side ratios",c:"ext",why:L("What happens when isosceles meets a right angle — a hook for the next section.","等腰碰上直角会怎样——留个钩子，下一节接着走。")}
  ]
 };
+/* ===== 站内即时练习：参考可汗对应技能题型改编，视频看完就做，不跳转 ===== */
+const Q={
+ base:[
+  {q:"∠A=32° and ∠B=58° in a triangle. What is ∠C?",qz:"三角形中 ∠A=32°、∠B=58°，∠C 是多少？",o:[{e:"90°",z:"90°"},{e:"80°",z:"80°"},{e:"100°",z:"100°"},{e:"32°",z:"32°"}],a:0,whye:"180−32−58=90°. One angle is 90°, so it's a right triangle.",why:"180−32−58=90°。有一个角是 90°，所以是直角三角形。"},
+  {q:"Two acute angles add up to 90°. They are called…",qz:"两个锐角加起来是 90°，它们叫做……",o:[{e:"complementary",z:"互余"},{e:"supplementary",z:"互补"},{e:"equal",z:"相等"},{e:"vertical",z:"对顶角"}],a:0,whye:"Adding to 90° is complementary; adding to 180° is supplementary.",why:"和为 90° 叫互余；和为 180° 叫互补。"}
+ ],
+ pyth:[
+  {q:"A right triangle has legs 9 and 12. The hypotenuse is…",qz:"直角三角形两直角边是 9 和 12，斜边是……",o:[{e:"13",z:"13"},{e:"15",z:"15"},{e:"21",z:"21"},{e:"√21",z:"√21"}],a:1,whye:"9²+12²=81+144=225=15².",why:"9²+12²=81+144=225=15²。"},
+  {q:"Sides are 7, 24, 25. Is it a right triangle?",qz:"三边是 7、24、25，是直角三角形吗？",o:[{e:"Yes — 7²+24²=25²",z:"是——7²+24²=25²"},{e:"No",z:"不是"},{e:"Only if it's drawn right",z:"要画成直角才是"},{e:"Can't tell from sides",z:"光看边判断不了"}],a:0,whye:"7²+24²=49+576=625=25² — the converse of Pythagoras decides it.",why:"7²+24²=49+576=625=25²——勾股逆定理判定的。"},
+  {q:"Hypotenuse 10, one leg 6. The other leg is…",qz:"斜边 10，一条直角边 6，另一条直角边是……",o:[{e:"4",z:"4"},{e:"8",z:"8"},{e:"√136",z:"√136"},{e:"6",z:"6"}],a:1,whye:"10²−6²=100−36=64=8².",why:"10²−6²=100−36=64=8²。"}
+ ],
+ hl:[
+  {q:"Two right triangles have equal hypotenuse and equal one leg. Which criterion?",qz:"两个直角三角形斜边相等、一条直角边相等，用哪条判定？",o:[{e:"HL",z:"HL"},{e:"SSS",z:"SSS"},{e:"AAA",z:"AAA"},{e:"Not enough",z:"条件不够"}],a:0,whye:"Hypotenuse-Leg — works only in right triangles.",why:"斜边、直角边——HL，只在直角三角形里成立。"},
+  {q:"Why does HL work at all? Because…",qz:"HL 凭什么成立？因为……",o:[{e:"the right angle lets Pythagoras fix the third side, so it becomes SSS",z:"有直角，勾股定理就把第三边定死了，于是变成 SSS"},{e:"SSA always proves congruence",z:"SSA 本来就能证全等"},{e:"two sides are always enough in any triangle",z:"任何三角形两条边都够"},{e:"right triangles have no angles to compare",z:"直角三角形没有角可比"}],a:0,whye:"Equal hypotenuse + equal leg → Pythagoras gives the other leg equal → three sides → SSS.",why:"斜边和一条直角边相等 → 勾股算出另一条直角边也相等 → 三边 → SSS。"}
+ ],
+ use:[
+  {q:"A 5 m ladder leans on a wall, foot 3 m out. How high does it reach?",qz:"5 米的梯子靠墙，梯脚离墙 3 米，梯子够到多高？",o:[{e:"4 m",z:"4 米"},{e:"3 m",z:"3 米"},{e:"5 m",z:"5 米"},{e:"√34 m",z:"√34 米"}],a:0,whye:"5²−3²=25−9=16=4². The ladder is the hypotenuse.",why:"5²−3²=25−9=16=4²。梯子是斜边。"}
+ ]
+};
+const ALLQ={};
+function quizBlock(list,key){
+ list.forEach((q,i)=>ALLQ[key+"_"+i]=q);
+ return '<div class="quiz"><div class="quiz-h"><b>'+L("Check yourself","马上练")+'</b>'+
+  '<span style="font-size:12px;color:var(--ink3)">'+L("Adapted from Khan Academy exercises","题目改编自 Khan Academy 练习")+'</span></div>'+
+  list.map((q,i)=>{
+   const k=key+"_"+i,ans=S["q_"+k];
+   const opts=q.o.map((o,j)=>'<button class="sec'+(ans!==undefined&&j===q.a?" ansok":"")+'" data-q="'+k+'" data-pick="'+j+'"'+(ans!==undefined?" disabled":"")+'>'+String.fromCharCode(65+j)+'. '+L(o.e,o.z)+'</button>').join('');
+   const fb=ans!==undefined?quizFb(q,ans):'';
+   return '<div class="qcard"><div class="qt">'+(i+1)+'. '+L(q.q,q.qz)+'</div><div class="qrow">'+opts+'</div><div class="fb'+(ans!==undefined?(' show '+(ans===q.a?'ok':'err')):'')+'" id="qf_'+k+'">'+fb+'</div></div>';
+  }).join('')+'</div>';
+}
+function quizFb(q,pick){
+ const ok=pick===q.a;
+ return '<span class="chip '+(ok?'ok':'no')+'">'+(ok?'✓ '+L("Correct","对了"):'✗ '+L("Answer: ","答案：")+String.fromCharCode(65+q.a))+'</span> '+L(q.whye,q.why);
+}
+function bindQuiz(root){
+ root.querySelectorAll("[data-q]").forEach(b=>{
+  const k=b.dataset.q;
+  if(S["q_"+k]!==undefined)return;
+  b.onclick=()=>{
+   const pick=+b.dataset.pick,q=ALLQ[k];
+   S["q_"+k]=pick;save();
+   const row=b.closest(".qcard");
+   row.querySelectorAll("[data-q]").forEach(x=>{x.disabled=true;if(+x.dataset.pick===q.a)x.classList.add("ansok")});
+   const fb=row.querySelector(".fb");
+   fb.className="fb show "+(pick===q.a?"ok":"err");
+   fb.innerHTML=quizFb(q,pick);
+  };
+ });
+}
 const WHY={base:L("Flip a true sentence — does the flipped one still hold? This section is all about that: 'back and forth'. Start with two clips about angles and complementary angles.","把一句对的话倒过来说，倒过来那句还对吗？直角三角形这一节，就围着这种「正过来、倒过来」打转。先看两段关于角和互余的。"),
  pyth:L("On p21 your book does something clever to prove the converse of Pythagoras: it builds a right triangle first, then proves it congruent. To get that move, watch the Pythagorean theorem itself.","课本 p21 证勾股逆定理时做了一件聪明事：先另造一个直角三角形，再证它和原来的全等。要懂这招，先看勾股定理本身。"),
  hl:L("The HL test on p25 actually comes back to Pythagoras and SSS. Watch these and you'll see HL isn't a rule out of nowhere.","课本 p25 的 HL 判定，证明其实绕回勾股和 SSS。看懂这组，你就明白 HL 不是凭空冒出来的新规矩。")};
@@ -268,9 +331,10 @@ function renderInverse(m){
  '<div class="note"><b>'+L("Careful — flipping is not free","当心——倒过来不白送")+'</b><br>'+
  L("If a=b then a²=b² — true. Flip it: if a²=b² then a=b — not always, because a could be negative. A true sentence can have a false flip. So the flipped one must be proved on its own.","如果 a=b，那么 a²=b²——对。倒过来：如果 a²=b²，那么 a=b——不一定，a 可能是负数。对的话倒过来未必对，所以倒过来那句要单独证。")+'</div>'+
  '<h3>'+L("Watch these","先看这两段")+'</h3>'+videoBlock(VIDEO.base)+
+ quizBlock(Q.base,"base")+
  sayHook("base","What is the difference between a statement and its converse? Explain with the a=b example.","一句话和它倒过来的话，差在哪？用 a=b 那个例子讲一遍。")+
  '<div class="note">'+L("That back-and-forth is called a converse. Next: can you tell, without calculating, whether a triangle is right?","这种正过来、倒过来叫互逆。下面看看：不算的话，你能判断一个三角形是不是直角吗？")+'</div>';
- bindVideos(m);bindSay(m);
+ bindVideos(m);bindSay(m);bindQuiz(m);
 }
 /* 1 · 诊断 */
 const DIAG=[
@@ -348,12 +412,15 @@ function renderVideo(m){
  m.innerHTML='<div class="sec-id">STEP 4</div><h2>'+L("Watch it in English","听英文再过一遍")+'</h2>'+
  '<p class="lead">'+L("Three groups: why the Pythagorean theorem works, HL and congruence, then using them.","三组：勾股为什么成立、HL 与全等、拿来怎么用。")+'</p>'+
  '<div class="step">'+L("Part 1 · why Pythagoras works","第一组 · 勾股为什么成立")+'</div>'+videoBlock(VIDEO.pyth)+
+ quizBlock(Q.pyth,"pyth")+
  sayHook("pyth","Your book proves the converse by building a right triangle. Now — explain the Pythagorean theorem itself in your own words.","课本证逆定理靠「造一个直角三角形」。现在用自己的话讲清勾股定理本身。")+
  '<div class="step">'+L("Part 2 · HL and congruence","第二组 · HL 与全等")+'</div>'+videoBlock(VIDEO.hl)+
+ quizBlock(Q.hl,"hl")+
  sayHook("hl","HL only works for right triangles. Why does the hypotenuse plus one leg fix the whole triangle?","HL 只在直角三角形里成立。为什么斜边加一条直角边，就能定死整个三角形？",'<button class="sec" data-jumpdiag>'+L("Go re-judge","回去重判")+'</button>')+
  '<div class="step">'+L("Part 3 · using them","第三组 · 拿来用")+'</div>'+videoBlock(VIDEO.use)+
+ quizBlock(Q.use,"use")+
  '<p class="src">'+L("In the order of section 3, p20–p26.","按课本第 3 节顺序，p20–p26。")+'</p>';
- bindVideos(m);bindSay(m);
+ bindVideos(m);bindSay(m);bindQuiz(m);
 }
 /* 5 · SOLO 开放题 */
 const SOLO_Q=[
