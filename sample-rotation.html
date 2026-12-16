@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>3.2 图形的旋转 · Rotation</title>
+<style>
+/* 鲜艳活力版：可汗的秩序与大圆角 + GTA6 日落暖色/霓虹青紫的多点点缀。给初高中生，抓眼但不做成夜店。 */
+:root{
+ --page:#F5F7FE;--card:#FFFFFF;--soft:#EDF2FF;
+ --ink:#1A1F36;--ink2:#59637E;--ink3:#8A94AD;
+ --accent:#2F6BFF;--accent-deep:#3730A3;--accent-soft:#E7EEFF;
+ --g1:#4F46E5;--g2:#2563EB;--g3:#0EA5E9;              /* 标题蓝紫渐变 */
+ --orange:#FF6A3D;--pink:#F5328B;--purple:#7C3AED;--teal:#0BB5A6;--gold:#F5A800; /* 多巴胺点缀 */
+ --line:#E3E9F6;--line2:#CCD5EA;
+ --ok:#0E9F6E;--err:#E5342B;--warn:#C97A00;
+ --shadow:0 6px 24px rgba(49,46,129,.08);
+}
+[data-theme=dark]{
+ --page:#12102A;--card:#1C1A38;--soft:#26224A;
+ --ink:#F5F3FF;--ink2:#BCB6DB;--ink3:#8D87B5;
+ --accent:#8A99FF;--accent-deep:#CFC3FF;--accent-soft:#2A2560;
+ --g1:#A78BFA;--g2:#7C8BFF;--g3:#38D9F0;
+ --orange:#FF9A6C;--pink:#FF6BA6;--purple:#B79BFF;--teal:#4DE5D4;--gold:#FFD166;
+ --line:#322E58;--line2:#45406E;
+ --ok:#5FE0AE;--err:#FF8A79;--warn:#FFD166;
+ --shadow:0 6px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Lato,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--page);color:var(--ink);line-height:1.75;font-size:17px;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:36px 32px 80px;display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--card);border-radius:20px;padding:24px 30px;box-shadow:var(--shadow);flex-wrap:wrap}
+.h-t{font-size:26px;font-weight:700;letter-spacing:.2px;line-height:1.3;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-t .en{-webkit-text-fill-color:var(--ink3)}
+.h-s{font-size:14px;color:var(--ink2);margin-top:6px}
+.controls{display:flex;gap:12px;flex-wrap:wrap}
+.segment{display:flex;gap:3px;background:var(--soft);border-radius:999px;padding:4px}
+.segment button{font-family:inherit;font-size:13.5px;border:none;background:transparent;color:var(--ink2);padding:7px 15px;cursor:pointer;border-radius:999px;transition:background .15s,color .15s}
+.segment button.on{background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;font-weight:700}
+nav{background:var(--card);border-radius:20px;padding:14px 12px;box-shadow:var(--shadow);position:sticky;top:20px}
+.nav-h{font-size:11.5px;color:var(--ink3);letter-spacing:1.2px;text-transform:uppercase;margin:6px 14px 10px}
+.nav-i{display:flex;gap:12px;align-items:center;padding:11px 14px;border-radius:14px;font-size:14.5px;color:var(--ink2);cursor:pointer;margin-bottom:2px;transition:background .15s,color .15s}
+.nav-i:hover{background:var(--soft);color:var(--ink)}
+.nav-i .n{font-size:13px;color:var(--ink3);min-width:16px;font-variant-numeric:tabular-nums;font-weight:700}
+.nav-i.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.nav-i.on .n{color:var(--accent)}
+main{background:var(--card);border-radius:20px;padding:38px 42px 46px;box-shadow:var(--shadow);min-height:70vh}
+.sec-id{font-size:13px;color:#C81E6D;font-weight:700;letter-spacing:.6px;margin-bottom:12px}
+h2{font-size:30px;font-weight:700;line-height:1.35;margin:0 0 18px;background:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2 .en{-webkit-text-fill-color:var(--ink2)}
+h3{font-size:18px;font-weight:700;margin:30px 0 12px;color:var(--ink)}
+p{font-size:17px;line-height:1.8;margin:14px 0}
+.lead{font-size:17px;color:var(--ink2);margin-bottom:20px;line-height:1.8}
+.step{display:inline-block;font-size:13.5px;color:#fff;font-weight:700;letter-spacing:.3px;background:linear-gradient(100deg,var(--g1),var(--g2));padding:7px 16px;border-radius:999px;margin-bottom:16px}
+.box{margin:20px 0}
+.note{margin:18px 0;padding:16px 20px;background:var(--soft);border-radius:16px;font-size:16px;line-height:1.8;color:var(--ink2)}
+.src{font-size:13px;color:var(--ink3);padding-top:12px;margin-top:16px;border-top:1px solid var(--line)}
+.en{display:none}
+body.lang-en .en{display:inline}
+body.lang-en .zh{display:none}
+body.lang-mix .en{display:block;color:var(--ink2);font-size:.9em;line-height:1.65}
+body.lang-mix .zh{display:block}
+body.lang-mix h2 .zh,body.lang-mix h3 .zh{margin-top:2px}
+body.lang-mix .h-t .en,body.lang-mix .h-s .en,body.lang-mix button .en,body.lang-mix button .zh,
+body.lang-mix .chip .en,body.lang-mix .chip .zh,body.lang-mix .step .en,body.lang-mix .step .zh{display:inline}
+body.lang-mix .h-t .en,body.lang-mix .h-s .en{margin-left:.5em;font-size:.72em}
+body.lang-mix button .en,body.lang-mix button .zh,body.lang-mix .chip .en,body.lang-mix .chip .zh{margin-left:.4em}
+body.lang-mix .step .en{color:#fff;margin:0 .35em}
+body.lang-mix .step .en:after{content:" · "}
+.vid{margin:14px 0;background:var(--soft);border-radius:16px;padding:16px 18px}
+.vid-h{padding:0 0 10px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.vid-h .title{font-weight:700;color:var(--ink);font-size:16px}
+.vid-h .meta{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.tag{font-size:12px;padding:4px 11px;border-radius:999px;background:var(--card);color:var(--ink2);font-weight:600}
+.tag.base{color:#fff;background:#6D28D9}
+.tag.core{color:#fff;background:#0B7A70}
+.ytwrap{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden}
+.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+button.act{font-family:inherit;font-size:14px;cursor:pointer;border:none;border-radius:999px;padding:11px 22px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;font-weight:700;transition:filter .15s,transform .1s}
+button.act:hover{filter:brightness(1.12)}
+button.act:active{transform:translateY(1px)}
+button.sec{font-family:inherit;font-size:13.5px;cursor:pointer;border:1.5px solid var(--line2);background:var(--card);color:var(--accent);border-radius:999px;padding:9px 17px;font-weight:600}
+button.sec:hover{border-color:var(--accent);background:var(--accent-soft)}
+.inv{margin:20px 0;padding:22px 24px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
+.inv .lbl{font-size:13px;color:var(--purple);font-weight:700;margin-bottom:10px}
+.rule{counter-reset:r}
+.rule .ri{position:relative;padding:12px 0 12px 44px;font-size:17px;line-height:1.8;border-bottom:1px solid var(--line)}
+.rule .ri:before{counter-increment:r;content:counter(r);position:absolute;left:0;top:12px;width:28px;height:28px;background:linear-gradient(100deg,var(--g1),var(--g2));color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:700}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:15px;margin:18px 0;border-radius:16px;overflow:hidden;background:var(--soft)}
+.tbl th,.tbl td{border:none;border-bottom:1px solid var(--line);padding:13px 16px;text-align:left;vertical-align:top;line-height:1.7}
+.tbl th{font-weight:700;font-size:13.5px;color:var(--ink2);background:var(--soft)}
+.chip{display:inline-block;font-size:12.5px;padding:3px 12px;border-radius:999px;background:var(--soft);color:var(--ink2);margin-left:6px;font-weight:600}
+.chip.ok{color:var(--ok)}.chip.mid{color:var(--warn)}.chip.no{color:var(--err)}
+.qrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+input[type=text],textarea{font-family:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);color:var(--ink)}
+input[type=text]{width:100px}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{width:100%;min-height:90px;resize:vertical;line-height:1.7}
+.qcard{margin:18px 0;padding:20px 22px;background:var(--soft);border-radius:16px}
+.qt{font-size:16.5px;margin-bottom:12px;line-height:1.75}
+.fb{margin-top:12px;font-size:14.5px;padding:10px 14px;border-radius:12px;display:none;line-height:1.7}
+.fb.show{display:block}.fb.ok{background:var(--soft);color:var(--ok)}.fb.err{background:var(--soft);color:var(--err)}.fb.hint{background:var(--soft);color:var(--warn)}
+.solo{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.solo .lv{font-size:13.5px;color:var(--pink);font-weight:700;min-width:22px}
+.task{margin:22px 0;padding:24px 26px;background:linear-gradient(135deg,var(--accent-soft),var(--soft));border-radius:16px}
+.gp{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:15.5px;padding:7px 0;line-height:1.75}
+.gp b{color:var(--purple);font-weight:700}
+.quiz{margin:18px 0;padding:18px 20px;background:var(--soft);border-radius:16px}
+.quiz-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.quiz-h b{font-size:15px;color:var(--purple)}
+.quiz .qcard{background:var(--card);margin:12px 0}
+.quiz button.sec[data-pick]:disabled{cursor:default;opacity:.55}
+.quiz button.sec.ansok{border-color:var(--ok);color:var(--ok);opacity:1;font-weight:700}
+.qscore{margin-top:10px;font-size:14px;color:var(--ink2);font-weight:600}
+.srcbar{max-width:1200px;margin:0 auto;padding:0 32px 30px;font-size:12px;color:var(--ink3);text-align:center;line-height:1.7}
+.srcbar a{color:var(--accent);text-decoration:none}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+@media(max-width:820px){.wrap{grid-template-columns:1fr;gap:14px;padding:18px 16px 50px}nav{position:static}main{padding:24px 20px 32px}h2{font-size:25px}.h-t{font-size:22px}header{padding:18px 20px}}
+</style>
+</head>
+<body class="lang-en">
+<div class="wrap">
+<header>
+ <div>
+  <div class="h-t"><span class="en">Ch.1 · Proofs about triangles</span><span class="zh">第 1 章 · 三角形的证明</span></div>
+  <div class="h-s"><span class="en">3.2 Rotation · BNUE G8B p75–p80</span><span class="zh">3.2 图形的旋转 · 北师大版八下 p75–p80</span></div>
+ </div>
+ <div class="controls">
+  <div class="segment" id="langseg">
+   <button data-lang="en" class="on">EN</button><button data-lang="mix">双语</button><button data-lang="zh">中</button>
+  </div>
+  <div class="segment" id="themseg">
+   <button data-theme="auto">自动</button><button data-theme="light">亮</button><button data-theme="dark">暗</button>
+  </div>
+ </div>
+</header>
+
+<nav>
+ <div class="nav-h"><span class="en">HOW THIS SECTION FLOWS</span><span class="zh">这一节怎么走</span></div>
+ <div id="nav"></div>
+</nav>
+
+<main id="main"></main>
+</div>
+<div class="srcbar">
+ <span class="zh">视频来自 Khan Academy，题目依其思路改编。所有 Khan Academy 内容均可在 <a href="https://www.khanacademy.org" target="_blank" rel="noopener">khanacademy.org</a> 免费观看 · 署名 CC BY-NC-SA 4.0</span>
+ <span class="en">Videos from Khan Academy; practice adapted from its exercises. All Khan Academy content is available for free at <a href="https://www.khanacademy.org" target="_blank" rel="noopener">www.khanacademy.org</a> · CC BY-NC-SA 4.0</span>
+</div>
+
+<script>
+
+/* ===== 视频库：全部经 noembed 二次确认为 Khan Academy 官方频道 ===== */
+const YT={
+ transform_test:"6p1lweGactg",    /* Testing similarity through transformations */
+ translate_pts:"SxxzfojT1Pw",     /* Translating points (rigid motion contrast) */
+ reflect_pts:"F77xiSlCehI",       /* Reflecting points (rigid motion contrast) */
+ dilate:"CySwZBgM_j4"             /* Dilating algebraically (contrast: not rigid) */
+};
+const VIDEO={
+ base:[
+  {id:"transform_test",t:"Transformations preserve shape",zh:"变换保持形状",c:"base",why:L("A rotation, like a translation, is a rigid motion — lengths and angles stay the same.","旋转和平移一样是刚性变换——长度、角度都不变。")},
+  {id:"reflect_pts",t:"Reflecting points",zh:"作对称点",c:"base",why:L("Compare reflection with rotation: both turn the figure, but one flips and one spins.","对比轴对称与旋转：都改变方向，但一个翻折、一个转动。")}
+ ],
+ rule:[
+  {id:"translate_pts",t:"Translating points",zh:"平移点",c:"core",why:L("Translation slides; rotation turns about a fixed centre. Seeing them side by side fixes the difference.","平移是滑动；旋转绕定点转动。放一起看，区别就清楚了。")},
+  {id:"dilate",t:"Dilating algebraically about a point",zh:"关于一点的位似",c:"ext",why:L("Dilation changes size — it is NOT rigid. Contrast it with rotation to see what 'preserve length' really means.","位似会改大小——不是刚性变换。和旋转对比，才懂『保持长度』是什么意思。")}
+ ],
+ use:[]
+};
+const Q={
+ base:[
+  {q:"During a rotation, what stays the same?",qz:"旋转过程中，什么保持不变？",o:[{e:"Lengths and angles",z:"长度和角度"},{e:"The position",z:"位置"},{e:"The direction it faces",z:"朝向"},{e:"The distance from every point to the origin",z:"每个点到原点的距离都一样"}],a:0,whye:"A rotation is rigid: lengths and angles are preserved, so the shape is congruent.",why:"旋转是刚性变换：长度角度都保住，所以图形全等。"},
+  {q:"A point is rotated 90° counterclockwise about the origin. Which rule fits?",qz:"点绕原点逆时针旋转 90°，符合哪条规则？",o:[{e:"(x,y) → (−y,x)",z:"(x,y) → (−y,x)"},{e:"(x,y) → (y,−x)",z:"(x,y) → (y,−x)"},{e:"(x,y) → (−x,−y)",z:"(x,y) → (−x,−y)"},{e:"(x,y) → (x+90,y)",z:"(x,y) → (x+90,y)"}],a:0,whye:"Counterclockwise 90°: (x,y) becomes (−y,x). Clockwise is (y,−x).",why:"逆时针 90°：(x,y) 变成 (−y,x)。顺时针是 (y,−x)。"}
+ ],
+ rule:[
+  {q:"Which of these is NOT a rigid motion?",qz:"下面哪个不是刚性变换？",o:[{e:"Dilation (scaling)",z:"位似（缩放）"},{e:"Translation",z:"平移"},{e:"Rotation",z:"旋转"},{e:"Reflection",z:"轴对称"}],a:0,whye:"Dilation changes lengths, so it is not rigid. The other three preserve the shape.",why:"位似改变长度，不是刚性变换。其余三种都保持形状。"}
+ ],
+ use:[]
+};
+const WHY={
+ base:L("The book p75–p80 builds rotation from everyday turns — a windmill, a clock hand — to a precise rule: centre, angle, direction.","课本 p75–p80 从风车、钟表指针这些日常转动，讲到精确规则：旋转中心、角度、方向。"),
+ rule:L("Three things decide a rotation: the centre, the angle, and the direction (clockwise or counterclockwise). Miss one and the image is different.","决定旋转的三件事：旋转中心、角度、方向（顺时针或逆时针）。少一个，像点就不同。"),
+ use:L("Rotation is rigid — it keeps lengths and angles. That's why the book uses it to prove congruence and build patterns later.","旋转是刚性变换——保长度保角度。所以课本用它证全等、后面又用它拼图案。")};
+
+const SECTIONS=[
+ {id:"turn",n:"0",t:"从转动说起",et:"Start with a turn"},
+ {id:"three",n:"1",t:"三件事定一次旋转",et:"Three things decide a rotation"},
+ {id:"diag",n:"2",t:"哪句说得对",et:"Which claims hold"},
+ {id:"draw",n:"3",t:"动手画一个旋转",et:"Draw a rotation"},
+ {id:"video",n:"4",t:"英文视频",et:"Watch in English"},
+ {id:"solo",n:"5",t:"试试你能写到哪一步",et:"How far can you go"},
+ {id:"task",n:"6",t:"讲给学弟听",et:"Teach a younger student"}
+];
+
+const ALLQ={};
+function quizBlock(list,key){
+ list.forEach((q,i)=>ALLQ[key+"_"+i]=q);
+ return '<div class="quiz"><div class="quiz-h"><b>'+L("Check yourself","马上练")+'</b>'+
+  '<span style="font-size:12px;color:var(--ink3)">'+L("Adapted from Khan Academy exercises","题目改编自 Khan Academy 练习")+'</span></div>'+
+  list.map((q,i)=>{
+   const k=key+"_"+i,ans=S["q_"+k];
+   const opts=q.o.map((o,j)=>'<button class="sec'+(ans!==undefined&&j===q.a?" ansok":"")+'" data-q="'+k+'" data-pick="'+j+'"'+(ans!==undefined?" disabled":"")+'>'+String.fromCharCode(65+j)+'. '+L(o.e,o.z)+'</button>').join('');
+   const fb=ans!==undefined?quizFb(q,ans):'';
+   return '<div class="qcard"><div class="qt">'+(i+1)+'. '+L(q.q,q.qz)+'</div><div class="qrow">'+opts+'</div><div class="fb'+(ans!==undefined?(' show '+(ans===q.a?'ok':'err')):'')+'" id="qf_'+k+'">'+fb+'</div></div>';
+  }).join('')+'</div>';
+}
+function quizFb(q,pick){
+ const ok=pick===q.a;
+ return '<span class="chip '+(ok?'ok':'no')+'">'+(ok?'✓ '+L("Correct","对了"):'✗ '+L("Answer: ","答案：")+String.fromCharCode(65+q.a))+'</span> '+L(q.whye,q.why);
+}
+function bindQuiz(root){
+ root.querySelectorAll("[data-q]").forEach(b=>{
+  const k=b.dataset.q;
+  if(S["q_"+k]!==undefined)return;
+  b.onclick=()=>{
+   const pick=+b.dataset.pick,q=ALLQ[k];
+   S["q_"+k]=pick;save();
+   const row=b.closest(".qcard");
+   row.querySelectorAll("[data-q]").forEach(x=>{x.disabled=true;if(+x.dataset.pick===q.a)x.classList.add("ansok")});
+   const fb=row.querySelector(".fb");
+   fb.className="fb show "+(pick===q.a?"ok":"err");
+   fb.innerHTML=quizFb(q,pick);
+  };
+ });
+}
+
+const KEY="bnu8_sample_rotation";
+let S=(function(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}})();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function L(a,b){return '<span class="en">'+a+'</span><span class="zh">'+b+'</span>'}
+function PH(en,zh){return document.body.classList.contains('lang-en')?en:zh}
+
+function renderNav(){
+ document.getElementById("nav").innerHTML=SECTIONS.map(s=>
+  '<div class="nav-i '+(cur===s.id?'on':'')+'" data-go="'+s.id+'"><span><span class="n">'+s.n+'</span> '+L(s.et,s.t)+'</span>'+(S[s.id]?'<span class="chip ok">✓</span>':'')+'</div>'
+ ).join("");
+ document.querySelectorAll("#nav [data-go]").forEach(b=>b.onclick=()=>{cur=b.dataset.go;render()});
+}
+
+function videoBlock(list){
+ return list.map(v=>{
+  const wat=S["v_"+v.id];
+  const why=v.why?'<div class="src">'+v.why+'</div>':'';
+  return '<div class="vid"><div class="vid-h"><span class="title">'+L(v.t,v.zh)+'</span><span class="meta"><span class="tag '+v.c+'">'+({base:L("Start here","先看"),core:L("Textbook","课本"),ext:L("Extra","加餐")}[v.c])+'</span>'+(wat?'<span class="chip ok">✓ '+L("Seen","已看")+'</span>':'')+'<button class="sec" data-v="'+v.id+'">'+(wat?L("Replay","重播"):L("▶ Play","▶ 播放"))+'</button></span></div>'+
+   '<div id="box_'+v.id+'" style="display:'+(wat?'block':'none')+'">'+(wat?iframe(v.id):'')+why+'</div></div>';
+ }).join("");
+}
+function iframe(id){return '<div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/'+YT[id]+'?rel=0&playsinline=1" title="Khan Academy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>'}
+function bindVideos(root){
+ root.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{
+  const id=b.dataset.v,box=root.querySelector("#box_"+id);
+  if(box.style.display==="none"){box.style.display="block";box.insertAdjacentHTML("afterbegin",iframe(id));S["v_"+id]=true;save();b.innerHTML=L("Replay","重播");}
+  else{box.style.display="none";box.querySelector(".ytwrap")?.remove();}
+ });
+}
+
+/* 视频组间的"说出来"钩子：只记录动作，不评判内容 */
+function sayHook(key,promptEn,promptZh,extra){
+ const done=S["say_"+key];
+ return '<div class="note blue" style="margin-top:10px"><b>'+L("Say it in your own words","用你自己的话说一遍")+'</b><br>'+
+  L(promptEn,promptZh)+
+  '<textarea data-sayta="'+key+'" placeholder="'+PH("Write a sentence in your own words…","写一句你自己的话…")+'" style="margin-top:8px;min-height:52px"></textarea>'+
+  '<div class="qrow" style="margin-top:6px"><button class="sec" data-saybtn="'+key+'">'+L("Said it","说完了")+'</button>'+
+  '<span class="sayhint" style="font-size:12px;color:var(--muted)"></span>'+
+  (done?'<span class="chip ok">✓ '+L("Saved","已记下")+'</span>':'')+
+  (extra||'')+'</div></div>';
+}
+function bindSay(root){
+ root.querySelectorAll("[data-saybtn]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.saybtn,ta=root.querySelector('[data-sayta="'+k+'"]'),hint=b.parentElement.querySelector(".sayhint");
+  if(!ta||ta.value.trim().length<4){if(hint)hint.innerHTML=L("Write a sentence first","先写一句再说完");return}
+  S["say_"+k]=true;save();
+  if(hint)hint.innerHTML="";
+  b.parentElement.insertAdjacentHTML("beforeend",'<span class="chip ok">✓ '+L("Saved","已记下")+'</span>');
+  b.disabled=true;
+ });
+ root.querySelectorAll("[data-jumpdiag]").forEach(b=>b.onclick=()=>{
+  cur="diag";render();
+  setTimeout(()=>{const c=document.querySelectorAll("#dlist .qcard")[4];if(c){c.scrollIntoView({block:"center"});c.style.outline="2px solid var(--blue)"}},60);
+ });
+}
+
+
+
+function render(){
+ renderNav();
+ const m=document.getElementById("main");
+ if(cur==="turn"){renderTurn(m)}
+ else if(cur==="three"){renderThree(m)}
+ else if(cur==="diag"){renderDiag(m)}
+ else if(cur==="draw"){renderDraw(m)}
+ else if(cur==="video"){renderVideo(m)}
+ else if(cur==="solo"){renderSolo(m)}
+ else if(cur==="task"){renderTask(m)}
+}
+let cur="turn";
+
+
+/* 0 · 从转动说起 */
+function renderTurn(m){
+ m.innerHTML='<div class="sec-id">STEP 0</div><h2>'+L("Start with a turn","从转动说起")+'</h2>'+
+ '<p class="lead">'+L("The book opens p75 with things that turn: a clock hand, a windmill, a door on its hinge. What do they have in common?","课本 p75 从会转的东西讲起：钟表指针、风车、门绕合页转。它们有什么共同点？")+'</p>'+
+ '<div class="step">'+L("The common idea","共同的那一点")+'</div>'+
+ '<div class="rule">'+
+  '<div class="ri">'+L("Each turns around a fixed point — the centre of rotation.","都绕一个不动的点转——旋转中心。")+'</div>'+
+  '<div class="ri">'+L("Each turns through an angle — how far it rotates.","都转过一个角度——转了多少。")+'</div>'+
+  '<div class="ri">'+L("Each turns in a direction — clockwise or counterclockwise.","都有方向——顺时针或逆时针。")+'</div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("Not a slide","这不是平移")+'</b><br>'+L("A translation slides in a straight line. A rotation turns around a point. Different motion, same 'rigid' guarantee.","平移是直线滑动；旋转是绕点转动。运动不同，但都『刚性』。")+'</div>'+
+ '<h3>'+L("Watch these","先看这几段")+'</h3>'+videoBlock(VIDEO.base)+
+ quizBlock(Q.base,"base")+
+ sayHook("turn","Name something at home that rotates. Say its centre and roughly what angle it turns.","说一个家里会转的东西，指出它的旋转中心、大概转多少度。")+
+ '<div class="note">'+L("Next: the three pieces that pin a rotation down exactly.","下一步：把一次旋转说准确，需要哪三样东西。")+'</div>';
+ bindVideos(m);bindSay(m);bindQuiz(m);
+}
+/* 1 · 三件事 */
+function renderThree(m){
+ m.innerHTML='<div class="sec-id">STEP 1</div><h2>'+L("Three things decide a rotation","三件事定一次旋转")+'</h2>'+
+ '<p class="lead">'+L("Centre + angle + direction. Give these three and every point's image is fixed.","中心 + 角度 + 方向。这三样一给，每个点的像就定了。")+'</p>'+
+ '<div class="step">'+L("The coordinate rules","坐标里怎么算")+'</div>'+
+ '<div class="rule">'+
+  '<div class="ri">'+L("90° counterclockwise about the origin: (x, y) → (−y, x).","绕原点逆时针 90°：(x, y) → (−y, x)。")+'</div>'+
+  '<div class="ri">'+L("180°: (x, y) → (−x, −y). Same point distance, opposite side.","180°：(x, y) → (−x, −y)。距离不变，跑到对面。")+'</div>'+
+  '<div class="ri">'+L("90° clockwise (or 270° counterclockwise): (x, y) → (y, −x).","顺时针 90°（即逆时针 270°）：(x, y) → (y, −x)。")+'</div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("A rigid motion again","又是刚性变换")+'</b><br>'+L("The distance from the centre never changes, and lengths and angles are preserved — the image is congruent.","到旋转中心的距离不变，长度角度也保住——像与原图全等。")+'</div>'+
+ '<h3>'+L("Spot the non-rigid one","找出非刚性的那个")+'</h3>'+quizBlock(Q.rule,"rule")+
+ '<div class="note">'+L("Next: can you tell a true rotation from one that only looks plausible?","下一步：真旋转与『看着像旋转』，你分得清吗？")+'</div>';
+ bindQuiz(m);
+}
+/* 2 · 诊断 */
+const DIAG=[
+ {s:L("A rotation needs a centre, an angle and a direction","旋转需要中心、角度和方向"),k:"ok",why:L("All three are on p75. Miss one and the image changes.","三样都在 p75。少一样，像就变。"),mis:L("None — this is the definition.","无——这就是定义。")},
+ {s:L("A rotation makes the figure smaller","旋转让图形变小"),k:"no",why:L("Rotation is rigid — size never changes.","旋转是刚性变换——大小不变。"),mis:L("Confusing rotation with dilation.","把旋转和位似混淆了。")},
+ {s:L("In a rotation, each point stays the same distance from the centre","旋转中，每个点到中心的距离不变"),k:"ok",why:L("That is why the path is an arc of a circle centred at the rotation centre.","所以运动轨迹是以旋转中心为圆心的圆弧。"),mis:L("Not seeing the circular path.","没想到轨迹是圆弧。")},
+ {s:L("Two shapes the same size are always related by a rotation","两个一样大的图形总能靠旋转互相得到"),k:"mid",why:L("Same size alone isn't enough — you must check centre, angle and direction match.","光一样大不够——要验证中心、角度、方向都对得上。"),mis:L("★ Looks-right isn't proof again.","★ 又是『看着对≠证明』。")}
+];
+function renderDiag(m){
+ m.innerHTML='<div class="sec-id">STEP 2</div><h2>'+L("Which claims hold","哪句说得对")+'</h2>'+
+ '<p class="lead">'+L("Mark each: strictly true / only looks so / false.","逐条判断：严格成立／只是看着对／错误。")+'</p>'+
+ '<div class="step">'+L("4 quick calls","4 句话马上选")+'</div><div id="dlist"></div><div id="dres"></div>';
+ const dl=m.querySelector("#dlist");
+ DIAG.forEach((d,i)=>{
+  const row=document.createElement("div");row.className="qcard";
+  row.innerHTML='<div class="qt">'+(i+1)+'. '+d.s+'</div><div class="qrow">'+
+   '<button class="sec" data-k="ok">'+L("True","成立")+'</button><button class="sec" data-k="mid">'+L("Only looks so","只是看着对")+'</button><button class="sec" data-k="no">'+L("False","错误")+'</button></div><div class="fb" id="df'+i+'"></div>';
+  dl.appendChild(row);
+  const fb=row.querySelector("#df"+i);
+  row.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{
+   const pick=b.dataset.k,okk=pick===d.k;
+   fb.className="fb show "+(okk?"ok":"err");
+   fb.innerHTML=(okk?'✓ ':'✗ ')+d.why+(okk?'':'<br>'+d.mis);
+   S["d"+i]=pick;save();
+  });
+ });
+ const done=DIAG.map((d,i)=>S["d"+i]===d.k?1:0).reduce((a,b)=>a+b,0);
+ m.querySelector("#dres").innerHTML='<div class="note '+(done<DIAG.length?'blue':'')+'"><b>'+done+' / '+DIAG.length+'</b> '+
+  (S.d3==="mid"?L("Right — #4: same size alone never proves a rotation.","对——第 4 条：光一样大证不了旋转。"):L("Watch #4: looks-right is not proof.","留意第 4 条：看着对不等于证明。"))+'</div>';
+}
+/* 3 · 画图 */
+function renderDraw(m){
+ m.innerHTML='<div class="sec-id">STEP 3</div><h2>'+L("Draw a rotation","动手画一个旋转")+'</h2>'+
+ '<p class="lead">'+L("The book p77 asks you to rotate a figure. Don't spin the paper in your head — rotate each vertex around the centre by the given angle.","课本 p77 让你作旋转后的图形。别凭空想——把每个顶点绕中心转过指定角度。")+'</p>'+
+ '<div class="step">'+L("Three steps","三步")+'</div>'+
+ '<div class="rule">'+
+  '<div class="ri">'+L("① Join each vertex to the centre — that's its radius.","① 把每个顶点和中心连起来——这是半径。")+'</div>'+
+  '<div class="ri">'+L("② Turn that radius by the given angle and direction; mark the image point at the same distance.","② 把这条半径按角度和方向转过去，在同样距离处标出像点。")+'</div>'+
+  '<div class="ri">'+L("③ Join the image points in the original order.","③ 按原来的顺序把像点连起来。")+'</div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("On a grid","在坐标系里")+'</b><br>'+L("For rotations about the origin by multiples of 90°, use the rules from STEP 1 — much faster than measuring angles.","绕原点转 90° 的整数倍时，用第 1 步的规则——比量角快得多。")+'</div>'+
+ '<div class="note">'+L("Next: watch these turns in English, then write out the full method yourself.","下一步：用英文再看这些转动，然后自己把方法完整写出来。")+'</div>';
+}
+/* 4 · 视频 */
+function renderVideo(m){
+ m.innerHTML='<div class="sec-id">STEP 4</div><h2>'+L("Watch it in English","听英文再过一遍")+'</h2>'+
+ '<p class="lead">'+L("Two groups: why a rotation keeps the shape, and how it differs from a slide or a flip.","两组：旋转为什么保持形状，以及它和滑动、翻折的区别。")+'</p>'+
+ '<div class="step">'+L("Part 1 · a rigid turn","第一组 · 刚性转动")+'</div>'+videoBlock(VIDEO.base)+
+ sayHook("vbase","Why does rotating a shape never change its side lengths?","为什么旋转图形不会改变边长？")+
+ '<div class="step">'+L("Part 2 · compare the motions","第二组 · 对比几种运动")+'</div>'+videoBlock(VIDEO.rule)+
+ '<p class="src">'+L("Matches chapter 3 section 2, p75–p80.","对应第三章第 2 节，p75–p80。")+'</p>';
+ bindVideos(m);bindSay(m);
+}
+/* 5 · SOLO */
+const SOLO_Q=[
+ {lv:"U",q:L("What three things decide a rotation?","决定旋转的三件事是什么？"),ph:L("Centre, angle and…","中心、角度和……")},
+ {lv:"M",q:L("Rotate (2,3) 90° counterclockwise about the origin. Where does it land?","把 (2,3) 绕原点逆时针转 90°，落到哪？"),ph:L("Use the (−y,x) rule","用 (−y,x) 规则")},
+ {lv:"R",q:L("Explain why a rotation is a rigid motion. Use 'distance from the centre' and 'lengths and angles'.","解释为什么旋转是刚性变换。用上『到中心的距离』和『长度角度』。"),ph:L("Write the full reason","写完整理由")},
+ {lv:"EA",q:L("A student says: 'A rotation and a dilation both move a shape, so they're the same.' Answer them.","学弟说：『旋转和位似都在移动图形，所以是一回事。』请你回答。"),ph:L("Give the key difference","说出关键区别")}
+];
+function renderSolo(m){
+ m.innerHTML='<div class="sec-id">STEP 5</div><h2>'+L("How far can you go","看看你能写到哪一步")+'</h2>'+
+ '<p class="lead">'+L("Write as much as you can. Putting it into words is the point.","能写多少写多少，写下来才算数。")+'</p>';
+ SOLO_Q.forEach((s,i)=>{
+  const wrap=document.createElement("div");wrap.className="qcard";
+  const lbl={U:L("The three things","三件事"),M:L("Compute the image","算出像点"),R:L("Full reason","完整理由"),EA:L("Answer the challenge","回答反问")}[s.lv];
+  wrap.innerHTML='<div class="solo" style="border:none;padding:0 0 8px"><span class="lv '+s.lv.toLowerCase()+'">'+s.lv+'</span><b>'+lbl+'</b></div><div class="qt">'+s.q+'</div><textarea id="sq'+i+'" placeholder="'+s.ph+'"></textarea><div class="fb" id="sf'+i+'"></div>';
+  m.appendChild(wrap);
+ });
+ const btn=document.createElement("button");btn.className="act";btn.innerHTML=L("Check my answer","看结果");btn.style.marginTop="10px";m.appendChild(btn);
+ const note=document.createElement("div");note.className="note";note.style.marginTop="12px";m.appendChild(note);
+ btn.onclick=()=>{
+  let lv=0;
+  SOLO_Q.forEach((s,i)=>{const v=m.querySelector("#sq"+i).value;if(v.trim().length>=8){lv=i+1;const fb=m.querySelector("#sf"+i);fb.className="fb show ok";fb.innerHTML=L("✓ Written","✓ 写出来了")}});
+  const names=[L("Nothing down yet","还没落笔"),L("Three things named","说出了三件事"),L("Image computed","算出了像点"),L("Reason written","写出了理由"),L("Challenge answered","回答了反问")];
+  note.innerHTML='<b>'+L("You got to","你到了")+' '+names[lv]+'</b> · '+L("Next step","下一步")+'：'+
+   (lv<3?L("Add the 'why' after each answer","把每个答案后面的「为什么」补上。"):lv===3?L("Try the last challenge","试着回答最后一问。"):L("You can now explain rotation to someone else","你能把旋转讲给别人听了。"));
+  S.solo=lv;save();renderNav();
+ };
+}
+/* 6 · 表现性任务 */
+function renderTask(m){
+ m.innerHTML='<div class="sec-id">STEP 6</div><h2>'+L("Teach a younger student","讲给学弟听")+'</h2>'+
+ '<div class="task">'+
+ '<div class="gp"><b>'+L("Who's asking","谁在问")+'</b><div>'+L("A Year-7 student: 'To rotate a shape, I just turn the page a bit — isn't that enough?'","七年级学弟：『要旋转图形，我把纸转一下不就行了？』")+'</div></div>'+
+ '<div class="gp"><b>'+L("Your job","你要干嘛")+'</b><div>'+L("Convince him, don't overpower him.","说服他，不是压他。")+'</div></div>'+
+ '<div class="gp"><b>'+L("Write three parts","写三段")+'</b><div>'+L("① Name the three things a rotation needs; ② show why turning the page is not the same as specifying centre and angle; ③ give the coordinate rule for a 90° turn.","① 说出旋转需要的三件事；② 说明转纸和给定中心角度为什么不同；③ 给出转 90° 的坐标规则。")+'</div></div>'+
+ '</div>'+
+ '<div class="note blue"><b>'+L("One thing to keep","记住这一句")+'</b><br>'+L("A rotation is exact only when the centre, angle and direction are all fixed — not by eyeballing a turn.","只有中心、角度、方向都定死，旋转才精确——不是靠看着转一下。")+'</div>'+
+ '<h3>'+L("Write your three parts","写这三段")+'</h3>'+
+ '<textarea id="t1" style="min-height:70px" placeholder="'+L("① The three things","① 三件事")+'"></textarea>'+
+ '<textarea id="t2" style="min-height:70px;margin-top:8px" placeholder="'+L("② Why eyeballing fails","② 为什么凭眼睛不行")+'"></textarea>'+
+ '<textarea id="t3" style="min-height:70px;margin-top:8px" placeholder="'+L("③ The 90° rule","③ 转 90° 的规则")+'"></textarea>'+
+ '<div class="qrow" style="margin-top:10px"><button class="act" id="tsub">'+L("Done","写完了")+'</button><span id="tfb" class="chip"></span></div>'+
+ '<div class="foot">'+L("Keep p75–p80 open. Rewatch any video whenever you need.","课本 p75–p80 摊开放着。卡住了就回去看重播。")+'</div>';
+ m.querySelector("#tsub").onclick=()=>{
+  const a=[m.querySelector("#t1").value,m.querySelector("#t2").value,m.querySelector("#t3").value];
+  const n=a.filter(x=>x.trim().length>=20).length;
+  const fb=m.querySelector("#tfb");
+  if(n===3){fb.className="chip ok";fb.innerHTML=L("✓ Three parts done","✓ 三段齐了");S.task=true;save();renderNav()}
+  else{fb.className="chip mid";fb.innerHTML=L("Written "+n+"/3 parts — each must be complete","写了 "+n+"/3 段——每段要写完整才交")}
+ };
+}
+
+
+/* 语言 / 主题 */
+function setLang(l){document.body.className=document.body.className.replace(/\blang-\w+\b/g,"");document.body.classList.add("lang-"+l);try{localStorage.setItem("bnu8_lang2",l)}catch(e){}document.querySelectorAll("#langseg button").forEach(b=>b.classList.toggle("on",b.dataset.lang===l))}
+document.querySelectorAll("#langseg button").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);render()});
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("bnu8_theme",t)}catch(e){}document.querySelectorAll("#themseg button").forEach(b=>b.classList.toggle("on",b.dataset.theme===t))}
+document.querySelectorAll("#themseg button").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
+try{const l=localStorage.getItem("bnu8_lang2")||"en",t=localStorage.getItem("bnu8_theme")||"light";setLang(l);setTheme(t)}catch(e){}
+render();
+</script>
+</body>
+</html>
