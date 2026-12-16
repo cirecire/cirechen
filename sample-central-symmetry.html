@@ -162,6 +162,14 @@ body.lang-mix .crumb-zh{display:inline;font-size:.8em;opacity:.72;margin-top:1px
 .crumb.bottom{border-bottom:none;border-top:1px solid var(--line,rgba(127,127,127,.22));
   margin:18px 0 0;padding:13px 0 0}
 </style>
+<style data-patch="vocablink">
+.vocab-link{position:fixed;right:22px;bottom:22px;z-index:50;display:inline-flex;align-items:center;gap:8px;
+ padding:12px 18px;border-radius:999px;background:var(--accent,#2F6BFF);color:#fff;text-decoration:none;
+ font-size:14px;font-weight:700;box-shadow:0 6px 20px rgba(47,107,255,.32);border:none;cursor:pointer}
+.vocab-link:hover{filter:brightness(1.08)}.vocab-link .vl-zh{display:none;font-weight:600}
+body.lang-mix .vocab-link .vl-zh{display:inline}
+@media(max-width:640px){.vocab-link{right:14px;bottom:14px;padding:10px 14px;font-size:13px}}
+</style>
 </head>
 <body class="lang-en">
 <div class="wrap">
@@ -661,5 +669,6 @@ render();
 })();
 
 </script>
+<a class="vocab-link" data-patch="vocablink-node" href="vocabulary-ch03.html" title="Chapter vocabulary"><span>📖 Vocabulary</span><span class="vl-zh">本章词汇表</span></a>
 </body>
 </html>
