@@ -165,6 +165,14 @@ button .en,button .zh,a .en,a .zh,
 .kw-card-foot{margin-top:auto;align-self:stretch}
 </style>
 
+<style data-patch="vocablink">
+.vocab-link{position:fixed;right:22px;bottom:22px;z-index:50;display:inline-flex;align-items:center;gap:8px;
+ padding:12px 18px;border-radius:999px;background:var(--accent,#2F6BFF);color:#fff;text-decoration:none;
+ font-size:14px;font-weight:700;box-shadow:0 6px 20px rgba(47,107,255,.32);border:none;cursor:pointer}
+.vocab-link:hover{filter:brightness(1.08)}.vocab-link .vl-zh{display:none;font-weight:600}
+body.lang-mix .vocab-link .vl-zh{display:inline}
+@media(max-width:640px){.vocab-link{right:14px;bottom:14px;padding:10px 14px;font-size:13px}}
+</style>
 </head>
 <body>
 <div class="kw-wrap">
@@ -232,6 +240,7 @@ button .en,button .zh,a .en,a .zh,
 
 <script>
 /* 北师大版 八年级下册 · 六章 — 依据教材 PDF 目录核实 */
+const VOCAB={ch01:'vocabulary-ch01.html',ch02:'vocabulary-ch02.html',ch03:'vocabulary-ch03.html',ch04:'vocabulary-ch04.html',ch05:'vocabulary-ch05.html',ch06:'vocabulary-ch06.html'};
 const CH=[
  {k:'ch01',no:'01',en:'Proofs about Triangles',zh:'三角形的证明',periods:4,ready:true,
   L:[
@@ -288,6 +297,7 @@ document.getElementById('kwGrid').innerHTML=CH.map((c,i)=>{
    <div class="kw-title"><span class="en">${c.en}</span><span class="zh">${c.zh}</span></div>
    <div class="kw-book">北师大版 · 八年级下册 · 第 ${i+1} 章（共 6 章）</div>
    <ul class="kw-lessons">${rows}</ul>
+   <a class="vocab-link" data-patch="vocablink-node" href="${VOCAB[c.k]}" onclick="event.stopPropagation()" style="position:static;box-shadow:none;padding:6px 12px;font-size:12.5px;margin:8px 8px 0;display:inline-flex"><span>📖 Vocabulary</span><span class="vl-zh">本章词汇表</span></a>
    <div class="kw-card-foot">${badge}<span class="kw-periods"><span class="en">${c.periods} periods</span><span class="zh">${c.periods} 课时</span></span></div>
   </article>`;
 }).join('');
