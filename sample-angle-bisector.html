@@ -117,6 +117,37 @@ textarea{width:100%;min-height:90px;resize:vertical;line-height:1.7}
 .foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
 @media(max-width:820px){.wrap{grid-template-columns:1fr;gap:14px;padding:18px 16px 50px}nav{position:static}main{padding:24px 20px 32px}h2{font-size:25px}.h-t{font-size:22px}header{padding:18px 20px}}
 </style>
+
+<style data-patch="anticlash">
+/* === 全站撞色兜底 === 彩色/深色底控件内，双语文案继承控件文字色 === */
+.tag .en,.tag .zh,.chip .en,.chip .zh,.step .en,.step .zh,
+button .en,button .zh,a .en,a .zh,
+.kw-btn .en,.kw-btn .zh,.kw-badge .en,.kw-badge .zh,.kw-periods .en,.kw-periods .zh,
+.kw-no small .en,.kw-no small .zh,.lv .en,.lv .zh,
+.badge .en,.badge .zh,[data-pick] .en,[data-pick] .zh,.opt .en,.opt .zh,
+.chip.ok .en,.chip.ok .zh,.chip.no .en,.chip.no .zh,.chip.mid .en,.chip.mid .zh{
+  color:inherit!important;-webkit-text-fill-color:inherit!important;
+  font-size:inherit!important;line-height:inherit!important;
+  margin:0!important;padding:0!important;letter-spacing:inherit!important
+}
+</style>
+
+
+<style data-patch="review">
+/* === 开放题自评面板 === */
+.selfcheck{margin-top:10px;padding:13px 16px;border:1.5px dashed var(--line2,#CCD5EA);border-radius:14px;background:var(--card,#fff)}
+.selfcheck .sch-t{font-size:13px;font-weight:700;color:var(--purple,#7C3AED);margin-bottom:8px}
+.selfcheck label{display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.6;color:var(--ink2,#59637E);margin:6px 0;cursor:pointer}
+.selfcheck input{margin-top:4px;accent-color:var(--accent,#2F6BFF);flex:none}
+.selfcheck .sch-note{font-size:12.5px;color:var(--ink3,#8A94AD);margin-top:8px;line-height:1.6}
+.selfcheck .sch-ref{margin-top:10px}
+.selfcheck .sch-ref summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--accent,#2F6BFF);list-style:none}
+.selfcheck .sch-ref summary::-webkit-details-marker{display:none}
+.selfcheck .sch-ref summary:before{content:'▸ ';font-size:12px}
+.selfcheck .sch-ref[open] summary:before{content:'▾ '}
+.selfcheck .sch-ref .refbody{margin-top:8px;padding:11px 14px;background:var(--soft,#EDF2FF);border-radius:12px;font-size:14px;line-height:1.75;color:var(--ink2,#59637E)}
+</style>
+
 </head>
 <body class="lang-en">
 <div class="wrap">
@@ -127,8 +158,7 @@ textarea{width:100%;min-height:90px;resize:vertical;line-height:1.7}
  </div>
  <div class="controls">
   <div class="segment" id="langseg">
-   <button data-lang="en" class="on">EN</button><button data-lang="mix">双语</button><button data-lang="zh">中</button>
-  </div>
+   <button data-lang="en" class="on">EN</button><button data-lang="mix">双语</button></div>
   <div class="segment" id="themseg">
    <button data-theme="auto">自动</button><button data-theme="light">亮</button><button data-theme="dark">暗</button>
   </div>
@@ -142,6 +172,37 @@ textarea{width:100%;min-height:90px;resize:vertical;line-height:1.7}
 
 <main id="main"></main>
 </div>
+
+<section data-patch="adaptive" id="adaptiveZone" style="max-width:1200px;margin:0 auto 8px;padding:0 32px">
+ <div style="background:var(--card,#fff);border:1px solid var(--line,#e3e9f6);border-radius:20px;padding:24px 26px;box-shadow:var(--shadow,none)">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+   <div>
+    <div style="font-size:13px;font-weight:700;color:var(--purple,#7C3AED);letter-spacing:.4px">ADAPTIVE PRACTICE · 自适应练习</div>
+    <div id="adLvName" style="font-size:21px;font-weight:700;margin-top:4px"></div>
+   </div>
+   <div id="adMaster" class="chip"></div>
+  </div>
+  <div id="adBar" style="display:flex;gap:8px;margin:16px 0 8px"></div>
+  <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2,#59637E);flex-wrap:wrap;gap:8px">
+   <span id="adRule"></span><span id="adStat"></span>
+  </div>
+  <div id="adQuiz" style="margin-top:18px"></div>
+ </div>
+</section>
+<style data-patch="adaptive">
+/* 自适应练习选项样式（样板课本身无 .opt） */
+#adaptiveZone .opt{font-family:inherit;font-size:15px;text-align:left;cursor:pointer;
+ border:1.5px solid var(--line2,#CCD5EA);background:var(--card,#fff);color:var(--ink,#1A1F36);
+ border-radius:14px;padding:12px 16px;transition:border-color .15s,background .15s;width:100%}
+#adaptiveZone .opt:hover:not(:disabled){border-color:var(--accent,#2F6BFF);background:var(--accent-soft,#E7EEFF)}
+#adaptiveZone .opt:disabled{cursor:default;opacity:.7}
+#adaptiveZone .opt.right{border-color:var(--ok,#0E9F6E);background:var(--soft,#EDF2FF);color:var(--ok,#0E9F6E);font-weight:700;opacity:1}
+#adaptiveZone .opt.wrong{border-color:var(--err,#E5342B);color:var(--err,#E5342B);opacity:1}
+#adaptiveZone .en{display:none}#adaptiveZone .zh{display:inline}
+body.lang-en #adaptiveZone .en{display:inline}body.lang-en #adaptiveZone .zh{display:none}
+body.lang-mix #adaptiveZone .en,body.lang-mix #adaptiveZone .zh{display:block}
+</style>
+
 <div class="srcbar">
  <span class="zh">视频来自 Khan Academy，题目依其思路改编。所有 Khan Academy 内容均可在 <a href="https://www.khanacademy.org" target="_blank" rel="noopener">khanacademy.org</a> 免费观看 · 署名 CC BY-NC-SA 4.0</span>
  <span class="en">Videos from Khan Academy; practice adapted from its exercises. All Khan Academy content is available for free at <a href="https://www.khanacademy.org" target="_blank" rel="noopener">www.khanacademy.org</a> · CC BY-NC-SA 4.0</span>
@@ -447,8 +508,152 @@ function setLang(l){document.body.className=document.body.className.replace(/\bl
 document.querySelectorAll("#langseg button").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);render()});
 function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("bnu8_theme",t)}catch(e){}document.querySelectorAll("#themseg button").forEach(b=>b.classList.toggle("on",b.dataset.theme===t))}
 document.querySelectorAll("#themseg button").forEach(b=>b.onclick=()=>setTheme(b.dataset.theme));
-try{const l=localStorage.getItem("bnu8_lang2")||"en",t=localStorage.getItem("bnu8_theme")||"light";setLang(l);setTheme(t)}catch(e){}
+try{const l=(function(v){return v==="zh"?"mix":(v||"en")})(localStorage.getItem("bnu8_lang2")),t=localStorage.getItem("bnu8_theme")||"light";setLang(l);setTheme(t)}catch(e){}
 render();
+
+
+/* === 规则型自适应练习引擎（全站注入）=== */
+(function(){
+ const zone=document.getElementById('adaptiveZone');
+ if(!zone)return;
+ // 用页面现成 Q 对象汇总题库；Q 的每个非空分组 = 一档。题量决定档数，不虚构。
+ const groups=Object.keys(Q).filter(k=>Array.isArray(Q[k])&&Q[k].length>0);
+ if(!groups.length){zone.style.display='none';return;}
+ const LVN=groups.map((g,i)=>'L'+(i+1)+' · '+(i===0?'Warm up起步':i===groups.length-1?'Challenge挑战':'Practice进阶'));
+ const AKEY=KEY+'_adaptive';
+ let S=(function(){try{return JSON.parse(localStorage.getItem(AKEY))||{}}catch(e){return{}}})();
+ S=Object.assign({lv:0,streak:0,wrong:[],answered:0,right:0,mastered:false,last:null},S);
+ function save(){try{localStorage.setItem(AKEY,JSON.stringify(S))}catch(e){}}
+ function tag(en,zh){return '<span class="en">'+en+'</span><span class="zh">'+zh+'</span>'}
+ function qidOf(lv,q){return lv+'::'+q.q}
+ function findQ(lv,id){const arr=Q[groups[lv]]||[];return arr.find(q=>qidOf(lv,q)===id)||arr[0]}
+ function pick(){
+  const due=S.wrong.find(w=>w.due<=S.answered);
+  if(due){const q=findQ(due.lv,due.id);S.wrong=S.wrong.filter(w=>w!==due);S.last={lv:due.lv,q,id:qidOf(due.lv,q),rev:true,done:false};return}
+  const bank=Q[groups[S.lv]]||Q[groups[0]];
+  const q=bank[Math.floor(Math.random()*bank.length)];
+  S.last={lv:S.lv,q,id:qidOf(S.lv,q),rev:false,done:false};
+ }
+ function renderTop(){
+  document.getElementById('adLvName').textContent=LVN[S.lv];
+  document.getElementById('adMaster').innerHTML=S.mastered
+    ?'<span class="chip ok">✓ '+tag('Mastered','已掌握')+'</span>'
+    :'<span class="chip">'+tag('Learning','学习中')+'</span>';
+  document.getElementById('adBar').innerHTML=LVN.map((_,i)=>'<div style="flex:1;height:9px;border-radius:999px;overflow:hidden;background:var(--soft,#EDF2FF)"><i style="display:block;height:100%;width:'+(i<=S.lv?'100':'0')+'%;background:linear-gradient(100deg,var(--g1,#4F46E5),var(--g2,#2563EB));transition:width .3s"></i></div>').join('');
+  document.getElementById('adRule').innerHTML=tag('2 right in a row → up · 1 wrong → down · missed ones return','连对2题升档 · 答错降档 · 错题会回来');
+  document.getElementById('adStat').textContent=S.right+' / '+S.answered+' '+(document.body.classList.contains('lang-en')?'correct':'答对');
+ }
+ function renderQuiz(){
+  const box=document.getElementById('adQuiz');
+  if(!S.last){box.innerHTML='';return}
+  const q=S.last.q, done=S.last.done;
+  let h='<div style="font-size:12.5px;color:var(--ink3,#8A94AD);font-weight:700">'+tag('QUESTION','题目')+' · '+S.last.lv+(S.last.rev?' · '+tag('back again','回来了'):'')+'</div>';
+  h+='<div style="font-size:17px;font-weight:600;line-height:1.6;margin:6px 0 14px">'+L(q.q,q.qz)+'</div><div style="display:grid;gap:10px">';
+  q.o.forEach((o,i)=>{
+   let cls='opt',extra='';
+   if(done){if(i===q.a)cls+=' right';else if(i===S.last.pick)cls+=' wrong';extra=' disabled'}
+   h+='<button class="'+cls+'" data-adpick="'+i+'"'+extra+'>'+String.fromCharCode(65+i)+'. '+L(o.e,o.z)+'</button>';
+  });
+  h+='</div><div id="adFb" class="fb'+(done?' show '+(S.last.ok?'ok':'err'):'')+'" style="margin-top:14px;padding:12px 16px;border-radius:14px;font-size:14.5px;line-height:1.7;display:'+(done?'block':'none')+'">'+(done?((S.last.ok?'✓ '+tag('Correct','对了'):'✗ '+tag('Not quite','不对'))+' · '+L(q.whye,q.why)+(S.last.msg?'<div style="margin-top:8px;font-weight:700">'+S.last.msg+'</div>':'')):'')+'</div>';
+  if(done)h+='<button class="act" id="adNext" style="margin-top:16px">'+tag('Next question','下一题')+'</button>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-adpick]').forEach(b=>b.onclick=()=>answer(+b.dataset.adpick));
+  const nb=document.getElementById('adNext');if(nb)nb.onclick=()=>{pick();save();renderAll()};
+ }
+ function answer(pick){
+  if(S.last.done)return;
+  const q=S.last.q,ok=pick===q.a;
+  S.answered++;if(ok)S.right++;
+  S.last.done=true;S.last.pick=pick;S.last.ok=ok;
+  let msg='';
+  if(ok){
+   S.streak++;
+   if(S.lv<LVN.length-1&&S.streak>=2){S.lv++;S.streak=0;msg=tag('Two in a row — level up!','连对两题——升档！')}
+   else if(S.lv===LVN.length-1&&S.streak>=2){S.mastered=true;msg=tag('Top level held — mastered!','最高档连对——已掌握！')}
+  }else{
+   S.streak=0;
+   if(S.lv>0)S.lv--;
+   S.wrong.push({lv:S.last.lv,id:S.last.id,due:S.answered+2});
+   msg=tag('Dropped a level — this one returns in 2 questions.','降了一档——这道题过2题回来重做。');
+  }
+  S.last.msg=msg;save();renderAll();
+ }
+ function renderAll(){renderTop();renderQuiz()}
+ if(!S.last){pick();save();}
+ renderAll();
+ // 语言切换时重绘本区
+ const _setLang=window.setLang;
+ window.setLang=function(l){if(_setLang)_setLang(l);setTimeout(renderAll,0)};
+})();
+
+
+
+/* === 开放题自评面板（全站注入）=== */
+(function(){
+ const CLS='selfcheck';
+ // 通用自评三项：面向"用自己的话表达"类，按题面给可核对的动作，不做机器判分
+ const SAY_ITEMS=[
+  ['Names the key object / term','点出了关键对象或术语'],
+  ['Gives a reason, not just an answer','给了理由，不只是答案'],
+  ['Written as a complete sentence','写成了完整的一句话']
+ ];
+ const SOLO_ITEMS=[
+  ['My answer is factually correct','我的答案在事实上是对的'],
+  ['I included the reasoning','我写上了推理过程'],
+  ['I used the key terms from the question','用上了题目里的关键词']
+ ];
+ const TASK_ITEMS=[
+  ['Part ①: said what makes it what it is','第①段：说清了它为什么是它'],
+  ['Part ②: backed it with coordinates / a concrete example','第②段：用坐标或具体例子支撑'],
+  ['Part ③: answered the actual question','第③段：回答了对方的提问']
+ ];
+ function panel(items,refHtml){
+  const d=document.createElement('div');d.className=CLS;
+  let h='<div class="sch-t">SELF-CHECK · 自评核对</div>';
+  items.forEach(it=>{h+='<label><input type="checkbox"><span>'+L(it[0],it[1])+'</span></label>'});
+  h+='<div class="sch-note">'+L('No auto-marking here. Tick only what you actually wrote, then compare with the reference. Compare with a teacher if you can.',
+     '这里不做机器判分。只勾选你真正写到的，再点开参考要点自己比对。有条件的话请老师看一眼。')+'</div>';
+  h+='<details class="sch-ref"><summary>'+L('Show reference points','展开参考要点')+'</summary><div class="refbody">'+refHtml+'</div></details>';
+  d.innerHTML=h;return d;
+ }
+ // 从页面已有的解析文本抽参考要点，不编造：WHY 是本节核心讲解串
+ function collectRef(){
+  if(typeof WHY!=='undefined'){
+   if(typeof WHY==='string')return WHY;
+   if(Array.isArray(WHY))return WHY.join('<br>');
+   if(typeof WHY==='object'){const v=Object.keys(WHY).map(k=>WHY[k]).filter(x=>typeof x==='string');if(v.length)return v.slice(0,2).join('<br>')}
+  }
+  return L('Check the worked example above and the book page shown in the header.',
+           '对照上面的例题解析和页眉标出的课本页码。');
+ }
+ function decorate(root){
+  root=root||document;
+  // ① sayHook: 在 note.blue 内 textarea 之后插面板（每个"用自己的话说一遍"）
+  root.querySelectorAll('textarea[data-sayta]').forEach(ta=>{
+   const host=ta.closest('.note')||ta.parentElement;
+   if(host&&!host.querySelector('.'+CLS))host.appendChild(panel(SAY_ITEMS,collectRef()));
+  });
+  // ② SOLO: textarea#sqN 所在的 .qcard
+  root.querySelectorAll('textarea[id^="sq"]').forEach(ta=>{
+   const host=ta.closest('.qcard')||ta.parentElement;
+   if(host&&!host.querySelector('.'+CLS))host.appendChild(panel(SOLO_ITEMS,collectRef()));
+  });
+  // ③ task: 三段文本区后面，插到 #tsub 所在 qrow 之后
+  const t3=root.querySelector('#t3');
+  if(t3){
+   const row=t3.closest('.qrow')||t3.parentElement;
+   const holder=row&&row.parentElement;
+   if(holder&&!holder.querySelector('#adTaskReview')){
+    const p=panel(TASK_ITEMS,collectRef());p.id='adTaskReview';holder.appendChild(p);
+   }
+  }
+ }
+ decorate(document);
+ // render() 会重建 #main 内容：监听子树变化补挂
+ const mo=new MutationObserver(()=>{setTimeout(()=>decorate(document),0)});
+ mo.observe(document.getElementById('main')||document.body,{childList:true,subtree:true});
+})();
+
 </script>
 </body>
 </html>
