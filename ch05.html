@@ -234,6 +234,20 @@ button .en,button .zh,a .en,a .zh,
 }
 </style>
 
+<style data-patch="crumbnav">
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;padding:13px 0 11px;margin:0 0 2px;
+  font-size:13.5px;line-height:1.6;border-bottom:1px solid var(--line,rgba(127,127,127,.22))}
+.crumb a{color:var(--accent,#2F6BFF);text-decoration:none;padding:3px 9px;border-radius:8px;font-weight:600;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.35}
+.crumb a:hover,.crumb a:focus{text-decoration:underline;background:var(--accent-soft,#E7EEFF)}
+.crumb .sep{color:var(--ink3,#8A94AD);user-select:none;align-self:center}
+.crumb .here{color:var(--ink2,#59637E);font-weight:600;padding:3px 2px;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.35}
+.crumb-en{display:inline}
+.crumb-zh{display:none}
+body.lang-mix .crumb-en{display:inline;font-size:.98em}
+body.lang-mix .crumb-zh{display:inline;font-size:.8em;opacity:.72;margin-top:1px}
+.crumb.bottom{border-bottom:none;border-top:1px solid var(--line,rgba(127,127,127,.22));
+  margin:18px 0 0;padding:13px 0 0}
+</style>
 </head>
 <body>
 <div style="background:#fff;border-bottom:1px solid #e5e7eb;padding:8px 12px;font-size:13px;display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:99">
@@ -258,6 +272,7 @@ button .en,button .zh,a .en,a .zh,
 
 
 <div class="wrap">
+<nav class="crumb" data-patch="crumbnav-node" aria-label="breadcrumb"><a href="home.html"><span class="crumb-en">Home</span><span class="crumb-zh">首页</span></a><span class="sep">›</span><a href="math-g8a.html"><span class="crumb-en">G8A wall</span><span class="crumb-zh">八上课程墙</span></a><span class="sep">›</span><span class="here"><span class="crumb-en">Chapter 5</span><span class="crumb-zh">第 5 章</span></span></nav>
 <header>
  <h1><span class="en">Chapter 5 · Systems of Linear Equations</span><span class="zh">第 5 章 · 二元一次方程组</span></h1>
  <p><span class="en">Grade 8 · 9 class periods · chickens and rabbits, sales and costs, milestone numbers</span><span class="zh">八年级 · 9 课时 · 鸡兔同笼、增收节支、里程碑上的数</span></p>
@@ -914,5 +929,6 @@ function applyTheme(){
 applyTheme();
 try{var mq=window.matchMedia('(prefers-color-scheme: dark)');if(mq&&mq.addEventListener){mq.addEventListener('change',function(){if(getTheme()==='auto'){applyTheme();}});}}catch(e){}
 </script>
+<nav class="crumb bottom" data-patch="crumbnav-node" aria-label="breadcrumb"><a href="home.html"><span class="crumb-en">Home</span><span class="crumb-zh">首页</span></a><span class="sep">›</span><a href="math-g8a.html"><span class="crumb-en">G8A wall</span><span class="crumb-zh">八上课程墙</span></a><span class="sep">›</span><span class="here"><span class="crumb-en">Chapter 5</span><span class="crumb-zh">第 5 章</span></span></nav>
 </body></body>
 </html>
