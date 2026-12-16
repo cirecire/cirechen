@@ -148,9 +148,24 @@ button .en,button .zh,a .en,a .zh,
 .selfcheck .sch-ref .refbody{margin-top:8px;padding:11px 14px;background:var(--soft,#EDF2FF);border-radius:12px;font-size:14px;line-height:1.75;color:var(--ink2,#59637E)}
 </style>
 
+<style data-patch="crumbnav">
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;padding:13px 0 11px;margin:0 0 2px;
+  font-size:13.5px;line-height:1.6;border-bottom:1px solid var(--line,rgba(127,127,127,.22))}
+.crumb a{color:var(--accent,#2F6BFF);text-decoration:none;padding:3px 9px;border-radius:8px;font-weight:600;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.35}
+.crumb a:hover,.crumb a:focus{text-decoration:underline;background:var(--accent-soft,#E7EEFF)}
+.crumb .sep{color:var(--ink3,#8A94AD);user-select:none;align-self:center}
+.crumb .here{color:var(--ink2,#59637E);font-weight:600;padding:3px 2px;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.35}
+.crumb-en{display:inline}
+.crumb-zh{display:none}
+body.lang-mix .crumb-en{display:inline;font-size:.98em}
+body.lang-mix .crumb-zh{display:inline;font-size:.8em;opacity:.72;margin-top:1px}
+.crumb.bottom{border-bottom:none;border-top:1px solid var(--line,rgba(127,127,127,.22));
+  margin:18px 0 0;padding:13px 0 0}
+</style>
 </head>
 <body class="lang-en">
 <div class="wrap">
+<nav class="crumb" data-patch="crumbnav-node" aria-label="breadcrumb"><a href="home.html"><span class="crumb-en">Home</span><span class="crumb-zh">首页</span></a><span class="sep">›</span><a href="math-g8b.html"><span class="crumb-en">G8B wall</span><span class="crumb-zh">八下课程墙</span></a><span class="sep">›</span><span class="here"><span class="crumb-en">This lesson</span><span class="crumb-zh">本节</span></span></nav>
 <header>
  <div>
   <div class="h-t"><span class="en">Ch.1 · Proofs about triangles</span><span class="zh">第 1 章 · 三角形的证明</span></div>
@@ -203,6 +218,7 @@ body.lang-en #adaptiveZone .en{display:inline}body.lang-en #adaptiveZone .zh{dis
 body.lang-mix #adaptiveZone .en,body.lang-mix #adaptiveZone .zh{display:block}
 </style>
 
+<nav class="crumb bottom" data-patch="crumbnav-node" aria-label="breadcrumb"><a href="home.html"><span class="crumb-en">Home</span><span class="crumb-zh">首页</span></a><span class="sep">›</span><a href="math-g8b.html"><span class="crumb-en">G8B wall</span><span class="crumb-zh">八下课程墙</span></a><span class="sep">›</span><span class="here"><span class="crumb-en">This lesson</span><span class="crumb-zh">本节</span></span></nav>
 <div class="srcbar">
  <span class="zh">视频来自 Khan Academy，题目依其思路改编。所有 Khan Academy 内容均可在 <a href="https://www.khanacademy.org" target="_blank" rel="noopener">khanacademy.org</a> 免费观看 · 署名 CC BY-NC-SA 4.0</span>
  <span class="en">Videos from Khan Academy; practice adapted from its exercises. All Khan Academy content is available for free at <a href="https://www.khanacademy.org" target="_blank" rel="noopener">www.khanacademy.org</a> · CC BY-NC-SA 4.0</span>
