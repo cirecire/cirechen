@@ -37,9 +37,24 @@ button .en,button .zh,a .en,a .zh,
 }
 </style>
 
+<style data-patch="crumbnav">
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;padding:13px 0 11px;margin:0 0 2px;
+  font-size:13.5px;line-height:1.6;border-bottom:1px solid var(--line,rgba(127,127,127,.22))}
+.crumb a{color:var(--accent,#2F6BFF);text-decoration:none;padding:3px 9px;border-radius:8px;font-weight:600;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.35}
+.crumb a:hover,.crumb a:focus{text-decoration:underline;background:var(--accent-soft,#E7EEFF)}
+.crumb .sep{color:var(--ink3,#8A94AD);user-select:none;align-self:center}
+.crumb .here{color:var(--ink2,#59637E);font-weight:600;padding:3px 2px;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.35}
+.crumb-en{display:inline}
+.crumb-zh{display:none}
+body.lang-mix .crumb-en{display:inline;font-size:.98em}
+body.lang-mix .crumb-zh{display:inline;font-size:.8em;opacity:.72;margin-top:1px}
+.crumb.bottom{border-bottom:none;border-top:1px solid var(--line,rgba(127,127,127,.22));
+  margin:18px 0 0;padding:13px 0 0}
+</style>
 </head>
 <body>
 <div class="wrap">
+<nav class="crumb" data-patch="crumbnav-node" aria-label="breadcrumb"><a href="home.html"><span class="crumb-en">Home</span><span class="crumb-zh">首页</span></a><span class="sep">›</span><a href="math-g8b.html"><span class="crumb-en">G8B wall</span><span class="crumb-zh">八下课程墙</span></a><span class="sep">›</span><span class="here"><span class="crumb-en">Chapter 1 samples</span><span class="crumb-zh">第一章样例</span></span></nav>
   <div class="kicker">BNU Grade 8 · Semester 2</div>
   <h1>北师大数学八下 · 第一章<br>三角形的证明</h1>
   <p class="lead">两个单元样板。每一节把教材知识点和可汗学院英文视频对上，逻辑跳过去的地方补起来。点开一节开始学。</p>
@@ -59,5 +74,6 @@ button .en,button .zh,a .en,a .zh,
   </div>
   <p class="foot">教材依据：北师大版八年级下册第一章，p10–p26。视频来自 Khan Academy 官方频道，已逐个核验。</p>
 </div>
+<nav class="crumb bottom" data-patch="crumbnav-node" aria-label="breadcrumb"><a href="home.html"><span class="crumb-en">Home</span><span class="crumb-zh">首页</span></a><span class="sep">›</span><a href="math-g8b.html"><span class="crumb-en">G8B wall</span><span class="crumb-zh">八下课程墙</span></a><span class="sep">›</span><span class="here"><span class="crumb-en">Chapter 1 samples</span><span class="crumb-zh">第一章样例</span></span></nav>
 </body>
 </html>
