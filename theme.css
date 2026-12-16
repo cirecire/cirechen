@@ -1,11 +1,11 @@
 /* ============================================================
-   Bright indigo / violet identity — matches the sample-unit pages.
+   Single-accent / generous-white-space identity — one indigo accent, calm surfaces.
    ADDITIVE & reversible: loaded AFTER each page's inline <style>,
    so these rules win ties without !important. Uses only existing
    CSS variables + a few new ones, adapts to day/night + the
    en / mix / zh language tiers. No logic is touched.
-   Per-subject colour: MATH = indigo/violet, so it never gets
-   confused with PHYSICS (cyan/teal).
+   Decoration uses ONE accent only; yellow / green / red are reserved
+   for semantics (mastery / correct / wrong), never for decoration.
    ============================================================ */
 
 :root{
@@ -37,14 +37,14 @@ html[data-theme="dark"]{
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --accent:#fbbf24; --accent-2:#fcd34d; --accent-press:#f59e0b;
-    --accent-soft:rgba(251,191,36,.16); --accent-soft2:rgba(251,191,36,.24);
+    --accent:#8A99FF; --accent-2:#A78BFA; --accent-press:#CFC3FF;
+    --accent-soft:rgba(138,153,255,.16); --accent-soft2:rgba(138,153,255,.24);
     --card:#1e293b; --card2:#172033; --line:#334155;
   }
 }
 
 /* ---------- dark mode: force dark ink on amber-background elements (contrast) ---------- */
-/* In dark mode --accent becomes light amber (#fbbf24); white text on it is unreadable. */
+/* In dark mode --accent is light indigo; dark ink keeps buttons readable. */
 html[data-theme="dark"] button:not(.ghost),
 html[data-theme="dark"] .chip.on,
 html[data-theme="dark"] .nav-i.on,
@@ -134,6 +134,9 @@ button.ghost:hover{background:var(--accent-soft)}
 .big-prog>div,.lvbar>div,.prog>div,.bar>div,.track>div{background:var(--accent)}
 .big-prog,.lvbar,.prog,.bar,.track{background:var(--line)}
 
+/* ---------- chapter cards: ONE deep-indigo top bar (white ink always legible) ---------- */
+.ch .top{background:#4338CA !important}
+
 /* ---------- active / selected chips ---------- */
 .chip.on,.nav-i.on,.sel .num,.langseg.on,.themseg.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 
@@ -148,7 +151,7 @@ input,select,textarea{border-radius:var(--radius-sm);border:1px solid var(--line
 .note,.hint,.parents,.bridge,.why{
   border:1px solid var(--line);
   border-left:4px solid var(--accent);
-  background:var(--accent-soft);
+  background:var(--card);
   box-shadow:none;
   border-radius:10px;
   padding:14px 16px;
