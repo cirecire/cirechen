@@ -22,6 +22,21 @@ h2{font-size:22px;margin:0 0 6px}
 .tag{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--purple)}
 .foot{margin-top:36px;color:var(--sub);font-size:13px}
 </style>
+
+<style data-patch="anticlash">
+/* === 全站撞色兜底 === 彩色/深色底控件内，双语文案继承控件文字色 === */
+.tag .en,.tag .zh,.chip .en,.chip .zh,.step .en,.step .zh,
+button .en,button .zh,a .en,a .zh,
+.kw-btn .en,.kw-btn .zh,.kw-badge .en,.kw-badge .zh,.kw-periods .en,.kw-periods .zh,
+.kw-no small .en,.kw-no small .zh,.lv .en,.lv .zh,
+.badge .en,.badge .zh,[data-pick] .en,[data-pick] .zh,.opt .en,.opt .zh,
+.chip.ok .en,.chip.ok .zh,.chip.no .en,.chip.no .zh,.chip.mid .en,.chip.mid .zh{
+  color:inherit!important;-webkit-text-fill-color:inherit!important;
+  font-size:inherit!important;line-height:inherit!important;
+  margin:0!important;padding:0!important;letter-spacing:inherit!important
+}
+</style>
+
 </head>
 <body>
 <div class="wrap">
